@@ -279,7 +279,7 @@ Flat by default. Depth on the page is drawn with rules, tints, and inversion: a 
 - **Focused row** (`box-shadow: 0 1px 3px rgba(60,50,30,.10)`): the one in-flow shadow; paired with the ink border on the row that has keyboard focus.
 - **Active tab** (`box-shadow: 0 1px 2px rgba(60,50,30,.1)`): the selected draft tab in the switcher.
 - **Lifted** (`box-shadow: 0 6px 16px rgba(60,50,30,.18)`): a line or section being dragged or keyboard-grabbed.
-- **Popup** (`box-shadow: 0 8px 24px rgba(60,50,30,.18)`): the add-block popup and the hidden-items popover.
+- **Popup** (`box-shadow: 0 8px 24px rgba(60,50,30,.18)`): the add-block and add-template popups and the hidden-items popover.
 - **Modal** (`box-shadow: 0 20px 60px rgba(60,50,30,.25)`): the modal card over a warm scrim, `rgba(35,32,26,.38)` — Pencil Ink at 38%, not black.
 - **Cursor ring** (`box-shadow: 0 0 0 1.5px #23201A inset`): the pill under the keyboard cursor; and `inset 0 -2px 0` ink as the underline bar on the preview's focused fragment.
 
@@ -327,14 +327,14 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Computed sum:** mono, ink, tabular numerals; faint when empty; auto-filled components Pencil Grey italic.
 
 ### Navigation
-- **Top bar:** Cream Page, sticky, a 1px Pencil Ink rule beneath — the single strongest line on the page. Serif wordmark with mono version tag at left; unit select, category select, add-block button, draft switcher, and New call at right. Below it a Cream Page mono strip of key hints (11px, Pencil Grey) under a hairline.
+- **Top bar:** Cream Page, sticky, a 1px Pencil Ink rule beneath — the single strongest line on the page. Serif wordmark with mono version tag at left; unit select, category select, add-block button, add-template button (each with its own popup; the template popup opens leftward from its button's right edge), draft switcher, and New call at right. Below it a Cream Page mono strip of key hints (11px, Pencil Grey) under a hairline.
 - **Draft switcher:** a Neutral Grey Wash track (6px corners, 2px padding) of 26px tabs; the active tab is Bright Leaf with weight 500 and the tab shadow.
 - **Status bar:** sticky bottom, mono 11px, Pencil Grey, hairline above.
 
 ### Browser Surfaces
 - **Selection:** Focus Wash (#EAE3D0) behind ink text, the page's own highlight rather than the system's.
 - **Caret:** ink, in every input, select, and editable region.
-- **Scrollbars:** thin, with a Rule Strong thumb on a transparent track — on the page, the preview, and the add-block popup.
+- **Scrollbars:** thin, with a Rule Strong thumb on a transparent track — on the page, the preview, and the two add popups.
 
 ### Narrative Preview (signature)
 The finished text, in serif at 14.5px on a 1.75 leading, max 75ch, padded 24px 28px, with the worksheet's state visible inline: a line is hoverable (Erase Tint, 3px corners); a blank is a Fired Red Wash chip with a red underline and 500 weight; an unattested default is Placeholder Grey italic with a dotted Rule Strong underline; the focused fragment is Focus Wash (#EAE3D0) with a 2px ink underline bar; a withheld sentence sits on Withheld Amber Wash. When editable, the page lightens to #FDFBF2 and takes an inset ink focus outline.

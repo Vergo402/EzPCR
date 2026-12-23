@@ -38,7 +38,7 @@ body {
 .ws-field:focus-visible { outline-offset: -1px; }
 ::selection { background: #EAE3D0; color: var(--ink); }
 input, select, [contenteditable] { caret-color: var(--ink); }
-html, #preview, #add-block-popup { scrollbar-color: var(--border-strong) transparent; scrollbar-width: thin; }
+html, #preview, .add-popup { scrollbar-color: var(--border-strong) transparent; scrollbar-width: thin; }
 
 /* ---- topbar ---- */
 #topbar {
@@ -79,7 +79,9 @@ button:active { background: var(--tint); }
 #new-call { position: relative; margin-left: 28px; }
 #new-call::before { content: ""; position: absolute; left: -18px; top: 2px; bottom: 2px; width: 1px; background: var(--border); }
 .add-block-wrap { position: relative; margin-left: 10px; padding-left: 20px; border-left: 1px solid var(--border); }
-#add-block-popup {
+.add-template-wrap { position: relative; }
+#add-template-popup { left: auto; right: 0; }   /* opens leftward: stays on screen in a narrow window */
+.add-popup {
   position: absolute; top: 34px; left: 0; z-index: 50; background: var(--sheet);
   border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: 0 8px 24px rgba(60,50,30,.18); padding: 6px; min-width: 240px;
@@ -411,7 +413,11 @@ body.ws-dragging { user-select: none; -webkit-user-select: none; }
     </label>
     <div class="tb-field add-block-wrap">
       <button id="add-block" type="button">+ add assessment block</button>
-      <div id="add-block-popup" hidden></div>
+      <div id="add-block-popup" class="add-popup" hidden></div>
+    </div>
+    <div class="tb-field add-template-wrap">
+      <button id="add-template" type="button">+ add template</button>
+      <div id="add-template-popup" class="add-popup" hidden></div>
     </div>
     <div id="draft-switcher" hidden></div>
     <button id="reset-order" type="button" hidden>Reset order</button>
@@ -746,7 +752,7 @@ const STUB_DOC = {
       ]
     },
     // Addendum-only template: never offered in the category picker. Reached as an
-    // escalation target's "addendum", or stacked by hand from the add-block popup.
+    // escalation target's "addendum", or stacked by hand from the add-template popup.
     traumaticArrestAddendum: {
       id: "traumaticArrestAddendum", num: 23, name: "Traumatic Arrest Addendum (stub)",
       categories: [], escalatesTo: "", intro: "", subBlocks: null, addendumOnly: true,
@@ -4335,34 +4341,37 @@ function newCall() {
   });
 }
 
-/* ============================ add-block popup ============================ */
+/* ============================ add popups ============================ */
 
 /**
- * Two labeled groups: every block, then every template. Templates are stackable
- * mid-chart, so an addendumOnly template belongs here even though it is never a
- * category pick.
+ * One popup per kind: blocks under #add-block, templates under #add-template.
+ * Templates are stackable mid-chart, so an addendumOnly template belongs in its
+ * popup even though it is never a category pick.
  */
-function toggleAddBlock() {
-  const pop = document.getElementById("add-block-popup");
-  if (!pop.hidden) { pop.hidden = true; return; }
+const ADD_POPUPS = [
+  { btn: "add-block", pop: "add-block-popup", bag: function () { return DOC.blocks; } },
+  { btn: "add-template", pop: "add-template-popup", bag: function () { return DOC.templates; } }
+];
+function closeAddPopups() {
+  ADD_POPUPS.forEach(function (p) { document.getElementById(p.pop).hidden = true; });
+}
+function toggleAddPopup(p) {
+  const pop = document.getElementById(p.pop);
+  const wasOpen = !pop.hidden;
+  closeAddPopups();                      // only one popup is open at a time
+  if (wasOpen) return;
   pop.innerHTML = "";
-  const group = function (heading, bag) {
-    // DOC declares owners in clinical-family order; the picker reads by name.
-    const ids = Object.keys(bag || {}).sort(function (a, b) {
-      return bag[a].name.localeCompare(bag[b].name);
-    });
-    if (!ids.length) return;
-    pop.appendChild(el("div", "popup-head", heading));
-    ids.forEach(function (k) {
-      const o = bag[k];
-      const btn = el("button", "popup-row", o.name);
-      btn.type = "button";
-      btn.addEventListener("click", function () { pop.hidden = true; addBlock(o.id); });
-      pop.appendChild(btn);
-    });
-  };
-  group("Blocks", DOC.blocks);
-  group("Templates", DOC.templates);
+  const bag = p.bag() || {};
+  // DOC declares owners in clinical-family order; the picker reads by name.
+  Object.keys(bag).sort(function (a, b) {
+    return bag[a].name.localeCompare(bag[b].name);
+  }).forEach(function (k) {
+    const o = bag[k];
+    const btn = el("button", "popup-row", o.name);
+    btn.type = "button";
+    btn.addEventListener("click", function () { pop.hidden = true; addBlock(o.id); });
+    pop.appendChild(btn);
+  });
   pop.hidden = false;
 }
 
@@ -4858,20 +4867,27 @@ function wire() {
   document.getElementById("category-select").addEventListener("change", function (e) {
     pickCategory(e.target.value);
   });
-  document.getElementById("add-block").addEventListener("click", function (e) {
-    e.stopPropagation(); toggleAddBlock();
+  ADD_POPUPS.forEach(function (p) {
+    document.getElementById(p.btn).addEventListener("click", function (e) {
+      e.stopPropagation(); toggleAddPopup(p);
+    });
   });
   document.addEventListener("click", function (e) {
-    const pop = document.getElementById("add-block-popup");
-    if (!pop.hidden && !pop.contains(e.target)) pop.hidden = true;
+    ADD_POPUPS.forEach(function (p) {
+      const pop = document.getElementById(p.pop);
+      if (!pop.hidden && !pop.contains(e.target)) pop.hidden = true;
+    });
     if (!(e.target.closest && e.target.closest(".ws-hidden-wrap"))) closeHiddenPops();
   });
   document.addEventListener("keydown", function (e) {
-    const pop = document.getElementById("add-block-popup");
-    if (e.key !== "Escape" || pop.hidden) return;
-    e.preventDefault();
-    pop.hidden = true;
-    document.getElementById("add-block").focus();
+    if (e.key !== "Escape") return;
+    ADD_POPUPS.forEach(function (p) {
+      const pop = document.getElementById(p.pop);
+      if (pop.hidden) return;
+      e.preventDefault();
+      pop.hidden = true;
+      document.getElementById(p.btn).focus();
+    });
   });
   document.getElementById("new-call").addEventListener("click", newCall);
   document.getElementById("reset-order").addEventListener("click", function () {
