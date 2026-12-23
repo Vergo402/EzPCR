@@ -183,6 +183,7 @@ body.ws-boxmove .ws-sec[data-unit] > .ws-sechead .ws-opencount:not([hidden]) { d
 .ws-row > .ws-rownote { padding-left: calc(8.75rem + 14px); }
 .ws-rownote { flex-basis: 100%; font-size: 11px; color: var(--text-faint); display: none; }
 .ws-row.ws-focused .ws-rownote { display: block; }
+.ws-literal .ws-rownote { display: block; }   /* no field to focus, so its limit is always in view */
 .ws-deferred .ws-label { color: var(--text-faint); }
 .ws-literal .ws-litval { color: var(--text-faint); font-style: italic; min-width: 0; }
 
