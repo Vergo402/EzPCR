@@ -675,3 +675,5 @@ No DOC data change and no version bump.
 - Disposition 5, high-risk criteria: added age <2 months, fever if <8 weeks old, and BRUE/ALTE (v26.3). "Abnormal vitals for age" stays in place of the state list's single set of vital sign limits.
 - Conventions: a late entry is made with the emsCharts addendum feature (emsCharts New User Handbook, 2012).
 - Still to confirm with the agency: the current emsCharts button name, vitals for age and "ALS meds given" as high-risk criteria for a minor, and any agency refusal policy for minors.
+
+**v0.15 — 2026-12-23 (2).** Spelling fix in the builder: the first DNR/MOLST status option (`sh_molst_detail`) now reads "DNR/MOLST present, and verified". It read "DNR/Moslt present, and verfied" since v0.11. The §1 text names the DNR/MOLST status but does not list the options, so no standard wording changes. No version bump.
