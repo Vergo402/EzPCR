@@ -356,7 +356,7 @@ Escalates to: Trauma Major on any RED criterion (burns + trauma go to trauma cen
 Source: ___ {flame, scald, chemical ___, electrical ___ V AC/DC, contact time ___, lightning}. Enclosed space [Y, duration ___ / N]. Burning stopped by ___. Scene [safe / utility secured by ___].
 Burns: ___ {degree, location, circumferential Y/N}, ___% BSA (rule of nines: ___) {first-degree excluded from BSA}. Airway: [no facial burns, singed nasal hair, soot, or voice change / ___: airway burn suspected]. {CO considered: SpCO ___ / see Tox CO fork.}
 {Electrical:} Entry ___, exit ___, [LOC / tetany / fall from ___]. Monitor: ___ {rhythm; dysrhythmia → add Cardiac 2b}. {Lightning/high voltage: c-spine per Trauma criteria.}
-Rings/constricting items removed. Dressings: [dry sterile / moist sterile (≤10% BSA, for pain)]. {Chemical: flushed ___ min with ___; dry powder brushed first.} {Eye:} Eye irrigated with NS, copious; tetracaine 2 gtt q5 prn.
+Rings/constricting items removed. Dressings: [dry sterile / moist sterile (≤10% BSA, for pain)]. {Chemical: flushed ___ min with ___; dry powder brushed first.} {Eye:} Eye irrigated with NS, copious; tetracaine [2 gtt x___ {affected eye, q5 min as needed for pain} / not given].
 NS [500 mL / child: ___ mL {20 mL/kg, repeat once}] bolus, reassessed ___. Hypothermia prevention ___ {>10% BSA: dry dressings only, pt kept warm}.
 Analgesia: fentanyl ___ mcg {child: 1-1.5 mcg/kg, max 100 mcg total}, pain ___ to ___ / ketamine ___ {no child dose for pain} / withheld: ___.
 Destination: [ED ___ / trauma center (burns + trauma) / burn center per med control, cited above].
@@ -464,8 +464,8 @@ Defibrillation: ___ J {each shock; child: 4 J/kg, up to 10 J/kg}. [Vector change
 Airway: [OPA/NPA + BVM with O2 / iGel ___ / ETT ___, ___ attempts, depth ___ cm], placement confirmed by waveform capnography, ETCO2 ___. After advanced airway: continuous compressions, [8-10 / child: 20-30] breaths/min.
 Access: [IV ___g ___ / IO ___]. BGL ___.
 Epi [1 mg / child: ___ mg {0.01 mg/kg}] (0.1 mg/mL) IV/IO x___ {q3-5 min, max 5}.
-{Shockable:} [Amiodarone 300 mg IV / Lidocaine ___ mg IV {1.5 mg/kg}, repeat ___ mg {0.75 mg/kg} / child: Amiodarone ___ mg IV {5 mg/kg, max 300 mg}, repeat ___ mg {max 150 mg}]. {Torsades/hypomag:} Mag 2 g IV {adult}.
-NS [500 mL / child: ___ mL {20 mL/kg, max 500 mL, repeat once}] bolus. {Suspected hyperkalemia (dialysis, Hx):} Sodium bicarb 50 mEq IV, calcium chloride 1 g IV, ≥50 mL NS flushed between. {Adult doses. Child: bicarb 1 mEq/kg, med control.}
+{Shockable:} [Amiodarone 300 mg IV / Lidocaine ___ mg IV {1.5 mg/kg}, repeat ___ mg {0.75 mg/kg} / child: Amiodarone ___ mg IV {5 mg/kg, max 300 mg}, repeat ___ mg {max 150 mg}]. {Torsades/hypomag:} Mag [2 g / child: ___ mg {v26.3 gives no child arrest dose; med control}] IV.
+NS [500 mL / child: ___ mL {20 mL/kg, max 500 mL, repeat once}] bolus. {Suspected hyperkalemia (dialysis, Hx):} [Sodium bicarb 50 mEq IV, calcium chloride 1 g IV, ≥50 mL NS flushed between / child: Sodium bicarb ___ mEq IV {1 mEq/kg, med control}].
 Reversible causes addressed: ___ {H's & T's actually searched: BGL ___, volume ___, hypoxia ___, tension pneumo [decompressed ___ / not suspected], tox ___, hyperK ___}.
 Rhythm checks q2 min: ___ {sequence with times, or "per code summary, attached"}. {Monitor data/code summary attached, as with every assessed or treated pt.}
 
@@ -692,7 +692,7 @@ No DOC data change and no version bump.
 - New lines: child epi in Bradycardia (`card_brady_child_epi`), and a Croup / stridor pathway in Respiratory (`resp_crp_exam`, `resp_crp_epi`, `resp_crp_dex`).
 - Second ruling by A. Vergo, 2026-12-23: child dosing appears only when the age is pediatric, and the weight and/or Broselow tape color is then charted. The builder reads the age blank: under 15 is a child; a blank age is an adult; months, weeks and days are understood.
 - Child under 15: child choices, notes and lines appear. The doses that are fixed for an adult become a pick with nothing preselected, and amiodarone is no longer proposed for stable wide-complex tachycardia.
-- Everyone else: the sheet and the wording are as in v0.15, with no extra pick. One exception: the arrest NS bolus sentence, which the builder could not print before, now prints once its amount is picked.
+- Everyone else: the sheet and the wording are as in v0.15, with no extra pick. One exception: the arrest NS bolus sentence, which the builder could not print before, now prints once it is added.
 - New lines after Dispatch: `sh_child_weight` and `sh_child_broselow`. Weight does not calculate a dose.
 - If the age is corrected to 15 or over after a child dose, weight or color was charted, that entry stays until it is cleared.
 - "Max" on child acetaminophen, ketorolac and ibuprofen is the adult dose, per the v26.3 rule that the adult dose is the child maximum.
@@ -712,4 +712,7 @@ No DOC data change and no version bump.
   - Optional sentences with no blank now print once added with "+ add detail": `ca_mag`, `ca_hyperk_tx`, `brn_eye`, `gen_fever_sepsis_ref`, `gen_htn_neuro`. Before, the builder could never print them. The sentence's × takes one back off. The eye sentence now opens with "Eye", so it reads alone.
   - Tox: "Pt advised naloxone wears off before the opioid does;" restores the words lost in v0.12.
   - The agency does not carry activated charcoal, so "given" stays out.
+- To close two risks from printing those sentences, 2026-12-23. The first follows the ruling that child dosing goes by age; the second was not ruled on by A. Vergo, so change it if you disagree.
+  - Arrest hyperkalemia and magnesium: for a child, the adult doses are not offered at all. Hyperkalemia gives a bicarb blank, 1 mEq/kg by med control (v26.3, p. 24; no calcium listed). Magnesium gives a blank by med control, since v26.3 lists no child arrest dose. If the age changes to a child after the adult sentence was added, it comes off the chart.
+  - Burns, eye: tetracaine is a choice, given or not given, with neither preselected.
 - Still open from the review: the omissions (A-O).
