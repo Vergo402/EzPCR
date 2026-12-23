@@ -241,7 +241,7 @@ Airway [self-maintained / NPA / OPA / BVM for RR ___ or ETCO2 ___]. O2 ___.
 {Pick the fork that applies. Delete the rest.}
 
 *Opioid:*
-Naloxone ___ mg [IN unit dose / IM / IV in ≤0.5 mg increments] by [bystander / PD / VAC / 35M___] for RR ___ {given only for respiratory insufficiency or arrest; max 2 mg/dose IV or IM, 4 mg IN}, response: [RR ___ to ___, GCS ___ to ___ / no response, repeat dose ___ mg] / withheld: ___ {respirations adequate, airway self-maintained}. Titrated to respiratory effort, not wakefulness. Not given after advanced airway placed. Pt [cooperative / agitated / withdrawal sx ___] after reversal. Pt advised naloxone wears off before; [accepts txp / see RMA].
+Naloxone ___ mg [IN unit dose / IM / IV in ≤0.5 mg increments] by [bystander / PD / VAC / 35M___] for RR ___ {given only for respiratory insufficiency or arrest; max 2 mg/dose IV or IM, 4 mg IN}, response: [RR ___ to ___, GCS ___ to ___ / no response, repeat dose ___ mg] / withheld: ___ {respirations adequate, airway self-maintained}. Titrated to respiratory effort, not wakefulness. Not given after advanced airway placed. Pt [cooperative / agitated / withdrawal sx ___] after reversal. Pt advised naloxone wears off before the opioid does; [accepts txp / see RMA].
 
 *ETOH:*
 Pt [ambulatory with assistance / unable to ambulate], speech ___, odor of ETOH [Y / N], last drink ___, [known ETOH Hx / withdrawal Hx / seizure Hx]. Head injury [none evident / see Trauma block]. BGL ___. {The chart has to show you looked for the thing that isn't ETOH: head injury, hypoglycemia, sepsis, stroke.}
@@ -356,7 +356,7 @@ Escalates to: Trauma Major on any RED criterion (burns + trauma go to trauma cen
 Source: ___ {flame, scald, chemical ___, electrical ___ V AC/DC, contact time ___, lightning}. Enclosed space [Y, duration ___ / N]. Burning stopped by ___. Scene [safe / utility secured by ___].
 Burns: ___ {degree, location, circumferential Y/N}, ___% BSA (rule of nines: ___) {first-degree excluded from BSA}. Airway: [no facial burns, singed nasal hair, soot, or voice change / ___: airway burn suspected]. {CO considered: SpCO ___ / see Tox CO fork.}
 {Electrical:} Entry ___, exit ___, [LOC / tetany / fall from ___]. Monitor: ___ {rhythm; dysrhythmia → add Cardiac 2b}. {Lightning/high voltage: c-spine per Trauma criteria.}
-Rings/constricting items removed. Dressings: [dry sterile / moist sterile (≤10% BSA, for pain)]. {Chemical: flushed ___ min with ___; dry powder brushed first.} {Eye: irrigated with NS, copious; tetracaine 2 gtt q5 prn.}
+Rings/constricting items removed. Dressings: [dry sterile / moist sterile (≤10% BSA, for pain)]. {Chemical: flushed ___ min with ___; dry powder brushed first.} {Eye:} Eye irrigated with NS, copious; tetracaine 2 gtt q5 prn.
 NS [500 mL / child: ___ mL {20 mL/kg, repeat once}] bolus, reassessed ___. Hypothermia prevention ___ {>10% BSA: dry dressings only, pt kept warm}.
 Analgesia: fentanyl ___ mcg {child: 1-1.5 mcg/kg, max 100 mcg total}, pain ___ to ___ / ketamine ___ {no child dose for pain} / withheld: ___.
 Destination: [ED ___ / trauma center (burns + trauma) / burn center per med control, cited above].
@@ -708,4 +708,8 @@ No DOC data change and no version bump.
   8. Cold: the state's four levels, plus active rewarming (p. 75).
   9. Choking: back blows added, per current AHA (p. 31). An adult chart now picks the technique.
   10. Activated charcoal: "given" removed, since v26.3 does not list it.
+- Fourth ruling by A. Vergo, 2026-12-23:
+  - Optional sentences with no blank now print once added with "+ add detail": `ca_mag`, `ca_hyperk_tx`, `brn_eye`, `gen_fever_sepsis_ref`, `gen_htn_neuro`. Before, the builder could never print them. The sentence's × takes one back off. The eye sentence now opens with "Eye", so it reads alone.
+  - Tox: "Pt advised naloxone wears off before the opioid does;" restores the words lost in v0.12.
+  - The agency does not carry activated charcoal, so "given" stays out.
 - Still open from the review: the omissions (A-O).
