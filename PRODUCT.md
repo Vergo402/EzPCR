@@ -40,7 +40,7 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
   dispositions, resolve open items, copy, paste into the emsCharts HPI field.
 - emsCharts limits: `PRMAIN.hpi` max 4,000 characters with silent truncation on paste;
   a hard return counts 2 characters; CC / Secondary CC 255; Stretcher Purpose 200.
-- Clinical frame: NYS ALS Collaborative Protocols v26.1 (effective 2026-09-01) and the
+- Clinical frame: NYS ALS Collaborative Protocols v26.3 (effective 2026-12-01) and the
   National Field Triage Red/Yellow criteria. Protocol names stay out of the narrative;
   only medical-control contact and deviations are cited.
 - Service reality: very short transports (receiving hospitals are close). Time-consuming
