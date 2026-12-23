@@ -45,13 +45,13 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
   only medical-control contact and deviations are cited.
 - Service reality: very short transports (receiving hospitals are close). Time-consuming
   en-route interventions (e.g. serial 12-leads on ACS) are exceptions, not defaults.
-- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.13 today). Every
+- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.14 today). Every
   wording, option, or structure change lands there first; the builder's `window.__DOC__`
   mirrors it exactly. Rulings are recorded in the standard's REVISION HISTORY with a date.
 
 ## Capabilities and Constraints
 
-- Shell (every call), four dispositions, 18 call-type blocks, 6 dedicated templates with
+- Shell (every call), five dispositions, 18 call-type blocks, 6 dedicated templates with
   escalation lines that switch a block to its template.
 - Scored fields (GCS, NYS-LAMS, burn % BSA) are entered as components; the builder computes
   the total.
@@ -75,7 +75,7 @@ own: terse clinical prose, third person, "Pt", unit "35M___". The worksheet's ow
 
 ## Evidence on Hand
 
-- `PCR Narrative Standard DRAFT v0.13.md` — the full standard, 76 KB.
+- `PCR Narrative Standard DRAFT v0.14.md` — the full standard, 76 KB.
 - `PCR Narrative Builder v1.html` — the shipping tool, 523 KB, DOC embedded.
 - `review-model.json` and `tools/extract_review_model.py` — the per-field review model
   behind the Field Ledger artifact.
