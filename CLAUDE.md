@@ -35,7 +35,7 @@ the same PR.
   (each entry carries `depth`) → `fieldNode` / `sumFieldNode`. Edits: `setValue`,
   `onFormEdit` (value edit), `structuralEdit` (full rerender).
 - Draft state: `values`, `forks`, `esc`, `attested`, `naSections`, `disposition`,
-  `hidden`, `showAnyway`, `topOrder`, `lineOrder`, `paraOverrides`. Indexes: `LINE_INDEX`,
+  `hidden`, `showAnyway`, `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only). Indexes: `LINE_INDEX`,
   `TWIN_OF` (from `DOC.meta.twins`), `FORK_PARENT`, `PART_INDEX`.
 - Part types: `{f}` fill, `{c, id}` choice (scored when options are `{label, v, emit?}`
   with `score:true`), `{sum:[ids], id, suffix}` computed read-only, `{aox}`, `{g}`.

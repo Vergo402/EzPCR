@@ -125,6 +125,27 @@ button:active { background: var(--tint); }
 }
 .ws-secname { font-family: var(--sans); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .11em; color: var(--ink); margin: 0; }
 .ws-sectools { display: flex; gap: 6px; align-items: center; }
+/* the section name IS the fold control; the negative margin keeps a 24px target from
+   making the head any taller than the name alone did */
+.ws-fold {
+  display: flex; align-items: center; gap: 8px; height: 24px; margin: -4px 0; padding: 0 4px;
+  border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit;
+  text-transform: inherit; text-align: left;
+}
+.ws-fold:hover, .ws-fold:active { background: var(--tint); }
+.ws-foldmark {
+  flex-shrink: 0; width: 7px; height: 7px; margin: -3px 2px 0; transform: rotate(45deg);
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+}
+/* folded by the medic (.ws-folded), or every block for the length of a block move */
+.ws-folded > .ws-rows, body.ws-boxmove .ws-sec[data-unit] > .ws-rows { display: none; }
+.ws-folded .ws-foldmark, body.ws-boxmove .ws-sec[data-unit] .ws-foldmark { margin: 0 3px 0 0; transform: rotate(-45deg); }
+.ws-opencount {
+  display: none; font-size: 11px; font-weight: 500; color: var(--red-text);
+  background: var(--red-bg); border-radius: 4px; padding: 2px 9px; white-space: nowrap;
+}
+.ws-folded > .ws-sechead .ws-opencount:not([hidden]),
+body.ws-boxmove .ws-sec[data-unit] > .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
 .ws-rows { display: flex; flex-direction: column; }
 .ws-sec.ws-na .ws-rows { color: var(--placeholder); }
 .ws-note { font-size: 11px; color: var(--text-faint); line-height: 1.5; padding: 5px 8px; }
@@ -233,11 +254,11 @@ button:active { background: var(--tint); }
   flex-shrink: 0; width: 20px; height: 27px;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: transparent; cursor: grab; padding: 0; touch-action: none;
+  background: transparent; cursor: grab; padding: 0; touch-action: none; scroll-margin: 90px 0 48px;
   opacity: 0; transition: opacity .12s ease;
 }
 .ws-line > .ws-handle { margin-top: 5px; }
-.ws-line:hover > .ws-handle, .ws-handle:focus-visible, .ws-sec:hover > .ws-sechead .ws-handle { opacity: 1; }
+.ws-line:hover > .ws-handle, .ws-handle:focus-visible, .ws-sechead > .ws-handle { opacity: 1; }
 @media (hover: none) { .ws-handle { opacity: 1; } }
 .ws-dots {
   width: 10px; height: 15px; color: var(--text-faint);
@@ -283,6 +304,7 @@ button:active { background: var(--tint); }
 }
 .ws-drop-slot { border: 1px dashed var(--text-faint); border-radius: var(--radius-sm); background: var(--tint); }
 body.ws-dragging { user-select: none; -webkit-user-select: none; }
+body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itself */
 
 /* ---- deletion: sentence/field × controls and the restore chip ---- */
 /* both × controls are hover-revealed like the drag handle: a chart is read far more
@@ -1463,7 +1485,10 @@ function makeDraft(label, unit) {
     // it means "follow DOC", which an empty array could not say.
     topOrder: null, lineOrder: {}, paraOverrides: {},
     // Twin sentences the medic wants stated twice anyway, keyed "line:<lineId>".
-    showAnyway: {}
+    showAnyway: {},
+    // Sections folded to their heading, by data-section. Display only: assembly never
+    // reads it, so a folded section still prints and its open items still gate Copy.
+    folded: {}
   };
 }
 let state = { drafts: [makeDraft("Call")], activeDraft: 0 };
@@ -2795,6 +2820,7 @@ function renderWorksheet() {
     }
   });
   ui.condSig = condSignature(ctx);
+  paintOpenCounts();
   const was = ui.focusKey;
   settleFocus(place);
   if (hadFocus && !refocus(toolForKey(place.tool))) {
@@ -2807,14 +2833,66 @@ function sectionNode(host, id, name) {
   const sec = el("div", "ws-sec");
   sec.dataset.section = id;
   const head = el("div", "ws-sechead");
-  head.appendChild(el("h2", "ws-secname", name));
+  const title = el("h2", "ws-secname");
+  const fold = el("button", "ws-fold");
+  fold.type = "button";
+  fold.appendChild(el("span", "ws-foldmark"));
+  fold.appendChild(el("span", "", name));
+  markTool(fold, "fold:" + id);
+  fold.addEventListener("click", function () {
+    setFolded(sec, !isFolded(sec));
+    renderWorksheet();                     // moves the cursor out of a section that just closed
+  });
+  title.appendChild(fold);
+  head.appendChild(title);
   const tools = el("span", "ws-sectools");
+  const count = el("span", "ws-opencount");
+  count.hidden = true;
+  tools.appendChild(count);
   head.appendChild(tools);
   const rows = el("div", "ws-rows");
   sec.appendChild(head); sec.appendChild(rows);
   host.appendChild(sec);
-  sec._rows = rows; sec._tools = tools;
+  sec._rows = rows; sec._tools = tools; sec._fold = fold; sec._count = count;
+  paintFold(sec);
   return sec;
+}
+
+/* ---- folding ---- */
+
+function isFolded(sec) { return !!draft().folded[sec.dataset.section]; }
+function paintFold(sec) {
+  const on = isFolded(sec);
+  sec.classList.toggle("ws-folded", on);
+  sec._fold.setAttribute("aria-expanded", on ? "false" : "true");
+}
+function setFolded(sec, on) {
+  const d = draft();
+  if (on) d.folded[sec.dataset.section] = true; else delete d.folded[sec.dataset.section];
+  paintFold(sec);
+  scheduleSave();
+}
+/** A folded section's rows stay in the page, hidden, so anything that sends the cursor to
+ *  one of its fields (a click in the preview, Enter's last pass) opens it first. */
+function unfoldAround(n) {
+  const sec = n.closest(".ws-folded");
+  if (sec) setFolded(sec, false);
+}
+/** "N open" on each heading, shown only while its rows are not. Counted from the rows the
+ *  section holds, so a sentence dragged in from another block counts where it now sits. */
+function paintOpenCounts() {
+  const open = Object.create(null);
+  ((lastAsm && lastAsm.missing) || []).forEach(function (m) { open[m.lineId] = (open[m.lineId] || 0) + 1; });
+  Array.prototype.forEach.call(document.querySelectorAll("#worksheet > .ws-sec"), function (sec) {
+    const seen = Object.create(null);
+    let n = 0;
+    Array.prototype.forEach.call(sec.querySelectorAll(".ws-row[data-line]"), function (row) {
+      const id = row.dataset.line;
+      if (!seen[id]) { seen[id] = true; n += open[id] || 0; }
+    });
+    sec._count.hidden = n === 0;
+    sec._count.textContent = n + " open";
+  });
 }
 
 function shellSection(host, s, ctx) {
@@ -3261,10 +3339,12 @@ function cssEsc(s) { return String(s).replace(/["\\]/g, "\\$&"); }
 function fieldNodes() {
   return Array.prototype.slice.call(document.querySelectorAll("#worksheet .ws-field"));
 }
-/** The fields the cursor may stand on: a section marked N/A is inert, so focus sent
- *  into one would fall out of the page. */
+/** A section marked N/A is inert and a folded one is not displayed: focus sent into
+ *  either would fall out of the page. */
+function outOfReach(n) { return !!n.closest(".ws-na, .ws-folded"); }
+/** The fields the cursor may stand on. */
 function liveFields() {
-  return fieldNodes().filter(function (n) { return !n.closest(".ws-na"); });
+  return fieldNodes().filter(function (n) { return !outOfReach(n); });
 }
 function isUnresolved(n) {
   return n.classList.contains("ws-amber") || n.classList.contains("ws-proposed");
@@ -3293,6 +3373,7 @@ function repaintField(key) {
  *  re-run assembly, or worksheet and preview would chase each other. */
 function focusFieldNode(n, scroll) {
   if (!n) return;
+  unfoldAround(n);
   const prev = ui.focusKey;
   ui.focusKey = n.dataset.key;
   if (prev && prev !== ui.focusKey) repaintField(prev);
@@ -3336,7 +3417,7 @@ function toolForKey(key) {
 /** The nearest field that outlived the rebuild: forward first, then back. */
 function survivor(place) {
   if (!place || place.at < 0) return null;
-  const live = function (key) { const n = nodeForKey(key); return n && !n.closest(".ws-na") ? n : null; };
+  const live = function (key) { const n = nodeForKey(key); return n && !outOfReach(n) ? n : null; };
   for (let i = place.at; i < place.keys.length; i++) { const n = live(place.keys[i]); if (n) return n; }
   for (let i = place.at - 1; i >= 0; i--) { const n = live(place.keys[i]); if (n) return n; }
   return null;
@@ -3345,10 +3426,16 @@ function survivor(place) {
  *  there, else park it on the first open item. A cleared cursor always parks. */
 function settleFocus(place) {
   const all = liveFields();
-  if (!all.length) { ui.focusKey = null; return; }
+  if (!all.length) {
+    ui.focusKey = null;
+    // nothing to hold the worksheet's one Tab stop, so the first heading takes it
+    const fold = document.querySelector("#worksheet .ws-fold");
+    if (fold) fold.tabIndex = 0;
+    return;
+  }
   let n = nodeForKey(ui.focusKey);
   const lostTool = place && place.tool && !toolForKey(place.tool);
-  if (!n || n.closest(".ws-na") || (lostTool && ui.focusKey)) {
+  if (!n || outOfReach(n) || (lostTool && ui.focusKey)) {
     const prev = n ? ui.focusKey : null;
     n = (ui.focusKey && survivor(place)) || all.find(isUnresolved) || all[0];
     ui.focusKey = n.dataset.key;
@@ -3398,6 +3485,7 @@ function paintOpenStates() {
     n.innerHTML = "";
     fieldSummary(n, f, st);
   });
+  paintOpenCounts();
 }
 
 /* ---- controls ---- */
@@ -3760,7 +3848,7 @@ function onWorksheetTab(e) {
   const from = act.closest(".ws-field") || act;
   const stops = Array.prototype.filter.call(
     document.querySelectorAll("#worksheet .ws-field, #worksheet [data-tool]"),
-    function (n) { return n !== from && !n.closest(".ws-na .ws-rows"); });
+    function (n) { return n !== from && !n.closest(".ws-na .ws-rows, .ws-folded .ws-rows"); });
   const side = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
   const ahead = stops.filter(function (n) { return from.compareDocumentPosition(n) & side; });
   const to = e.shiftKey ? ahead[ahead.length - 1] : ahead[0];
@@ -3803,7 +3891,8 @@ function acceptField(n) {
   }
   advanceFrom(key);
 }
-/** Next open item after `key`; wraps once; past the last one the cursor leaves for Copy. */
+/** Next open item after `key`; wraps once; then opens a folded section that still holds
+ *  one; past the last the cursor leaves for Copy. */
 function advanceFrom(key) {
   const all = liveFields();
   const i = all.findIndex(function (n) { return n.dataset.key === key; });
@@ -3812,6 +3901,8 @@ function advanceFrom(key) {
   }
   const wrap = all.find(isUnresolved);
   if (wrap) { focusFieldNode(wrap, true); return; }
+  const folded = fieldNodes().find(function (n) { return isUnresolved(n) && !n.closest(".ws-na"); });
+  if (folded) { focusFieldNode(folded, true); return; }
   const copy = document.getElementById("copy-btn");
   if (copy) copy.focus();
 }
@@ -4064,6 +4155,8 @@ function removeBlock(id) {
     if (d.topOrder) d.topOrder = d.topOrder.filter(function (x) { return x !== "owner:" + id; });
     delete d.lineOrder["owner:" + id];
     delete d.paraOverrides["owner:" + id];
+    delete d.folded["block_" + id];
+    delete d.folded["template_" + id];
     structuralEdit();
   };
   if (!blockHasValues(id)) { drop(); return; }
@@ -4412,7 +4505,8 @@ function restore() {
         // order at all, which is exactly what null / empty say (see ORDERING).
         topOrder: d.topOrder || null, lineOrder: d.lineOrder || {},
         paraOverrides: d.paraOverrides || {},
-        showAnyway: d.showAnyway || {}   // drafts saved before twin dedupe existed
+        showAnyway: d.showAnyway || {},  // drafts saved before twin dedupe existed
+        folded: d.folded || {}           // drafts saved before folding existed
       });
       // Migrate pre-owner-stack drafts: the old activeTemplate / activeAddendum pair
       // becomes the tail of the one owner stack, in that order.
@@ -4570,13 +4664,14 @@ function topKeyOf(node) {
   return node.dataset.section === "disposition" ? "sec:disposition" : "sec:" + node.dataset.section;
 }
 
-/** The next LINE unit's key after `node` in DOM order — not necessarily in the same
+/** The next LINE unit's key after `node` in DOM order, the lifted unit aside (a press that
+ *  never moved leaves it right behind the placeholder) — not necessarily in the same
  *  region, which is exactly how a drop at a region's edge migrates a line across the
  *  boundary. Null past the last line on the worksheet, which means "drop is last". */
 function nextLineKey(node) {
   let n = node.nextElementSibling;
   while (n) {
-    if (n.matches(".ws-line[data-unit]")) return n.dataset.unit;
+    if (n !== dragState.unitEl && n.matches(".ws-line[data-unit]")) return n.dataset.unit;
     n = n.nextElementSibling;
   }
   return null;
@@ -4588,21 +4683,21 @@ function nextLineKey(node) {
 function nextTopKey(node) {
   let n = node.nextElementSibling;
   while (n) {
-    if (n.matches(".ws-sec, .ws-line.ws-loose")) return topKeyOf(n);
+    if (n !== dragState.unitEl && n.matches(".ws-sec, .ws-line.ws-loose")) return topKeyOf(n);
     n = n.nextElementSibling;
   }
   return null;
 }
 
 /** Every LINE unit on the worksheet that could receive the drop — everything except
- *  the one being dragged. A fresh querySelectorAll on every move is fine at this
+ *  the one being dragged and the lines of folded sections. A fresh querySelectorAll on every move is fine at this
  *  scale (a single narrative's worth of rows), and re-scanning each time means a
  *  region that just changed shape (auto-scroll revealed new rows) is never stale. */
 function lineCandidates() {
   const all = document.querySelectorAll("#worksheet .ws-line[data-unit]");
   const out = [];
   for (let i = 0; i < all.length; i++) {
-    if (all[i] !== dragState.unitEl) out.push(all[i]);
+    if (all[i] !== dragState.unitEl && !all[i].closest(".ws-folded")) out.push(all[i]);
   }
   return out;
 }
@@ -4691,6 +4786,37 @@ function updateDropSlot(clientY) {
   if (dragState.isLine) updateLineSlot(clientY); else updateBoxSlot(clientY);
 }
 
+/* ---- folding for a block move ---- */
+
+/** Scroll so `node` sits at viewport height `top` again after the layout changed. */
+function holdTop(node, top) { window.scrollBy(0, node.getBoundingClientRect().top - top); }
+
+/**
+ * Fold every block to its heading while one of them is moved, so the move is a few
+ * headings long instead of screens. The grabbed heading stays under the pointer: the
+ * page keeps its old height (so there is room to scroll), and when the blocks folded
+ * above it were more than the page can scroll back, padding makes up the rest.
+ */
+function foldForMove(unitEl) {
+  if (document.body.classList.contains("ws-boxmove")) return;
+  const ws = document.getElementById("worksheet");
+  const top = unitEl.getBoundingClientRect().top, height = ws.offsetHeight;
+  document.body.classList.add("ws-boxmove");
+  ws.style.minHeight = height + "px";
+  const short = top - unitEl.getBoundingClientRect().top - window.scrollY;
+  if (short > 0) {
+    ws.style.paddingTop = short + "px";
+    ws.style.minHeight = (height + short) + "px";
+  }
+  holdTop(unitEl, top);
+}
+/** Blocks go back to how the medic had them. The caller re-places the page (holdTop). */
+function endFoldForMove() {
+  const ws = document.getElementById("worksheet");
+  document.body.classList.remove("ws-boxmove");
+  ws.style.minHeight = ws.style.paddingTop = "";
+}
+
 /* ---- auto-scroll ---- */
 
 const DRAG_EDGE = 56, DRAG_SCROLL_MAX = 14;
@@ -4713,8 +4839,12 @@ function startAutoScroll() {
     let delta = 0;
     if (y < DRAG_EDGE) delta = -DRAG_SCROLL_MAX * (DRAG_EDGE - y) / DRAG_EDGE;
     else if (y > vh - DRAG_EDGE) delta = DRAG_SCROLL_MAX * (y - (vh - DRAG_EDGE)) / DRAG_EDGE;
+    // the lifted unit follows the pointer, so past the page's own end it would keep
+    // making more page to scroll
+    delta = Math.min(delta, dragState.maxScroll - window.scrollY);
     if (!delta) { scrollRAF = null; return; }
     window.scrollBy(0, delta);
+    followPointer();
     updateDropSlot(y);
     scrollRAF = requestAnimationFrame(step);
   };
@@ -4737,6 +4867,7 @@ function onHandlePointerDown(e) {
   e.preventDefault();
   releaseGrabbed();                    // a pointer drag supersedes any keyboard grab
   handle.setPointerCapture(e.pointerId);
+  if (!unitEl.classList.contains("ws-line")) foldForMove(unitEl);
 
   const ws = document.getElementById("worksheet");
   const wsRect = ws.getBoundingClientRect();
@@ -4751,6 +4882,7 @@ function onHandlePointerDown(e) {
   const originIndex = (originRegion === TOP_REGION ? effectiveTopOrder(ctx) : regionUnits(originRegion, ctx))
     .indexOf(unitKey);
 
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const placeholder = el("div", "ws-drop-slot");
   placeholder.style.height = rect.height + "px";
   unitEl.parentNode.insertBefore(placeholder, unitEl);
@@ -4768,7 +4900,7 @@ function onHandlePointerDown(e) {
   dragState = {
     handle: handle, unitEl: unitEl, placeholder: placeholder,
     unitKey: unitKey, isLine: isLine, pointerId: e.pointerId,
-    startY: e.clientY, lastY: e.clientY,
+    startY: e.clientY, lastY: e.clientY, startScroll: window.scrollY, maxScroll: maxScroll,
     originLeft: originLeft, originTop: originTop,
     originRegion: originRegion, originIndex: originIndex
   };
@@ -4779,11 +4911,17 @@ function onHandlePointerDown(e) {
   document.addEventListener("keydown", onDragEscape, true);
 }
 
+/** Keep the lifted unit under the pointer, counting any scrolling since the grab. */
+function followPointer() {
+  const ds = dragState;
+  const dy = ds.lastY - ds.startY + window.scrollY - ds.startScroll;
+  ds.unitEl.style.transform = "translate(2px, " + dy + "px) scale(1.01)";
+}
+
 function onHandlePointerMove(e) {
   if (!dragState || e.pointerId !== dragState.pointerId) return;
   dragState.lastY = e.clientY;
-  const dy = e.clientY - dragState.startY;
-  dragState.unitEl.style.transform = "translate(2px, " + dy + "px) scale(1.01)";
+  followPointer();
   updateDropSlot(e.clientY);
   startAutoScroll();
 }
@@ -4865,6 +5003,7 @@ function finishDrag(ds, cancelled) {
   }
 
   if (ds.placeholder.parentNode) ds.placeholder.parentNode.removeChild(ds.placeholder);
+  const top = ds.unitEl.getBoundingClientRect().top;     // where it settled on screen
   ds.unitEl.classList.remove("ws-lifted");
   ds.unitEl.style.cssText = "";
   document.body.classList.remove("ws-dragging");
@@ -4873,8 +5012,13 @@ function finishDrag(ds, cancelled) {
   dragState = null;
 
   const moved = changed && applyMove({ unitKey: ds.unitKey, toRegion: toRegion, toIndex: toIndex, adoptPara: null });
+  if (!ds.isLine) endFoldForMove();
   if (moved) { structuralEdit(); scheduleSave(); }
   else renderWorksheet();
+  if (!ds.isLine) {
+    const now = document.querySelector('#worksheet .ws-sec[data-unit="' + cssEsc(ds.unitKey) + '"]');
+    if (now) holdTop(now, top);
+  }
 }
 
 /** The index applyMove() wants: the destination list's position AFTER the dragged
@@ -4895,10 +5039,12 @@ function dropIndexOf(ds, toRegion) {
  *  one unit reads as "grabbed" at a time, so a stray Enter somewhere else can never
  *  leave a unit looking lifted while the arrows have moved on to a different one. */
 function setGrabbed(handle, unitEl, on) {
-  if (on && grabbedHandle && grabbedHandle !== handle) releaseGrabbed();
-  handle.setAttribute("aria-pressed", on ? "true" : "false");
-  unitEl.classList.toggle("ws-kbgrab", on);
-  grabbedHandle = on ? handle : null;
+  if (!on) { releaseGrabbed(); return; }
+  if (grabbedHandle && grabbedHandle !== handle) releaseGrabbed();
+  handle.setAttribute("aria-pressed", "true");
+  if (!unitEl.classList.contains("ws-line")) foldForMove(unitEl);
+  unitEl.classList.add("ws-kbgrab");
+  grabbedHandle = handle;
 }
 
 function releaseGrabbed() {
@@ -4906,6 +5052,12 @@ function releaseGrabbed() {
   grabbedHandle.setAttribute("aria-pressed", "false");
   const u = grabbedHandle.closest("[data-unit]");
   if (u) u.classList.remove("ws-kbgrab");
+  // a handle left behind by a rebuild is a move still going on (see refocusHandle)
+  if (u && document.body.contains(u) && !u.classList.contains("ws-line")) {
+    const top = u.getBoundingClientRect().top;
+    endFoldForMove();
+    holdTop(u, top);
+  }
   grabbedHandle = null;
 }
 
@@ -4946,7 +5098,7 @@ function onHandleKey(e) {
     if (e.key === "Escape") {                // back to the sentence it came from
       e.preventDefault(); e.stopPropagation();
       const cur = nodeForKey(ui.focusKey);
-      if (cur && unitEl.contains(cur)) focusControl(cur);
+      if (cur && (unitEl.contains(cur) || unitEl.classList.contains("ws-folded"))) focusControl(cur);
       else focusFieldNode(unitEl.querySelector(".ws-field"), true);
     }
     return;
@@ -4975,6 +5127,7 @@ function moveGrabbedUnit(unitEl, dir) {
   const isLine = unitEl.classList.contains("ws-line");
   const all = isLine
     ? Array.prototype.slice.call(document.querySelectorAll("#worksheet .ws-line[data-unit]"))
+        .filter(function (c) { return !c.closest(".ws-folded"); })   // as the pointer path does
     : Array.prototype.slice.call(document.getElementById("worksheet").children)
         .filter(function (c) { return c.matches(".ws-sec, .ws-line.ws-loose"); });
   const target = all[all.indexOf(unitEl) + dir];
@@ -5088,6 +5241,10 @@ function wire() {
     if (first && first.dataset.key !== ui.focusKey) focusFieldNode(first, false);
   });
   ws.addEventListener("pointerdown", onHandlePointerDown);
+  document.addEventListener("pointerdown", function () {
+    // a press anywhere ends a keyboard block move, so its blocks cannot stay folded
+    if (document.body.classList.contains("ws-boxmove") && !dragState) releaseGrabbed();
+  }, true);
   ws.addEventListener("keydown", onHandleKey);
   ws.addEventListener("keydown", onWorksheetTab);
 }
