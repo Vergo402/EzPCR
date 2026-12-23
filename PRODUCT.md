@@ -40,12 +40,12 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
   dispositions, resolve open items, copy, paste into the emsCharts HPI field.
 - emsCharts limits: `PRMAIN.hpi` max 4,000 characters with silent truncation on paste;
   a hard return counts 2 characters; CC / Secondary CC 255; Stretcher Purpose 200.
-- Clinical frame: NYS ALS Collaborative Protocols v26.1 (effective 2026-09-01) and the
+- Clinical frame: NYS ALS Collaborative Protocols v26.3 (effective 2026-12-01) and the
   National Field Triage Red/Yellow criteria. Protocol names stay out of the narrative;
   only medical-control contact and deviations are cited.
 - Service reality: very short transports (receiving hospitals are close). Time-consuming
   en-route interventions (e.g. serial 12-leads on ACS) are exceptions, not defaults.
-- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.15 today). Every
+- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.16 today). Every
   wording, option, or structure change lands there first; the builder's `window.__DOC__`
   mirrors it exactly. Rulings are recorded in the standard's REVISION HISTORY with a date.
 
@@ -75,7 +75,7 @@ own: terse clinical prose, third person, "Pt", unit "35M___". The worksheet's ow
 
 ## Evidence on Hand
 
-- `PCR Narrative Standard DRAFT v0.15.md` — the full standard, 76 KB.
+- `PCR Narrative Standard DRAFT v0.16.md` — the full standard, 92 KB.
 - `PCR Narrative Builder v1.html` — the shipping tool, 523 KB, DOC embedded.
 - `review-model.json` and `tools/extract_review_model.py` — the per-field review model
   behind the Field Ledger artifact.
