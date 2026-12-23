@@ -1,6 +1,6 @@
-# PCR Narrative Standard, Draft v0.13
+# PCR Narrative Standard, Draft v0.14
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
-Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.1 (eff. 9/1/26) and the National Field Triage Red/Yellow criteria. Shell, four dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
+Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.1 (eff. 9/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
 Conventions
 - `___` = fill in. `[ ]` = pick one or delete. `{ }` = note to self, delete before saving.
@@ -14,6 +14,7 @@ Conventions
 - A sentence that two stacked blocks both carry (analgesia withheld, ASA, NTG, GCS after an escalation) is written once. The earliest place in the chart that actually prints it states it — the shell for a sentence hoisted there (12-lead, IV access), otherwise the first stacked block — and later copies leave the worksheet, listed at the foot of their box until the medic shows one. A copy that prints nothing (untouched, set to omit, or deleted) does not count as stating it: the next copy in the chart stays in its box and prints. The twin groups are listed in the builder's DOC meta.
 - Nothing is written until the medic accepts it, and the copied narrative holds only what was accepted. A proposal the medic has not accepted is copied as `___`, never as its text — including when Copy is forced past open items and when the text is edited by hand (Polish). Picking a disposition puts its sentence in play: every blank or proposal in it is an open item until filled or accepted. Copy is clear only when nothing is left to fill or confirm.
 - Scored fields (GCS, NYS-LAMS, burn % BSA) are entered as their components; the builder computes the total. In the sentence the total keeps the position the standard prints.
+- A signed or locked chart is not edited and not deleted. A correction is a late entry in emsCharts that says what changed and why. The late entry carries its own date. It is never backdated.
 
 ---
 
@@ -29,7 +30,9 @@ Pt [+ / - / other…] patent airway, [+/-] breathing w/ initial L/S [bilateral /
 
 **Mental status / CC / History**
 Pt A&Ox___ (P, P, T, E), [A/V/P/U], [+ LOC ~___ min / - LOC / unknown LOC], and complaining of ___ {onset, duration, in pt's words}. [Pt / bystanders / family / healthcare staff / other…] state ___.
+{Delete if none:} Pt's primary language ___, [interpretation by ___ {family: relationship, bilingual crew, PD, language line} / no interpreter available, Hx limited to ___].
 Pt PMHx ___. Meds [per list / noncompliant ___ / other…] {any that apply}. Allergies [NKDA / ___]. {Add: last oral intake, DNR/MOLST status when relevant.}
+{Delete if pt consents in the ordinary way:} [Pt unable to consent: ___ {unresponsive, AMS, critical}, treated under implied consent / Consent given by pt's ___ {health care proxy, guardian, spouse} [on scene / by phone] / Pt is a minor, pt's ___ {mother, father, legal guardian} consents [on scene / by phone], pt assents / other…].
 
 **Assessment**
 Vitals as noted in emsCharts activity log, [stable / concerning for ___] {restate only the numbers that drive the DDx or a treatment}.
@@ -59,7 +62,11 @@ Pt assessed, no ALS intervention indicated: ___ {the reason in one clause: 12-le
 35M___ cancelled [en route / on scene / other…] by ___ {agency, unit, or dispatch} for ___ {e.g. no pt found, pt refused prior to arrival, or BLS handling}. [No pt contact made. / other…] 35M___ returned to service without further incident.
 
 *4) RMA by 35M#*
-Pt [refuses transport / refuses assessment / other…] against medical advice. Pt A&Ox4, [no evidence of AMS, intoxication, head injury, suicidal intent, or irrational behavior / other…], demonstrates capacity by restating in own words the nature of the complaint and the consequences of refusing. Transport to hospital offered. Pt advised that refusing may increase the possibility of serious illness, permanent disability, and death, including ___ {the worst plausible outcome for this complaint}. Pt advised to seek medical attention, follow-up instructions given: ___. Pt confirmed understanding and continues to refuse. Pt advised to call 911 with any return or worsening of symptoms. High-risk refusal [N / Y: ___ {age >65, HR >120 or <50, SBP >200 or <90, RR >29 or <10, CP/SOB/syncope/focal deficit, significant MOI, ALS meds given}, medical control contacted, see above]. RMA signed by pt, witnessed by ___ {PD, family, partner}. Pt left in care of [self / responsible adult ___ / other…]. 35M___ returned to service without further incident.
+Pt [refuses transport / refuses assessment / other…] against medical advice. Pt A&Ox4, [no evidence of AMS, intoxication, head injury, suicidal intent, or irrational behavior / other…], demonstrates capacity by restating in own words the nature of the complaint and the consequences of refusing. Transport to hospital offered. Pt advised that refusing may increase the possibility of serious illness, permanent disability, and death, including ___ {the worst plausible outcome for this complaint}. Pt advised to seek medical attention, follow-up instructions given: ___. Pt confirmed understanding and continues to refuse. Pt advised to call 911 with any return or worsening of symptoms. High-risk refusal [N / Y: ___ {age >65, HR >120 or <50, SBP >200 or <90, RR >29 or <10, CP/SOB/syncope/focal deficit, significant MOI, ALS meds given}, medical control contacted, see above]. RMA signed by pt, witnessed by ___ {PD, family, partner}. Pt left in care of [self / responsible adult ___ / other…]. 35M___ returned to service without further incident. {If an interpreter was used: say that the risks and the restatement went through the interpreter.}
+
+*5) RMA by 35M#, pt under 18*
+{Use in place of 4 when the pt is a minor. No parent or guardian reached: this is not an RMA; contact medical control.}
+Pt is a minor. Pt's ___ {mother, father, legal guardian} [on scene / reached by phone] [refuses transport / refuses assessment / other…] on pt's behalf against medical advice. Parent/guardian shows [no evidence of AMS, intoxication, or irrational behavior / other…] and demonstrates capacity by restating in own words the nature of the complaint and the consequences of refusing. Transport to hospital offered. Parent/guardian advised that refusing may increase the possibility of serious illness, permanent disability, and death, including ___ {the worst plausible outcome for this complaint}. Parent/guardian advised to seek medical attention for pt, follow-up instructions given: ___. Parent/guardian confirmed understanding and continues to refuse. Parent/guardian advised to call 911 with any return or worsening of symptoms. High-risk refusal [N / Y: ___ {abnormal vitals for age, CP/SOB/syncope/focal deficit, significant MOI, ALS meds given}, medical control contacted, see above]. RMA signed by [parent/guardian / ___ {who signed, or why not signed}], witnessed by ___ {PD, family, partner}. Pt left in care of [parent/guardian / ___]. 35M___ returned to service without further incident. {If an interpreter was used: say that the risks and the restatement went through the interpreter.}
 
 ---
 
@@ -654,3 +661,10 @@ No DOC data changes and no version bump: these are builder behavior rulings, shi
 No DOC data change and no version bump.
 
 **v0.13 — 2026-10-26.** PCR-07: removed a personal name from the §26 worked sample ("report given to RN ___"). Wording-only, no DOC data change and no version bump.
+
+**v0.14 — 2026-12-22.** Four additions after a comparison with an outside documentation study guide ("Bombproof Narratives", SurePush). Ruling by A. Vergo, 2026-12-22: the consent sentence prints only when consent is not ordinary.
+- Shell, Mental status / CC / History: new optional language and interpreter sentence after the history sentence (`sh_language_line`).
+- Shell, Mental status / CC / History: new optional consent sentence after the allergies sentence, for implied consent, consent by another person, and a minor (`sh_consent_line`). An ordinary consent prints nothing.
+- Disposition 5, RMA for a pt under 18 (`rmaMinor`, `d_rmam_line`): the parent or guardian refuses, shows capacity, and signs. Disposition 4 is unchanged except for the interpreter note. The standard now has five dispositions.
+- Conventions: late entry rule for a signed or locked chart. Rule only, no builder field.
+- Not yet checked against agency policy: the term "health care proxy", the emancipated minor case, the emsCharts name for a late entry, and the high-risk criteria for a minor.
