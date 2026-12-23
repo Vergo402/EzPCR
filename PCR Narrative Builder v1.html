@@ -120,7 +120,7 @@ button:active { background: var(--tint); }
 #worksheet { display: flex; flex-direction: column; gap: 24px; }
 .ws-sec { display: flex; flex-direction: column; }
 .ws-sechead {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  display: flex; align-items: center; gap: 8px;
   border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 6px;
 }
 .ws-secname { font-family: var(--sans); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .11em; color: var(--ink); margin: 0; }
@@ -137,15 +137,15 @@ button:active { background: var(--tint); }
   flex-shrink: 0; width: 7px; height: 7px; margin: -3px 2px 0; transform: rotate(45deg);
   border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
 }
-/* folded by the medic (.ws-folded), or every block for the length of a block move */
-.ws-folded > .ws-rows, body.ws-boxmove .ws-sec[data-unit] > .ws-rows { display: none; }
-.ws-folded .ws-foldmark, body.ws-boxmove .ws-sec[data-unit] .ws-foldmark { margin: 0 3px 0 0; transform: rotate(-45deg); }
+/* folded by the medic (.ws-folded), or every section while one of them is moved */
+.ws-folded > .ws-rows, body.ws-boxmove .ws-rows { display: none; }
+.ws-folded .ws-foldmark, body.ws-boxmove .ws-foldmark { margin: 0 3px 0 0; transform: rotate(-45deg); }
 .ws-opencount {
   display: none; font-size: 11px; font-weight: 500; color: var(--red-text);
   background: var(--red-bg); border-radius: 4px; padding: 2px 9px; white-space: nowrap;
 }
 .ws-folded > .ws-sechead .ws-opencount:not([hidden]),
-body.ws-boxmove .ws-sec[data-unit] > .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
+body.ws-boxmove .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
 .ws-rows { display: flex; flex-direction: column; }
 .ws-sec.ws-na .ws-rows { color: var(--placeholder); }
 .ws-note { font-size: 11px; color: var(--text-faint); line-height: 1.5; padding: 5px 8px; }
@@ -280,11 +280,7 @@ body.ws-boxmove .ws-sec[data-unit] > .ws-sechead .ws-opencount:not([hidden]) { d
 .ws-line > .ws-para { align-self: flex-start; margin-top: 5px; }
 .ws-para-moved { color: var(--amber-text); border-color: var(--amber-text); }
 
-/* a box's sechead is the only one that ever carries data-unit (shell and disposition
-   heads never do), so scoping the layout fix to that attribute keeps every other
-   sechead's default space-between untouched by construction rather than by reasoning */
-.ws-sec[data-unit] > .ws-sechead { justify-content: flex-start; }
-.ws-sec[data-unit] > .ws-sechead > .ws-sectools { margin-left: auto; }
+.ws-sechead > .ws-sectools { margin-left: auto; }
 
 /* the drag lift needs an offset parent, and this is the only positioned ancestor
    between a unit and the page: without it, left/top would resolve against <body>. */
@@ -817,10 +813,12 @@ const PEDS_UNDER = 15;                         // years
 const CHAR_AMBER = 3200, CHAR_RED = 4000;
 
 /* -------------------------------------------------------------------------
-   A paragraph is named by a TOKEN, not a number. The shell is four fixed
+   A paragraph is named by a TOKEN, not a number. The shell starts as four
    paragraphs — "p1".."p4" — and every stacked block or template is a paragraph
    of its OWN, named by its unit key ("owner:<id>") and printed between p3 and
-   p4 in stack order (see paraOrder). Sentence order is unchanged — only the
+   p4 in stack order. Both follow the sheet once it is rearranged, and a fixed
+   section parted from the one it shares a paragraph with gets its own, named
+   "sec:<id>" (see paraLayout). Sentence order is unchanged — only the
    paragraph boundaries live here. Everything the assembler emits lands in a
    bucket; a token no longer in the order (a box that has since been removed)
    falls back to PARA_FALLBACK, and an empty bucket disappears rather than
@@ -871,9 +869,8 @@ function paraOf(sectionId, lineId) {
  *   "line:<lineId>"    one sentence. A fork's option lines are NOT units of their own:
  *                      they ride with the fork line that owns them (see FORK_PARENT).
  *   "owner:<ownerId>"  one whole block/template box; every row inside moves with it.
- *   "sec:<sectionId>"  a fixed shell region, plus "sec:disposition". Sections are not
- *                      draggable, but they are entries in the top-level order because
- *                      lines are dropped relative to them.
+ *   "sec:<sectionId>"  a fixed shell region, plus "sec:disposition": always on the
+ *                      sheet, but moved whole like a box.
  * A regionKey is a "sec:" or "owner:" key read as a container: where a line lives.
  *
  * Nothing here renders, and nothing here saves. Everything is a pure read of DOC plus
@@ -902,8 +899,8 @@ function homeRegionOf(lineId) {
  * HOME section, so dragging a sentence somewhere else does not silently re-file it —
  * only an override does that. A box IS a paragraph, so its home token is its own key,
  * and a line the box owns answers with that same token.
- * "sec:" keys are an extension used by applyMove()'s neighbour scan: a section cannot
- * be dragged, but it is a legitimate neighbour to inherit a paragraph from.
+ * "sec:" keys are an extension used by applyMove()'s neighbour scan: a section is a
+ * legitimate neighbour to inherit a paragraph from.
  * @param {string} unitKey @returns {string} a paragraph token
  */
 function homeParaOf(unitKey) {
@@ -921,19 +918,73 @@ function homeParaOf(unitKey) {
   return PARA_FALLBACK;
 }
 
+/** The shell paragraphs a fixed section fills. Assessment is the one that fills two. */
+function sectionParas(key) {
+  if (key === "sec:sh_assessment") return ["p2", "p3"];
+  return [homeParaOf(key)];
+}
+/** The section whose paragraph keeps the plain token when its group is split up. */
+const PARA_HOME = { p1: "sec:sh_dispatch", p2: "sec:sh_assessment", p3: "sec:sh_assessment", p4: "sec:disposition" };
+
 /**
- * Every paragraph, in PRINT order: the three shell paragraphs that open the narrative,
- * then one paragraph per stacked box in the order the top-level arrangement holds them,
- * then the disposition. Dragging a box reorders the boxes among themselves; it cannot
- * lift one out from between p3 and p4, which is the frame the standard fixes.
- * @param {Object} ctx @returns {Array<string>} paragraph tokens
+ * The paragraphs of the narrative as the sheet is arranged now. They print in the sheet's
+ * own top-to-bottom order, with one standing exception: Secondary, as long as it is the
+ * next fixed section after Assessment, prints with the impression and ahead of the blocks
+ * that sit between them. Neighbouring sections that share a shell paragraph run together;
+ * anything between them breaks the paragraph in two. The default arrangement therefore
+ * gives p1, p2, p3, one per box, p4.
+ * @param {Object} ctx
+ * @returns {{order:Array<string>, at:Object, loose:Object, place:Map}}
+ *   order  tokens in print order
+ *   at     "sec:<id>" -> shell token -> the token that section's text prints under now
+ *   loose  "line:<id>" at the top level -> the same map, from the sections above it
  */
-function paraOrder(ctx) {
-  const owners = [];
-  effectiveTopOrder(ctx).forEach(function (key) {
-    if (String(key).indexOf("owner:") === 0) owners.push(key);
+function paraLayout(ctx) {
+  const sheet = effectiveTopOrder(ctx);
+  const print = sheet.slice();
+  const secs = sheet.filter(function (k) { return k.indexOf("sec:") === 0; });
+  if (secs.indexOf("sec:sh_secondary") === secs.indexOf("sec:sh_assessment") + 1) {
+    print.splice(print.indexOf("sec:sh_secondary"), 1);
+    print.splice(print.indexOf("sec:sh_assessment") + 1, 0, "sec:sh_secondary");
+  }
+  const runs = [], at = Object.create(null), loose = Object.create(null);
+  print.forEach(function (key) {
+    if (key.indexOf("owner:") === 0) { runs.push({ token: key }); return; }
+    if (key.indexOf("sec:") !== 0) return;            // a loose line sits in a paragraph, it is not one
+    sectionParas(key).forEach(function (p) {
+      const last = runs[runs.length - 1];
+      if (last && last.shell === p) { last.members.push(key); return; }
+      runs.push({ shell: p, members: [key] });
+    });
   });
-  return ["p1", "p2", "p3"].concat(owners, ["p4"]);
+  const order = runs.map(function (run) {
+    if (!run.shell) return run.token;
+    const token = run.members.indexOf(PARA_HOME[run.shell]) >= 0 ? run.shell : run.members[0];
+    run.members.forEach(function (key) { (at[key] || (at[key] = {}))[run.shell] = token; });
+    return token;
+  });
+  PARA_SHELL.forEach(function (p) { if (order.indexOf(p) < 0) order.push(p); });
+  const above = {};
+  sheet.forEach(function (key) {
+    if (at[key]) Object.assign(above, at[key]);
+    else if (key.indexOf("line:") === 0) loose[key] = Object.assign({}, above);
+  });
+  return { order: order, at: at, loose: loose, place: placementIndex(ctx.d) };
+}
+function paraOrder(ctx) { return paraLayout(ctx).order; }
+
+/**
+ * A stored or home token names a SHELL paragraph; this says which paragraph that is once
+ * sections have moved: the one of the section the unit sits in, else of the section it
+ * comes from, so whatever is inside a section travels with it.
+ */
+function livePara(token, unitKey, lay) {
+  if (PARA_SHELL.indexOf(token) < 0) return token;
+  const home = unitKey.indexOf("line:") === 0 ? homeRegionOf(unitKey.slice(5)) : unitKey;
+  const spot = lay.place.get(unitKey);
+  const maps = [spot === TOP_REGION ? lay.loose[unitKey] : lay.at[spot || home], lay.at[home]];
+  for (let i = 0; i < maps.length; i++) if (maps[i] && maps[i][token]) return maps[i][token];
+  return token;
 }
 
 /**
@@ -1208,8 +1259,8 @@ function inheritedPara(unitKey, ctx) {
  * nothing else — no redraw, no save — so the caller keeps control of both.
  *
  * @param {{unitKey:string, toRegion:string, toIndex:number, adoptPara:?string}} move
- *   unitKey    "line:<id>" or "owner:<id>". A box carries its whole region with it, so
- *              it has nowhere to go but among the top-level units.
+ *   unitKey    "line:<id>", "owner:<id>" or "sec:<id>". The last two carry their region, so
+ *              they have nowhere to go but among the top-level units.
  *   toRegion   a regionKey, or TOP_REGION ("__top__") for the top level.
  *   toIndex    an index into the destination list AFTER the unit has been taken out of
  *              wherever it was: 0 is first, the list's length is last. Stating it
@@ -1224,13 +1275,15 @@ function applyMove(move) {
   const key = String(move.unitKey);
   const isOwner = key.indexOf("owner:") === 0;
   const isLine = key.indexOf("line:") === 0;
-  if (!isOwner && !isLine) return false;
+  const isSec = key.indexOf("sec:") === 0;
+  if (!isOwner && !isLine && !isSec) return false;
   // A fork's option line has no place of its own to move to — it rides with its fork.
   if (isLine && FORK_PARENT[key.slice(5)]) return false;
   const ctx = context();
   const d = ctx.d;
   const to = move.toRegion || TOP_REGION;
-  if (isOwner && to !== TOP_REGION) return false;
+  if (!isLine && to !== TOP_REGION) return false;
+  if (isSec && defaultTopOrder(ctx).indexOf(key) < 0) return false;
   if (to !== TOP_REGION && !regionExists(to, d)) return false;
 
   // Freeze first, and only what this move touches: an untouched list stays absent so
@@ -1257,7 +1310,8 @@ function applyMove(move) {
   // among themselves and nothing else. Without this it would inherit its NEIGHBOUR's
   // token, which — via rowPara's box branch — would empty its own paragraph into the
   // neighbour's and dissolve the box-per-paragraph rule on the first drag.
-  if (isOwner) { delete d.paraOverrides[key]; return true; }
+  // A fixed section answers to paraLayout(), so it has none to store either.
+  if (!isLine) { delete d.paraOverrides[key]; return true; }
 
   const adopted = move.adoptPara != null ? move.adoptPara : inheritedPara(key, ctx);
   // Only a difference from DOC is worth storing; matching it again forgets the override.
@@ -2441,7 +2495,7 @@ function paragraphs(asm) {
   const d = draft();
   const ctx = context();
   const index = globalUnitIndex(ctx);
-  const order = paraOrder(ctx);
+  const lay = paraLayout(ctx), order = lay.order;
   const overrides = d.paraOverrides || {};
   const rows = [];
   let carried = -1;                        // before any known row: sorts to the front
@@ -2451,7 +2505,7 @@ function paragraphs(asm) {
       const at = index.get("line:" + unitId);
       if (at != null) carried = at;
       rows.push({ row: l, sort: at != null ? at : carried, seq: rows.length,
-                  para: rowPara(unitId, l, overrides) });
+                  para: livePara(rowPara(unitId, l, overrides), "line:" + unitId, lay) });
     });
   });
   // ES2020's sort IS stable; the tiebreak is written out anyway because assembly order
@@ -2787,7 +2841,39 @@ function hiddenChip(sec, match) {
 function makeParaBadge(unitKey, ctx) {
   const token = unitBadgePara(unitKey, ctx.d);
   const cls = "ws-para" + (token !== homeParaOf(unitKey) ? " ws-para-moved" : "");
-  return el("span", cls, "¶" + (paraIndexOf(token, paraOrder(ctx)) + 1));
+  const lay = paraLayout(ctx);
+  return el("span", cls, "¶" + (paraIndexOf(livePara(token, unitKey, lay), lay.order) + 1));
+}
+/** The fixed sections the medic has moved: those left over once the longest run still in
+ *  the default order is set aside, so moving one section marks that one and not the rest. */
+function movedSections(ctx) {
+  const isSec = function (k) { return k.indexOf("sec:") === 0; };
+  const usual = defaultTopOrder(ctx).filter(isSec);
+  const now = effectiveTopOrder(ctx).filter(isSec);
+  const best = [];                       // best[i]: the longest in-order run ending at now[i]
+  let kept = [];
+  now.forEach(function (key, i) {
+    let run = [];
+    for (let j = 0; j < i; j++) {
+      if (usual.indexOf(now[j]) < usual.indexOf(key) && best[j].length > run.length) run = best[j];
+    }
+    best[i] = run.concat(key);
+    if (best[i].length > kept.length) kept = best[i];
+  });
+  return now.filter(function (k) { return kept.indexOf(k) < 0; });
+}
+/** A fixed section's pill: where its text starts printing, amber once it has been moved. */
+function makeSectionBadge(key, ctx) {
+  const lay = paraLayout(ctx);
+  const at = paraIndexOf(livePara(sectionParas(key)[0], key, lay), lay.order);
+  return el("span", "ws-para" + (movedSections(ctx).indexOf(key) >= 0 ? " ws-para-moved" : ""), "¶" + (at + 1));
+}
+/** Make a fixed section a unit that moves whole, the way ownerBox does for a box. */
+function sectionUnit(sec, key, ctx) {
+  sec.dataset.unit = key;
+  const head = sec.querySelector(".ws-sechead");
+  head.insertBefore(markTool(makeHandle("Reorder section"), "move:" + sec.dataset.section), head.firstChild);
+  sec._tools.appendChild(makeSectionBadge(key, ctx));
 }
 
 /**
@@ -2973,7 +3059,8 @@ function sectionNode(host, id, name) {
   fold.appendChild(el("span", "ws-foldmark"));
   fold.appendChild(el("span", "", name));
   markTool(fold, "fold:" + id);
-  fold.addEventListener("click", function () {
+  fold.addEventListener("click", function (e) {
+    if (nameDragged && e.detail) { nameDragged = false; return; }    // the end of a drag, not a press
     setFolded(sec, !isFolded(sec));
     renderWorksheet();                     // moves the cursor out of a section that just closed
   });
@@ -3032,6 +3119,7 @@ function paintOpenCounts() {
 function shellSection(host, s, ctx) {
   const d = ctx.d;
   const sec = sectionNode(host, s.id, s.name);
+  sectionUnit(sec, "sec:" + s.id, ctx);
   hiddenChip(sec, function (rec) { return rec.ownerType === "shell" && rec.sectionId === s.id; });
   if (hasBehavior(s, "cancelled-collapse") && ctx.collapse) {
     const lbl = el("label", "pt-contact");
@@ -3141,6 +3229,7 @@ function ownerBox(host, ownerRec, ctx) {
 
 function dispositionSection(host, ctx) {
   const sec = sectionNode(host, "disposition", "Disposition");
+  sectionUnit(sec, "sec:disposition", ctx);
   hiddenChip(sec, function (rec) { return rec.ownerType === "disposition"; });
   lineRow(sec._rows, DISPO_LINE, ctx);
   const skipped = twinSkipped();
@@ -4934,7 +5023,7 @@ function updateDropSlot(clientY) {
 function holdTop(node, top) { window.scrollBy(0, node.getBoundingClientRect().top - top); }
 
 /**
- * Fold every block to its heading while one of them is moved, so the move is a few
+ * Fold every section to its heading while one of them is moved, so the move is a few
  * headings long instead of screens. The grabbed heading stays under the pointer: the
  * page keeps its old height (so there is room to scroll), and when the blocks folded
  * above it were more than the page can scroll back, padding makes up the rest.
@@ -5003,7 +5092,38 @@ function startAutoScroll() {
 function onHandlePointerDown(e) {
   if (dragState || e.button !== 0) return;
   const handle = e.target.closest ? e.target.closest(".ws-handle") : null;
-  if (!handle) return;
+  if (handle) startDrag(handle, e);
+}
+
+/** A section's name drags it too: people grab the heading, not the dots. The name is also
+ *  the fold button, so a press only becomes a drag once it has travelled, and the click
+ *  that ends such a drag is swallowed. Mouse and pen only: a finger there is scrolling. */
+const NAME_DRAG_START = 5;       // px
+let nameDragged = false;
+function onNamePointerDown(e) {
+  nameDragged = false;
+  if (dragState || e.button !== 0 || e.pointerType === "touch") return;
+  const name = e.target.closest ? e.target.closest(".ws-fold") : null;
+  if (!name) return;
+  const move = function (m) {
+    if (m.pointerId !== e.pointerId || Math.abs(m.clientY - e.clientY) < NAME_DRAG_START) return;
+    stop();
+    if (!document.body.contains(name)) return;
+    nameDragged = true;
+    startDrag(name, m);
+  };
+  const stop = function () {
+    document.removeEventListener("pointermove", move);
+    document.removeEventListener("pointerup", stop);
+    document.removeEventListener("pointercancel", stop);
+  };
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerup", stop);
+  document.addEventListener("pointercancel", stop);
+}
+
+/** Lift the unit `handle` belongs to and follow the pointer until it is let go. */
+function startDrag(handle, e) {
   const unitEl = handle.closest("[data-unit]");
   if (!unitEl) return;
   e.preventDefault();
@@ -5383,6 +5503,7 @@ function wire() {
     if (first && first.dataset.key !== ui.focusKey) focusFieldNode(first, false);
   });
   ws.addEventListener("pointerdown", onHandlePointerDown);
+  ws.addEventListener("pointerdown", onNamePointerDown);
   document.addEventListener("pointerdown", function () {
     // a press anywhere ends a keyboard block move, so its blocks cannot stay folded
     if (document.body.classList.contains("ws-boxmove") && !dragState) releaseGrabbed();

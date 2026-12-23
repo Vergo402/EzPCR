@@ -267,7 +267,7 @@ A warm paper-and-pencil palette: two off-whites, one ink, four greys, and three 
 
 Two panes on a 1600px-max centered grid: the worksheet (1.06fr) and the sticky preview pane (1fr), gap 16px, padding 16px; at 1100px and up the gap and padding grow to 20px. Below 1100px the panes stack and the preview loses its stickiness. The top bar is sticky at the top (10px 16px padding, flex-wrapped controls pushed right); the status bar is sticky at the bottom. The preview pane sits at top: 66px with a max height of the viewport less 84px; the narrative scrolls inside it while the foot strip stays put.
 
-The worksheet is a column of sections 24px apart. Each section has a head (name left, tools right; 6px padding above the hairline, 6px margin below it), then rows. The name is the section's fold control: a small ink chevron before it, down when open and right when folded, in a 24px target; folded, the section is its head alone. A row is a flex-wrapped line of label + fields with 3px 8px padding, a 28px minimum height, and a 2px/8px gap, baseline-aligned — focused or not — with a transparent 1px border reserved so focus never shifts layout. Every row's label sits right-aligned in one fixed 8.75rem column with its value beside it, so values share a left edge down the sheet. Continuation rows (a line's later fields, `ws-sub-1`) sit flush, with no indent and no left rule; a second level (`ws-sub-2`) still indents 36px under the 2px rule, and a fork's chosen arm keeps its 14px indent and rule. The twin footer, a row's note, and the in-row key hint all align to the value column. A row's note shows while the row is focused; a fixed sentence has no field to focus, so its note always shows. Rows reach a scroll-margin of 78px so keyboard focus lands below the sticky bar.
+The worksheet is a column of sections 24px apart. Each section has a head (name left, tools right; 6px padding above the hairline, 6px margin below it), then rows. The name is the section's fold control: a small ink chevron before it, down when open and right when folded, in a 24px target; dragging the name moves the section, as its handle does. Folded, the section is its head alone. A row is a flex-wrapped line of label + fields with 3px 8px padding, a 28px minimum height, and a 2px/8px gap, baseline-aligned — focused or not — with a transparent 1px border reserved so focus never shifts layout. Every row's label sits right-aligned in one fixed 8.75rem column with its value beside it, so values share a left edge down the sheet. Continuation rows (a line's later fields, `ws-sub-1`) sit flush, with no indent and no left rule; a second level (`ws-sub-2`) still indents 36px under the 2px rule, and a fork's chosen arm keeps its 14px indent and rule. The twin footer, a row's note, and the in-row key hint all align to the value column. A row's note shows while the row is focused; a fixed sentence has no field to focus, so its note always shows. Rows reach a scroll-margin of 78px so keyboard focus lands below the sticky bar.
 
 The spacing scale is small and ad hoc rather than a strict grid: 2, 3, 4, 6, 8, 10, 16, 20, 24px. 6px is the gap inside a control cluster, 8px between controls, 16/20px between panes, 24px between worksheet sections. Control heights step down with importance: 34px for Copy and Polish at the preview's foot; 30px for top-bar selects, buttons, and inputs; 26px for in-row inputs and sub-pills; 25px pills; 24px open-detail buttons; 22px N/A toggle and hidden or twin chips.
 
@@ -278,7 +278,7 @@ Flat by default. Depth on the page is drawn with rules, tints, and inversion: a 
 ### Shadow Vocabulary
 - **Focused row** (`box-shadow: 0 1px 3px rgba(60,50,30,.10)`): the one in-flow shadow; paired with the ink border on the row that has keyboard focus.
 - **Active tab** (`box-shadow: 0 1px 2px rgba(60,50,30,.1)`): the selected draft tab in the switcher.
-- **Lifted** (`box-shadow: 0 6px 16px rgba(60,50,30,.18)`): a line or block being dragged or keyboard-grabbed. While a block is lifted every block shows as its head alone, so the move is short; they reopen as they were on the drop.
+- **Lifted** (`box-shadow: 0 6px 16px rgba(60,50,30,.18)`): a line or section being dragged or keyboard-grabbed. While a section is lifted every section shows as its head alone, so the move is short; they reopen as they were on the drop.
 - **Popup** (`box-shadow: 0 8px 24px rgba(60,50,30,.18)`): the add-block and add-template popups and the hidden-items popover.
 - **Modal** (`box-shadow: 0 20px 60px rgba(60,50,30,.25)`): the modal card over a warm scrim, `rgba(35,32,26,.38)` — Pencil Ink at 38%, not black.
 - **Cursor ring** (`box-shadow: 0 0 0 1.5px #23201A inset`): the pill under the keyboard cursor; and `inset 0 -2px 0` ink as the underline bar on the preview's focused fragment.
@@ -304,7 +304,7 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Toggle (Polish):** a secondary button, 34px tall beside Copy, that inverts to ink when on.
 - **Danger (modal confirm):** Fired Red fill with Cream Page text, not white.
 - **Open detail:** 24px, 12px text, Given Green text on a dashed Rule Strong border; hover → green wash and rule.
-- **Focus:** a 2px Pencil Ink outline, 2px offset, on every focusable control. In the worksheet Tab walks fields and visible tools (section names, block handles, sub-type pills, N/A, restore and twin chips, remove, second narrative) in reading order; Escape in a field reveals and focuses its sentence's handle, and Escape again returns. An action that removes the focused control hands focus to the nearest field.
+- **Focus:** a 2px Pencil Ink outline, 2px offset, on every focusable control. In the worksheet Tab walks fields and visible tools (section names and handles, sub-type pills, N/A, restore and twin chips, remove, second narrative) in reading order; Escape in a field reveals and focuses its sentence's handle, and Escape again returns. An action that removes the focused control hands focus to the nearest field.
 
 ### Pills / Chips
 - **Style:** 25px full pills, 0 11px, 12px sans, Bright Leaf on a Rule Strong border.
@@ -351,7 +351,7 @@ A sentence already stated earlier in the chart leaves its box entirely; what rem
 - **Do** keep every control border and input rule at Rule Strong (#948870) or darker, so it holds 3:1 against the page.
 - **Do** reach for the warm-brown shadow (rgba(60,50,30,…)) only when something floats — popup, lifted drag, modal.
 - **Do** keep the sans at 400 and 500 and the serif at 400–600; set the narrative in Source Serif 4 at 1.75 leading.
-- **Do** reveal secondary controls (sentence drag handle, delete ×) on hover with the 120 ms opacity fade, and leave them visible on touch. A block's own drag handle is always visible.
+- **Do** reveal secondary controls (sentence drag handle, delete ×) on hover with the 120 ms opacity fade, and leave them visible on touch. A section's or block's own drag handle is always visible.
 
 ### Don't:
 - **Don't** introduce a second accent hue; blue, teal, or purple do not exist in this system.

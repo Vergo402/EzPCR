@@ -27,8 +27,9 @@ that justify a decision appear.
 ## Positioning
 
 Chronological append with accept-to-emit. Call-type blocks and templates stack in the
-order things happened and each prints as its own paragraph between assessment and
-disposition; nothing is replaced. Nothing prints until the medic accepts it (defaults are
+order things happened and each prints as its own paragraph, by default between assessment
+and disposition; any section or block can be moved and the narrative follows. Nothing is
+replaced. Nothing prints until the medic accepts it (defaults are
 faint proposals, not emissions). A sentence two stacked blocks both carry is stated once,
 at the earliest place in the chart. The result reads as a record of the call, not a form
 dump — which a stock emsCharts template or dictation cannot truthfully produce.
