@@ -425,7 +425,7 @@ body.ws-dragging { user-select: none; -webkit-user-select: none; }
   </div>
 </header>
 
-<div id="keyhint-bar">↵ accept · type to change · Tab skip · nothing is written until you accept it</div>
+<div id="keyhint-bar">↵ accept · type to change · Tab next · Esc sentence handle: ↵ then ↑↓ moves it, Delete removes it · nothing is written until you accept it</div>
 
 <main id="panes">
   <section id="form-pane">
@@ -2425,6 +2425,7 @@ function renderTopbar() {
   cs.value = d.category || "";
 
   const sw = document.getElementById("draft-switcher");
+  const onTab = sw.contains(document.activeElement);
   sw.innerHTML = "";
   sw.hidden = state.drafts.length < 2;
   state.drafts.forEach(function (dr, i) {
@@ -2435,6 +2436,7 @@ function renderTopbar() {
     });
     sw.appendChild(b);
   });
+  if (onTab) refocus(sw.querySelector(".active"));
 
   const chip = document.getElementById("draft-chip");
   chip.hidden = state.drafts.length < 2;
@@ -2505,9 +2507,18 @@ function unitBadgePara(unitKey, d) {
  *  No click behavior yet — piece 4 wires the drag itself. */
 function makeHandle(label) {
   const b = el("button", "ws-handle");
-  b.type = "button";
+  b.type = "button"; b.tabIndex = -1;      // keyboard route: Escape from any field of the sentence
   b.setAttribute("aria-label", label);
   b.appendChild(el("span", "ws-dots"));
+  return b;
+}
+
+/** Mark a worksheet button as a Tab stop. The worksheet is ONE stop in the page's own tab
+ *  order (the cursor's control); inside it onWorksheetTab walks fields and tools together,
+ *  so a tool carries tabIndex -1. `key` is how a rebuild finds the same tool again. */
+function markTool(b, key) {
+  b.tabIndex = -1;
+  b.dataset.tool = key;
   return b;
 }
 
@@ -2582,6 +2593,7 @@ function hiddenChip(sec, match) {
   const chip = el("button", "ws-hidden-chip", "+ " + entries.length + " hidden");
   chip.type = "button";
   chip.title = "restore deleted material";
+  markTool(chip, "hidden:" + sec.dataset.section);
   const pop = el("div", "ws-hidden-pop");
   pop.hidden = true;
   pop.appendChild(el("div", "popup-head", "Restore"));
@@ -2592,6 +2604,9 @@ function hiddenChip(sec, match) {
       e.stopPropagation();
       setHidden(en.key, false);
       structuralEdit();
+      const cut = en.key.indexOf(":") + 1;
+      if (en.key.indexOf("line:") === 0) landOn(firstFieldOfLine(en.key.slice(cut)));
+      else landOn(nodeForKey(en.key.slice(cut)));
     });
     pop.appendChild(row);
   });
@@ -2600,7 +2615,9 @@ function hiddenChip(sec, match) {
     const willOpen = pop.hidden;
     closeHiddenPops();
     pop.hidden = !willOpen;
+    if (willOpen) focusPopupRow(pop, 0);
   });
+  wirePopupKeys(chip, pop);
   wrap.appendChild(chip);
   wrap.appendChild(pop);
   sec._tools.appendChild(wrap);
@@ -2674,6 +2691,7 @@ function twinChipOn(row, lineId) {
   const chip = el("button", "ws-hidden-chip ws-twin-chip", "shown twice · hide");
   chip.type = "button";
   chip.title = "state this once only";
+  markTool(chip, "twin:" + lineId);
   chip.addEventListener("click", function (e) {
     e.stopPropagation();
     const d = draft();
@@ -2726,11 +2744,13 @@ function twinFooter(sec, match) {
       const pill = el("button", "ws-hidden-chip ws-twin-chip", (line.label || id) + " · show");
       pill.type = "button";
       pill.title = "state this a second time anyway";
+      markTool(pill, "twin:" + id);
       pill.addEventListener("click", function (e) {
         e.stopPropagation();
         const d = draft();
         (d.showAnyway || (d.showAnyway = {}))["line:" + id] = true;
         structuralEdit();
+        landOn(firstFieldOfLine(id));
       });
       foot.appendChild(pill);
     });
@@ -2751,6 +2771,7 @@ function renderWorksheet() {
   const ws = document.getElementById("worksheet");
   const hadFocus = ws.contains(document.activeElement);
   const caret = textCaret(document.activeElement);
+  const place = notePlace();
   ws.innerHTML = "";
   const ownerByKey = Object.create(null);
   ctx.owners.forEach(function (o) { ownerByKey["owner:" + o.owner.id] = o; });
@@ -2774,8 +2795,12 @@ function renderWorksheet() {
     }
   });
   ui.condSig = condSignature(ctx);
-  settleFocus();
-  if (hadFocus) restoreWorksheetFocus(caret);
+  const was = ui.focusKey;
+  settleFocus(place);
+  if (hadFocus && !refocus(toolForKey(place.tool))) {
+    if (was && was !== ui.focusKey) landOn(nodeForKey(ui.focusKey));   // moved: bring it into view
+    else restoreWorksheetFocus(caret);
+  }
 }
 
 function sectionNode(host, id, name) {
@@ -2800,7 +2825,12 @@ function shellSection(host, s, ctx) {
     const lbl = el("label", "pt-contact");
     const cb = document.createElement("input");
     cb.type = "checkbox"; cb.checked = !!d.ptContactMade;
-    cb.addEventListener("change", function () { d.ptContactMade = cb.checked; structuralEdit(); });
+    markTool(cb, "contact:" + s.id);
+    cb.addEventListener("change", function () { 
+      d.ptContactMade = cb.checked;
+      structuralEdit();
+      landOn(document.querySelector('#worksheet .ws-sec[data-section="' + cssEsc(s.id) + '"] .ws-field'));
+    });
     lbl.appendChild(cb); lbl.appendChild(document.createTextNode(" pt contact made"));
     sec._rows.appendChild(lbl);
     return;
@@ -2808,6 +2838,7 @@ function shellSection(host, s, ctx) {
   if (ctx.doaActive && hasBehavior(s, "doa-na")) {
     const btn = el("button", "na-toggle" + (d.naSections[s.id] ? " on" : ""), "N/A");
     btn.type = "button";
+    markTool(btn, "na:" + s.id);
     btn.addEventListener("click", function () {
       if (d.naSections[s.id]) delete d.naSections[s.id]; else d.naSections[s.id] = true;
       structuralEdit();
@@ -2846,13 +2877,14 @@ function ownerBox(host, ownerRec, ctx) {
   const sec = sectionNode(host, kind + "_" + owner.id, owner.name);
   sec.dataset.unit = unitKey;
   const head = sec.querySelector(".ws-sechead");
-  head.insertBefore(makeHandle("Reorder block"), head.firstChild);
+  head.insertBefore(markTool(makeHandle("Reorder block"), "move:" + owner.id), head.firstChild);
   hiddenChip(sec, function (rec) {
     return rec.ownerId === owner.id && (rec.ownerType === "block" || rec.ownerType === "template");
   });
   sec._tools.appendChild(makeParaBadge(unitKey, ctx));
   const x = el("button", "rm-block", "×");
   x.type = "button"; x.title = "remove " + kind;
+  markTool(x, "remove:" + owner.id);
   x.addEventListener("click", function () { removeBlock(owner.id); });
   sec._tools.appendChild(x);
   if (owner.intro) sec._rows.appendChild(el("div", "ws-note", owner.intro));
@@ -2862,6 +2894,7 @@ function ownerBox(host, ownerRec, ctx) {
     owner.subBlocks.forEach(function (sb) {
       const b = el("button", "sub-pill" + (subActive(owner, sb) ? " on" : ""), sb.name);
       b.type = "button";
+      markTool(b, "sub:" + owner.id + ":" + sb.id);
       b.addEventListener("click", function () { toggleSub(owner, sb, multi); });
       row.appendChild(b);
     });
@@ -3228,6 +3261,11 @@ function cssEsc(s) { return String(s).replace(/["\\]/g, "\\$&"); }
 function fieldNodes() {
   return Array.prototype.slice.call(document.querySelectorAll("#worksheet .ws-field"));
 }
+/** The fields the cursor may stand on: a section marked N/A is inert, so focus sent
+ *  into one would fall out of the page. */
+function liveFields() {
+  return fieldNodes().filter(function (n) { return !n.closest(".ws-na"); });
+}
 function isUnresolved(n) {
   return n.classList.contains("ws-amber") || n.classList.contains("ws-proposed");
 }
@@ -3277,19 +3315,56 @@ function focusControl(n, caret) {
     if (caret != null && target.setSelectionRange) target.setSelectionRange(caret, caret);
   } catch (err) { /* silent no-op */ }
 }
-/** After a rebuild: keep the cursor where it was, else park it on the first open item. */
-function settleFocus() {
-  const all = fieldNodes();
+/** Where focus stands just before a rebuild: the tool holding it, if one does, and the
+ *  live fields split at that point, so a control that vanishes hands over to a neighbour. */
+function notePlace() {
+  const keys = liveFields().map(function (n) { return n.dataset.key; });
+  const act = document.activeElement;
+  const tool = (act && act.dataset && act.dataset.tool) || null;
+  let at = keys.indexOf(ui.focusKey);
+  if (tool) {
+    at = liveFields().filter(function (n) {
+      return act.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_PRECEDING;
+    }).length;
+  }
+  return { tool: tool, keys: keys, at: at };
+}
+function toolForKey(key) {
+  if (!key) return null;
+  return document.querySelector('#worksheet [data-tool="' + cssEsc(key) + '"]');
+}
+/** The nearest field that outlived the rebuild: forward first, then back. */
+function survivor(place) {
+  if (!place || place.at < 0) return null;
+  const live = function (key) { const n = nodeForKey(key); return n && !n.closest(".ws-na") ? n : null; };
+  for (let i = place.at; i < place.keys.length; i++) { const n = live(place.keys[i]); if (n) return n; }
+  for (let i = place.at - 1; i >= 0; i--) { const n = live(place.keys[i]); if (n) return n; }
+  return null;
+}
+/** After a rebuild: keep the cursor where it was, else on the nearest field that is still
+ *  there, else park it on the first open item. A cleared cursor always parks. */
+function settleFocus(place) {
+  const all = liveFields();
   if (!all.length) { ui.focusKey = null; return; }
   let n = nodeForKey(ui.focusKey);
-  if (!n) {
-    n = all.find(isUnresolved) || all[0];
+  const lostTool = place && place.tool && !toolForKey(place.tool);
+  if (!n || n.closest(".ws-na") || (lostTool && ui.focusKey)) {
+    const prev = n ? ui.focusKey : null;
+    n = (ui.focusKey && survivor(place)) || all.find(isUnresolved) || all[0];
     ui.focusKey = n.dataset.key;
+    if (prev && prev !== ui.focusKey) repaintField(prev);
     n = repaintField(ui.focusKey) || n;
   }
   const row = n.closest(".ws-row");
   if (row) row.classList.add("ws-focused");
   markPreviewFocus();
+}
+/** Put the cursor on `n` after an action that brought it (back) onto the page. */
+function landOn(n) {
+  if (!n) return;
+  focusFieldNode(n, false);
+  const live = nodeForKey(ui.focusKey);
+  if (live) live.scrollIntoView({ block: "center" });
 }
 function restoreWorksheetFocus(caret) { focusControl(nodeForKey(ui.focusKey), caret); }
 /** Hand focus back to `n` if it is still on the page; true when it took it. */
@@ -3357,6 +3432,18 @@ function textControl(n, box, f) {
     dl.id = listId;
     HOSPITALS.forEach(function (h) { dl.appendChild(new Option(h, h)); });
     box.appendChild(dl);
+    // up/down step through the hospitals, starting at the first one that holds the typed text
+    n._suggest = function (dir) {
+      const typed = input.value.trim().toLowerCase();
+      const names = HOSPITALS.map(function (h) { return h.toLowerCase(); });
+      const on = names.indexOf(typed);
+      const hit = names.findIndex(function (h) { return h.indexOf(typed) >= 0; });
+      const count = HOSPITALS.length;
+      let i = on >= 0 ? on + dir : (typed && hit >= 0) ? hit : dir > 0 ? 0 : count - 1;
+      i = (i + count) % count;
+      input.value = HOSPITALS[i];
+      setValue(f.id, input.value);
+    };
   }
   input.style.width = fitWidth(isHosp ? W_MAP[16] : (W_MAP[p.w] || W_MAP[8]),
     hintChars(p.hint) > hintChars(ph) ? p.hint : ph);   // room for whichever runs longer
@@ -3600,8 +3687,8 @@ function openControl(n, box, f) {
 
 /**
  * One roving cursor over FIELDS. Enter accepts and advances to the next open item;
- * Tab steps without accepting and falls through at the ends; arrows move the cursor
- * (up/down) or the highlighted option (left/right); Space toggles a chip.
+ * Tab steps without accepting (onWorksheetTab); arrows move the cursor (up/down) or the
+ * highlighted option (left/right); Space toggles a chip; Escape goes to the sentence's handle.
  */
 function onWorksheetKey(e) {
   const n = e.target.closest ? e.target.closest(".ws-field") : null;
@@ -3615,7 +3702,18 @@ function onWorksheetKey(e) {
     return;
   }
   if (k === "Enter") { e.preventDefault(); acceptField(n); return; }
-  if (k === "Tab") { if (moveFocus(n, e.shiftKey ? -1 : 1)) e.preventDefault(); return; }
+  if (k === "Tab") return;                     // onWorksheetTab
+  if (k === "Escape") {
+    const unit = n.closest(".ws-line");
+    const handle = unit && unit.querySelector(".ws-handle");
+    if (handle) { e.preventDefault(); handle.focus(); }
+    return;
+  }
+  if ((k === "ArrowDown" || k === "ArrowUp") && n._suggest) {
+    e.preventDefault();
+    n._suggest(k === "ArrowDown" ? 1 : -1);
+    return;
+  }
   if (k === "ArrowDown") { e.preventDefault(); moveFocus(n, 1); return; }
   if (k === "ArrowUp") { e.preventDefault(); moveFocus(n, -1); return; }
   if ((k === "ArrowLeft" || k === "ArrowRight") && n._opts) {
@@ -3649,6 +3747,28 @@ function onWorksheetKey(e) {
     typeOther(n, k);
   }
 }
+/**
+ * Tab inside the worksheet: every live field and every tool (sub-type pill, N/A, restore,
+ * remove…) in reading order. At either end it falls through to the page. Reads
+ * activeElement, not the event's target: a popup closing on this Tab has moved focus.
+ */
+function onWorksheetTab(e) {
+  if (e.key !== "Tab" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const act = document.activeElement;
+  if (!act || !e.currentTarget.contains(act)) return;
+  releaseGrabbed();
+  const from = act.closest(".ws-field") || act;
+  const stops = Array.prototype.filter.call(
+    document.querySelectorAll("#worksheet .ws-field, #worksheet [data-tool]"),
+    function (n) { return n !== from && !n.closest(".ws-na .ws-rows"); });
+  const side = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+  const ahead = stops.filter(function (n) { return from.compareDocumentPosition(n) & side; });
+  const to = e.shiftKey ? ahead[ahead.length - 1] : ahead[0];
+  if (!to) return;
+  e.preventDefault();
+  if (to.dataset.tool) { to.focus({ preventScroll: true }); to.scrollIntoView({ block: "center" }); }
+  else focusFieldNode(to, true);
+}
 function typeOther(n, ch) {
   const f = n._f, d = draft();
   if (f.p && f.p.multi) {
@@ -3662,7 +3782,7 @@ function typeOther(n, ch) {
   focusControl(nodeForKey(ui.focusKey), ch.length);
 }
 function moveFocus(n, dir) {
-  const all = fieldNodes();
+  const all = liveFields();
   const i = all.indexOf(n);
   const j = i + dir;
   if (i < 0 || j < 0 || j >= all.length) return false;
@@ -3685,7 +3805,7 @@ function acceptField(n) {
 }
 /** Next open item after `key`; wraps once; past the last one the cursor leaves for Copy. */
 function advanceFrom(key) {
-  const all = fieldNodes();
+  const all = liveFields();
   const i = all.findIndex(function (n) { return n.dataset.key === key; });
   for (let j = i + 1; j < all.length; j++) {
     if (isUnresolved(all[j])) { focusFieldNode(all[j], true); return; }
@@ -4042,6 +4162,7 @@ function maybeHandoffButton(host, owner, ctx) {
   }
   const b = el("button", "handoff-btn", h.buttonLabel || "Start second narrative");
   b.type = "button";
+  markTool(b, "handoff:" + owner.id);
   b.addEventListener("click", function () { startHandoff(owner); });
   host.appendChild(b);
 }
@@ -4065,6 +4186,7 @@ function startHandoff(owner) {
   state.activeDraft = state.drafts.length - 1;
   ui.polishWarned = false;
   renderAll();
+  landOn(liveFields().find(isUnresolved));   // a new chart starts at its first open item
 }
 
 /* ============================ polish mode ============================ */
@@ -4355,6 +4477,27 @@ const ADD_POPUPS = [
 function closeAddPopups() {
   ADD_POPUPS.forEach(function (p) { document.getElementById(p.pop).hidden = true; });
 }
+function focusPopupRow(pop, i) {
+  const rows = pop.querySelectorAll(".popup-row");
+  if (rows.length) rows[(i + rows.length) % rows.length].focus();
+}
+/** Keys inside an open popup: arrows walk the rows, Escape and Tab close it. */
+function wirePopupKeys(btn, pop) {
+  pop.tabIndex = -1;                       // Firefox makes a scrolling box a Tab stop
+  pop.addEventListener("keydown", function (e) {
+    const rows = Array.prototype.slice.call(pop.querySelectorAll(".popup-row"));
+    const i = rows.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); e.stopPropagation();
+      focusPopupRow(pop, e.key === "ArrowDown" ? i + 1 : (i < 0 ? 0 : i) - 1);
+    } else if (e.key === "Escape" || (e.key === "Tab" && e.shiftKey)) {
+      e.preventDefault(); e.stopPropagation();
+      pop.hidden = true; btn.focus();
+    } else if (e.key === "Tab") {
+      btn.focus(); pop.hidden = true;      // this same Tab then leaves from the button
+    }
+  });
+}
 function toggleAddPopup(p) {
   const pop = document.getElementById(p.pop);
   const wasOpen = !pop.hidden;
@@ -4369,10 +4512,15 @@ function toggleAddPopup(p) {
     const o = bag[k];
     const btn = el("button", "popup-row", o.name);
     btn.type = "button";
-    btn.addEventListener("click", function () { pop.hidden = true; addBlock(o.id); });
+    btn.addEventListener("click", function () {
+      pop.hidden = true;
+      addBlock(o.id);
+      landOn(document.querySelector('#worksheet .ws-sec[data-unit="owner:' + cssEsc(o.id) + '"] .ws-field'));
+    });
     pop.appendChild(btn);
   });
   pop.hidden = false;
+  focusPopupRow(pop, 0);
 }
 
 /* ============================ wiring ============================ */
@@ -4767,8 +4915,8 @@ function releaseGrabbed() {
  * key this handler acts on is stopped from bubbling regardless, so nothing above it
  * ever double-reacts to the same press.
  * Enter/Space toggle grabbed; while grabbed, arrows move one slot and commit
- * immediately, Escape or Enter again releases. Not grabbed: arrows and Tab are left
- * alone entirely (default scroll / normal tab order).
+ * immediately, Escape or Enter again releases. Not grabbed: Escape returns to the
+ * sentence's field and arrows are left alone. Tab is onWorksheetTab's either way.
  */
 function onHandleKey(e) {
   const handle = e.target.closest ? e.target.closest(".ws-handle") : null;
@@ -4794,7 +4942,15 @@ function onHandleKey(e) {
     if (!e.repeat) setGrabbed(handle, unitEl, !grabbed);
     return;
   }
-  if (!grabbed) return;
+  if (!grabbed) {
+    if (e.key === "Escape") {                // back to the sentence it came from
+      e.preventDefault(); e.stopPropagation();
+      const cur = nodeForKey(ui.focusKey);
+      if (cur && unitEl.contains(cur)) focusControl(cur);
+      else focusFieldNode(unitEl.querySelector(".ws-field"), true);
+    }
+    return;
+  }
   if (e.key === "Escape") {
     e.preventDefault(); e.stopPropagation();
     setGrabbed(handle, unitEl, false);
@@ -4871,6 +5027,7 @@ function wire() {
     document.getElementById(p.btn).addEventListener("click", function (e) {
       e.stopPropagation(); toggleAddPopup(p);
     });
+    wirePopupKeys(document.getElementById(p.btn), document.getElementById(p.pop));
   });
   document.addEventListener("click", function (e) {
     ADD_POPUPS.forEach(function (p) {
@@ -4892,6 +5049,7 @@ function wire() {
   document.getElementById("new-call").addEventListener("click", newCall);
   document.getElementById("reset-order").addEventListener("click", function () {
     resetOrder(); saveNow(); renderAll();
+    landOn(nodeForKey(ui.focusKey));       // the button has just hidden itself
   });
   document.getElementById("polish-toggle").addEventListener("click", togglePolish);
   document.getElementById("copy-btn").addEventListener("click", doCopy);
@@ -4931,6 +5089,7 @@ function wire() {
   });
   ws.addEventListener("pointerdown", onHandlePointerDown);
   ws.addEventListener("keydown", onHandleKey);
+  ws.addEventListener("keydown", onWorksheetTab);
 }
 
 /* ============================ boot ============================ */
