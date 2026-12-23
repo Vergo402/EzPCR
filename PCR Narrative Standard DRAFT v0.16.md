@@ -5,7 +5,7 @@ Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols 
 Conventions
 - `___` = fill in. `[ ]` = pick one or delete. `{ }` = note to self, delete before saving.
 - A bracket followed by `{any that apply}` means the options combine (any subset), joined in prose as an Oxford list ("a and b" / "a, b, and c").
-- `child:` inside a bracket is the dose choice for a pt who has not reached their 15th birthday. The word does not print; the dose does. Its note gives the state limit. "Med control" in that note means the dose is not a standing order for a child: get the order and cite it in the Medical control line.
+- `child:` inside a bracket is the dose choice for a pt who has not reached their 15th birthday. It is offered only when the charted age is under 15; otherwise the adult dose stands alone, and child notes and child-only lines are off the sheet too. The word does not print; the dose does. Its note gives the state limit. "Med control" in that note means the dose is not a standing order for a child: get the order and cite it in the Medical control line.
 - Routine data lives in the emsCharts activity log. The narrative restates only values that justify a decision.
 - Protocol names stay out. Cite only medical control contact and any deviation.
 - Every block ends with its escalation line. If it fires, stop the block and switch to the dedicated template.
@@ -22,7 +22,8 @@ Conventions
 ## 1. SHELL (every call)
 
 **Dispatch / Response / Arrival**
-35M___ dispatched to ___ for ___. 35M___ responded [emergency / non-emergency]. 35M___ arrived on scene (___ on location) and found ___ yo [M / F / other…] pt ___ {position, location, appearance, scene}.
+35M___ dispatched to ___ for ___. 35M___ responded [emergency / non-emergency]. 35M___ arrived on scene (___ on location) and found ___ yo [M / F / other…] pt ___ {position, location, appearance, scene}. {Infant: chart the age with its unit, "8 mo"; "yo" is then left out.}
+{Child only, age under 15; weight, tape color, or both:} Weight ___ kg. Broselow tape color: [grey / pink / red / purple / yellow / white / blue / orange / green / other…].
 
 **Primary**
 {traumaGeneral / traumaMinor / burns only — traumaMajor uses its own spinal motion restriction line in §6:} Spinal motion restriction: [c-collar applied and secured to stretcher for ___ {AMS or intoxication, neck/spine pain or tenderness, weakness/tingling/numbness since injury, spinal deformity, distracting injury, high-risk MOI: axial load, high-speed MVC/rollover, ped or bike struck, fall >3 ft/5 steps/pt height, or Red criteria blunt} / not indicated: no AMS, no spine pain or tenderness, no neuro sx, no deformity, no distracting injury, MOI not high-risk {use caution >65}].
@@ -688,8 +689,11 @@ No DOC data change and no version bump.
 - Child choice added next to the adult dose: Cardiac 2b (atropine, adenosine, cardioversion, sedation, amiodarone), Respiratory (epi, dexamethasone, mag), Neuro (midazolam), Trauma General and Minor (acetaminophen, ketorolac, ibuprofen), Trauma Major, Sepsis, Allergic, Burns and Heat (NS bolus), Tox (ketamine), Metabolic (glucagon), Allergic (epi, diphenhydramine, dexamethasone), Cardiac Arrest (epi, amiodarone, NS, ventilation rate), Respiratory Arrest (ventilation rate), Choking (infant technique).
 - Child limit added as a note where the dose was already a blank: fentanyl, morphine, D10, ondansetron, atropine for organophosphates, midazolam for agitation, defibrillation, NS for hyperglycemia and trauma, epi infusion, and sedation after an airway.
 - New lines: child epi in Bradycardia (`card_brady_child_epi`), and a Croup / stridor pathway in Respiratory (`resp_crp_exam`, `resp_crp_epi`, `resp_crp_dex`).
-- Where a fixed dose became a choice, an adult chart now needs one pick for that dose. None of the new dose choices is preselected, so an adult dose can't be accepted there by accident on a child. The older adult amiodarone proposal for stable wide-complex tachycardia is unchanged.
-- The "After advanced airway" sentence in Cardiac Arrest used to print by itself. It now has a rate choice, so it prints only once a rate is picked. The arrest NS bolus sentence, which the builder could not print before, now prints once an amount is picked.
+- Second ruling by A. Vergo, 2026-12-23: child dosing appears only when the age is pediatric, and the weight and/or Broselow tape color is then charted. The builder reads the age blank: under 15 is a child; a blank age is an adult; months, weeks and days are understood.
+- Child under 15: child choices, notes and lines appear. The doses that are fixed for an adult become a pick with nothing preselected, and amiodarone is no longer proposed for stable wide-complex tachycardia.
+- Everyone else: the sheet and the wording are as in v0.15, with no extra pick. One exception: the arrest NS bolus sentence, which the builder could not print before, now prints once its amount is picked.
+- New lines after Dispatch: `sh_child_weight` and `sh_child_broselow`. Weight does not calculate a dose.
+- If the age is corrected to 15 or over after a child dose, weight or color was charted, that entry stays until it is cleared.
 - "Max" on child acetaminophen, ketorolac and ibuprofen is the adult dose, per the v26.3 rule that the adult dose is the child maximum.
 - Still adult only: ACS, STEMI, CHF, diltiazem, metoprolol, norepinephrine, TXA, arrest mag and calcium, and post-ROSC pressors.
 - Not changed: the 10 conflicts with v26.3 found in the 2026-12-23 review, still awaiting a ruling. The protocol version line stays at v26.1 until then.
