@@ -716,3 +716,5 @@ No DOC data change and no version bump.
   - Arrest hyperkalemia and magnesium: for a child, the adult doses are not offered at all. Hyperkalemia gives a bicarb blank, 1 mEq/kg by med control (v26.3, p. 24; no calcium listed). Magnesium gives a blank by med control, since v26.3 lists no child arrest dose. If the age changes to a child after the adult sentence was added, it comes off the chart.
   - Burns, eye: tetracaine is a choice, given or not given, with neither preselected.
 - Still open from the review: the omissions (A-O).
+
+**v0.16 — 2026-12-23 (2).** Spelling fix in the builder: the first DNR/MOLST status option (`sh_molst_detail`) now reads "DNR/MOLST present, and verified". It read "DNR/Moslt present, and verfied" since v0.11. The §1 text names the DNR/MOLST status but does not list the options, so no standard wording changes. No version bump.
