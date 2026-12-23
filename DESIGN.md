@@ -304,7 +304,7 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Toggle (Polish):** a secondary button, 34px tall beside Copy, that inverts to ink when on.
 - **Danger (modal confirm):** Fired Red fill with Cream Page text, not white.
 - **Open detail:** 24px, 12px text, Given Green text on a dashed Rule Strong border; hover → green wash and rule.
-- **Focus:** a 2px Pencil Ink outline, 2px offset, on every focusable control.
+- **Focus:** a 2px Pencil Ink outline, 2px offset, on every focusable control. In the worksheet Tab walks fields and visible tools (sub-type pills, N/A, restore and twin chips, remove, second narrative) in reading order; Escape in a field reveals and focuses its sentence's handle, and Escape again returns. An action that removes the focused control hands focus to the nearest field.
 
 ### Pills / Chips
 - **Style:** 25px full pills, 0 11px, 12px sans, Bright Leaf on a Rule Strong border.
@@ -327,7 +327,7 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Computed sum:** mono, ink, tabular numerals; faint when empty; auto-filled components Pencil Grey italic.
 
 ### Navigation
-- **Top bar:** Cream Page, sticky, a 1px Pencil Ink rule beneath — the single strongest line on the page. Serif wordmark with mono version tag at left; unit select, category select, add-block button, add-template button (each with its own popup; the template popup opens leftward from its button's right edge), draft switcher, and New call at right. Below it a Cream Page mono strip of key hints (11px, Pencil Grey) under a hairline.
+- **Top bar:** Cream Page, sticky, a 1px Pencil Ink rule beneath — the single strongest line on the page. Serif wordmark with mono version tag at left; unit select, category select, add-block button, add-template button (each with its own popup; the template popup opens leftward from its button's right edge; it opens with its first row focused, arrows walk the rows, Escape and Tab close it), draft switcher, and New call at right. Below it a Cream Page mono strip of key hints (11px, Pencil Grey) under a hairline.
 - **Draft switcher:** a Neutral Grey Wash track (6px corners, 2px padding) of 26px tabs; the active tab is Bright Leaf with weight 500 and the tab shadow.
 - **Status bar:** sticky bottom, mono 11px, Pencil Grey, hairline above.
 
