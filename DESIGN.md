@@ -343,7 +343,13 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 The finished text, in serif at 14.5px on a 1.75 leading, max 75ch, padded 24px 28px, with the worksheet's state visible inline: a line is hoverable (Erase Tint, 3px corners); a blank is a Fired Red Wash chip with a red underline and 500 weight; an unattested default is Placeholder Grey italic with a dotted Rule Strong underline; the focused fragment is Focus Wash (#EAE3D0) with a 2px ink underline bar; a withheld sentence sits on Withheld Amber Wash. When editable, the page lightens to #FDFBF2 and takes an inset ink focus outline.
 
 ### Twin Footer (signature)
-A sentence already stated earlier in the chart leaves its box entirely; what remains is a 12px Pencil Grey footer naming the winner once and offering each suppressed sentence back as an ordinary chip.
+A sentence already stated earlier in the chart leaves its box entirely; what remains is a 12px Pencil Grey footer naming the winner once and offering each suppressed sentence back as an ordinary chip. If the hidden copy holds a different answer, that is said after its chip in Fired Red.
+
+### Disagreement Flag
+Two answers that cannot both be right get one sentence under the row, 11px Fired Red (the same row note a needed blank uses), aligned with the value column and visible whether or not the row is focused. It counts as an open item. It never appears on a blank while that blank is being typed into. An empty "other" unit in the top bar gets a Fired Red underline.
+
+### Chart Tabs
+With more than one chart, each tab after the first is followed by its own 24px × in Pencil Grey, red on hover, which asks before it erases that chart.
 
 ## Do's and Don'ts
 
