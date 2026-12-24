@@ -613,6 +613,7 @@ Released by ___. Demobilized, returned to service.
 
 **GENERALIZED MEDICAL BLOCK (§9)**
 - Left off: Fluids.
+- *Fever med (EMT only, optional):* Fever treated with [acetaminophen 1000 mg PO / ibuprofen 400 mg PO / child: acetaminophen ___ {15 mg/kg, max 1000 mg} mg PO / child: ibuprofen ___ {10 mg/kg, max 400 mg, >6 mo} mg PO]. {‡ Only if your agency is approved for it. PO only if pt can swallow.}
 - *Screens result:* Not fired: Screens negative for hypoglycemia, sepsis, and stroke; pt txp for ___. Fired: Screen POSITIVE for ___.
 
 **ABDOMINAL / GI BLOCK (§10)**
@@ -637,6 +638,7 @@ Released by ___. Demobilized, returned to service.
 
 **DOA BLOCK (§14)**
 - Left off: ALS strip if used.
+- *Obvious death criteria / MOLST:* [Obvious death criteria: ___ {ANY one, name what you saw: body decomposition / rigor mortis / dependent lividity / injury incompatible with life: ___ / submersion >1 hr} / Valid [MOLST / eMOLST / DNR] presented, verified by ___ {form location, signatures}] {any that apply}.
 
 **ENVIRONMENTAL BLOCK (§15)**
 - *Heat, AMS: active cooling:* Elevated skin temp with GCS ___ (E[spontaneous / to voice / to pain / none] V[oriented / confused / inappropriate words / incomprehensible sounds / none] M[obeys commands / localizes pain / withdraws from pain / abnormal flexion / abnormal extension / none]): active whole-body cooling initiated via ___ {in order of preference: ice/cold water immersion, TACO, cold dousing, cold-soaked towels + ice packs}, [continued until mental status returned / continued through txp].
@@ -918,7 +920,7 @@ No DOC data change and no version bump.
 
 **v0.22 — 2026-12-24.** EMT chart level. Ruling by A. Vergo: one builder with a switch at the top, no separate EMT file or link. The state protocols decide where the split falls (Statewide BLS v26.2, Collaborative v26.3); it falls inside the blocks, so §25a lists it line by line. Nothing in §§1–25 is reworded and the paramedic chart prints exactly as in v0.21.
 - Two dispositions are EMT only: BLS transport, and Transfer to ALS. They replace ALS transport and Transport BLS on the EMT side. Cancelled and both RMAs are shared.
-- New EMT-only sentences: ALS request (shell), and "Pt assisted with own prescribed ___" (reactive airway, seizure, allergic).
+- New EMT-only sentences: ALS request (shell), and "Pt assisted with own prescribed ___" (reactive airway, seizure, allergic), and Fever med (General Medical).
 - An EMT chart does not read a 12-lead or a rhythm. The 12-lead is acquired and transmitted, and medical control reads it. The arrest template charts the AED instead of the rhythm and joules, and termination is only on a medical control order.
 - ETCO2 blanks are off the EMT sheet except with an iGel.
 - Drafting choices, not rulings: every ‡ skill is shown; NYS-LAMS stays the only stroke scale; AEMT and critical care levels are not covered; a new page opens on Paramedic, and New call keeps the level in use.
