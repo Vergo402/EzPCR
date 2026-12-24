@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.23
+# PCR Narrative Standard, Draft v0.27
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -941,3 +941,9 @@ No DOC data change and no version bump.
 - Polish: when the worksheet changes after the text was edited by hand, the page says so until the text is re-synced, and Copy asks once.
 - DOA: with no criteria and no directive charted, the determination is an open item, also in Polish.
 - Shift+Backspace in a blank with text in it edits the text. It deletes the field only when the blank is empty.
+
+**v0.27 — 2026-12-24.** Design review of the builder, build 5: colors and screen reader support (findings 46 to 49 and 58 to 64). Approved by A. Vergo, 2026-12-24. No wording, option, or default changes; every chart prints as before.
+- Colors: the "withheld" pill, hovered labels, and the green, amber, and red button borders now meet the contrast rules in DESIGN.md. Every color on the page is listed there.
+- Screen reader: every field and button has its own name, on/off buttons report their state, and copy results and changes in the open count are read out.
+- Escalation card: the arrow keys choose between blocks when there is more than one.
+- Finding 56 (focus hidden under the top bar) could not be repeated, so nothing was changed for it.

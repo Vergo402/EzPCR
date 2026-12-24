@@ -51,6 +51,8 @@ the same PR.
   or `{pre, post}`, the exact words that go). A new or reworded sentence needs each of its
   fields deleted once to check. An esc line's `normalAlt:{when, parts}` is a second not-fired
   wording, used while line `when` is charted.
+- Screen reader: a button that repeats is named with `lineTool` / `nameFor`, a field with
+  `fieldName`; `announce` is the one status region (copy results, open count).
 - Directions to the medic ("see ___ block", "switch to ___") never print in the narrative.
 
 ## Verifying a change

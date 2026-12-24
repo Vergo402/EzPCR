@@ -7,7 +7,6 @@ colors:
   pencil-ink: "#23201A"
   ink-pressed: "#3A362E"
   pencil-grey: "#5F594C"
-  graphite: "#4A463D"
   rule-faint: "#DFD8C9"
   rule-strong: "#948870"
   pencil-rule: "#948870"
@@ -16,12 +15,14 @@ colors:
   focus-wash: "#EAE3D0"
   given-green: "#3E6B4F"
   given-green-wash: "#E7EDE4"
-  given-green-rule: "#BFD3C5"
+  given-green-rule: "#618C72"
   withheld-amber: "#7E6326"
   withheld-amber-wash: "#F3ECD9"
+  withheld-amber-rule: "#9C8040"
   fired-red: "#A63A2B"
   fired-red-wash: "#F3E3DD"
-  fired-red-rule: "#D8B0A4"
+  fired-red-rule: "#B87060"
+  fired-red-pressed: "#8C2F22"
   neutral-grey: "#6B655B"
   neutral-grey-wash: "#EFEBE1"
 typography:
@@ -213,20 +214,21 @@ A warm paper-and-pencil palette: two off-whites, one ink, four greys, and three 
 ### Neutral
 - **Cream Page** (#F7F4ED): the page background, the top bar, the key-hint strip, the status bar, the preview pane's foot strip, and the text color on ink fills and on the modal's red danger button.
 - **Bright Leaf** (#FCFAF4): the raised sheet — selects, buttons, pills, the preview pane, popups, the focused row, the modal card.
-- **Pencil Grey** (#5F594C): every secondary text — top-bar labels and notes, key hints (strip and in-row), proposed values, auto-filled components in a computed sum, the twin footer, the hidden, twin, and paragraph chips, the version tag.
-- **Graphite** (#4A463D): line labels only (the slightly darker label at the head of a row).
+- **Pencil Grey** (#5F594C): every secondary text — line labels, top-bar labels and notes, key hints (strip and in-row), proposed values, auto-filled components in a computed sum, the twin footer, the hidden, twin, and paragraph chips, the version tag.
 - **Rule Faint** (#DFD8C9): the default hairline — section heads, pane borders, the hairline above the preview's foot strip, the left rule on second-level sub-rows and a fork's chosen arm.
 - **Rule Strong** (#948870): the control-border floor, at 3:1 or better on both Cream Page and Bright Leaf — select, button, and pill borders, the paragraph badge outline, the dashed border of the hidden and twin chips and the open-detail button, the dotted underline on an unattested default in the preview, and the scrollbar thumb.
 - **Pencil Rule** (#948870): the underline of a text input at rest. It shares Rule Strong's value; the two names stay so the input rule and the control border can part ways again. Controls show hover with a Pencil Grey border instead.
-- **Placeholder Grey** (#756D5D): italic placeholder text in inputs, field labels, idle hint text, the rows of an N/A section, an unattested default in the preview, and the empty preview's placeholder line.
+- **Placeholder Grey** (#756D5D, for Cream Page and Bright Leaf only: on Erase Tint, Focus Wash and the amber wash it drops under 4.5:1, so text there steps up to Pencil Grey): italic placeholder text in inputs, field labels, idle hint text, the rows of an N/A section, an unattested default in the preview, and the empty preview's placeholder line.
 - **Erase Tint** (#F2EEE3): the hover wash on rows, popup rows, preview lines, and pressed buttons; the drop slot while dragging.
 - **Focus Wash** (#EAE3D0): the warm highlight behind the preview's focused fragment, and the selection colour for text anywhere on the page (ink text on it).
 - **Neutral Grey** (#6B655B) on **Neutral Grey Wash** (#EFEBE1): the N/A toggle when on, the draft switcher and level switch tracks, the draft chip.
 
 ### Tertiary (clinical tones)
-- **Given Green** (#3E6B4F) with **Given Green Wash** (#E7EDE4) and **Given Green Rule** (#BFD3C5): a treatment given, an open-detail affordance, the handoff button, the "all" A&Ox pill.
-- **Withheld Amber** (#7E6326) with **Withheld Amber Wash** (#F3ECD9): a treatment withheld with reason, a paragraph moved from its home, the character counter approaching the cap, the polish banner. Nothing else is amber.
-- **Fired Red** (#A63A2B) with **Fired Red Wash** (#F3E3DD) and **Fired Red Rule** (#D8B0A4): an escalation that fired, the New call button, delete affordances on hover, the open-item badge, an open item on the worksheet and its blank in the preview, the counter over the cap, Copy in its confirming state.
+- **Given Green** (#3E6B4F) with **Given Green Wash** (#E7EDE4) and **Given Green Rule** (#618C72): a treatment given, an open-detail affordance, the handoff button, the "all" A&Ox pill.
+- **Withheld Amber** (#7E6326) with **Withheld Amber Wash** (#F3ECD9) and **Withheld Amber Rule** (#9C8040): a treatment withheld with reason, a paragraph moved from its home, the character counter approaching the cap, the polish banner. Nothing else is amber.
+- **Fired Red** (#A63A2B) with **Fired Red Wash** (#F3E3DD) and **Fired Red Rule** (#B87060): an escalation that fired, the New call button, delete affordances on hover, the open-item badge, an open item on the worksheet and its blank in the preview, the counter over the cap, Copy in its confirming state. **Fired Red Pressed** (#8C2F22) is the hover of the one button filled with red, the modal's danger button.
+
+The three rules are control borders, so they hold the same 3:1 floor as Rule Strong on the page, the sheet and the hover tint.
 
 ### Named Rules
 **The One Ink Rule.** Selection, focus, and primary action are all expressed by Pencil Ink — a fill, a border, or a full-strength text color. No hue is introduced to mean "chosen".
@@ -248,7 +250,7 @@ A warm paper-and-pencil palette: two off-whites, one ink, four greys, and three 
 - **Narrative** (400, 14.5px, serif, 1.75): the preview text, max 75ch, pre-wrap.
 - **Body** (400, 13.5px, sans, 1.45): the default for the page.
 - **Section** (500, 11px, sans, 0.11em, UPPERCASE, ink): section names in the worksheet (DISPATCH / RESPONSE / ARRIVAL). The popup group heading is the same idea at 10px / 0.05em.
-- **Line label** (400, 11.5px, 0.03em, Graphite): the name at the head of a row, right-aligned in the fixed 8.75rem label column.
+- **Line label** (400, 11.5px, 0.03em, Pencil Grey): the name at the head of a row, right-aligned in the fixed 8.75rem label column.
 - **Field label** (400, 11.5px, Placeholder Grey): the inline "key:" before a value, right-aligned in that same 8.75rem column so every value starts on one edge. Top-bar labels and row notes stay 11px Pencil Grey.
 - **Value** (400, 13.5px): the filled text of a field. A settled (accepted) value is ink at 500; a fired escalation is red at 500.
 - **Idle hint** (400, 12px, Placeholder Grey): the quiet text of a field nothing has been entered in.
@@ -311,7 +313,7 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **On:** inverts to Pencil Ink with cream text, weight 500.
 - **Proposed:** dashed border, Pencil Grey italic — the builder's suggestion.
 - **Cursor:** a 1.5px inset ink ring marks the pill the keyboard is on; Enter accepts it. It opens on the current pick, else on the proposal. With neither, no pill is ringed: the group itself holds focus, Enter picks nothing and moves on, and the arrows start a choice.
-- **Structural decisions:** the given / withheld / fired / omit options keep their clinical tone when on (green, amber, red, or neutral wash with matching text and rule).
+- **Structural decisions:** the given / withheld / fired / omit options keep their clinical tone when on (green, amber, red, or neutral wash with matching text; the neutral one takes a Rule Strong border).
 - **Small variants:** N/A toggle (22px, 11px, neutral wash when on); hidden and twin chips (22px, 11.5px, Pencil Grey text on a dashed Rule Strong border); paragraph badge (11px, Pencil Grey on a Rule Strong outline pill — hidden at rest, shown on hover, always shown, in amber, once the paragraph has been moved).
 
 ### Cards / Containers
@@ -331,8 +333,13 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 
 ### Navigation
 - **Top bar:** Cream Page, sticky, a 1px Pencil Ink rule beneath — the single strongest line on the page. Serif wordmark with mono version tag at left; level switch, unit select, category select (fixed 230px, so the bar holds one row at 1440px), add-block button, add-template button (each with its own popup; the template popup opens leftward from its button's right edge; it opens with its first row focused, arrows walk the rows, Escape and Tab close it), draft switcher, and New call at right. Below it a Cream Page mono strip of key hints (11px, Pencil Grey) under a hairline.
-- **Draft switcher:** a Neutral Grey Wash track (6px corners, 2px padding) of 26px tabs; the active tab is Bright Leaf with weight 500 and the tab shadow. The level switch (Paramedic / EMT) is the same control, always shown, first in the bar.
+- **Draft switcher:** a Neutral Grey Wash track (6px corners, 2px padding) of 26px tabs, washed with ink at 5% on hover; the active tab is Bright Leaf with weight 500 and the tab shadow. The level switch (Paramedic / EMT) is the same control, always shown, first in the bar.
 - **Status bar:** sticky bottom, mono 11px, Pencil Grey, hairline above.
+
+### Screen Reader
+- **Names:** a control that repeats says what it does, then which one it is ("delete field, Skin, Primary, Primary"). A field is named by its cue, then its sentence. The words on screen always come first, so voice control can use them.
+- **States:** every on/off control reports its state (N/A, sub-types, chart tabs, chart level), the add and restore buttons report open or closed, and a proposal reads as "proposed". Polish says its state in its label ("Exit polish").
+- **Announcements:** one hidden status region reads out copy results and changes in the open count, and nothing else.
 
 ### Browser Surfaces
 - **Selection:** Focus Wash (#EAE3D0) behind ink text, the page's own highlight rather than the system's.
