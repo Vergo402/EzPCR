@@ -360,7 +360,7 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 The finished text, in serif at 16px on a 1.65 leading, max 75ch, padded 24px 28px, with the worksheet's state visible inline: a line is hoverable (Erase Tint, 3px corners); a blank is a Fired Red Wash chip with a red underline and 500 weight; an unattested default is Placeholder Grey italic with a dotted Rule Strong underline; the focused fragment is Pen Wash (#E6EBF3) with a 2px Pen Blue underline bar; a withheld sentence sits on Withheld Amber Wash; a fired sentence is Fired Red text at 500. When editable, the page lightens to #FDFBF2 and takes an inset Pen Blue focus outline.
 
 ### Twin Footer (signature)
-A sentence already stated earlier in the chart leaves its box entirely; what remains is a 13px Pencil Grey footer naming the winner once and offering each suppressed sentence back as an ordinary chip. If the hidden copy holds a different answer, that is said after its chip in Fired Red.
+A sentence already stated earlier in the chart leaves its box entirely; what remains is a 13px Pencil Grey footer naming the winner once and offering each suppressed sentence back as an ordinary chip.
 
 ### Disagreement Flag
 Two answers that cannot both be right get one sentence under the row, 12px Fired Red (the same row note a needed blank uses), aligned with the value column and visible whether or not the row is focused. It counts as an open item. It never appears on a blank while that blank is being typed into. An empty "other" unit in the top bar gets a Fired Red underline.
