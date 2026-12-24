@@ -221,7 +221,7 @@ A warm paper-and-pencil palette: two off-whites, one ink, four greys, and three 
 - **Placeholder Grey** (#756D5D): italic placeholder text in inputs, field labels, idle hint text, the rows of an N/A section, an unattested default in the preview, and the empty preview's placeholder line.
 - **Erase Tint** (#F2EEE3): the hover wash on rows, popup rows, preview lines, and pressed buttons; the drop slot while dragging.
 - **Focus Wash** (#EAE3D0): the warm highlight behind the preview's focused fragment, and the selection colour for text anywhere on the page (ink text on it).
-- **Neutral Grey** (#6B655B) on **Neutral Grey Wash** (#EFEBE1): the N/A toggle when on, the draft switcher track, the draft chip.
+- **Neutral Grey** (#6B655B) on **Neutral Grey Wash** (#EFEBE1): the N/A toggle when on, the draft switcher and level switch tracks, the draft chip.
 
 ### Tertiary (clinical tones)
 - **Given Green** (#3E6B4F) with **Given Green Wash** (#E7EDE4) and **Given Green Rule** (#BFD3C5): a treatment given, an open-detail affordance, the handoff button, the "all" A&Ox pill.
@@ -277,7 +277,7 @@ Flat by default. Depth on the page is drawn with rules, tints, and inversion: a 
 
 ### Shadow Vocabulary
 - **Focused row** (`box-shadow: 0 1px 3px rgba(60,50,30,.10)`): the one in-flow shadow; paired with the ink border on the row that has keyboard focus.
-- **Active tab** (`box-shadow: 0 1px 2px rgba(60,50,30,.1)`): the selected draft tab in the switcher.
+- **Active tab** (`box-shadow: 0 1px 2px rgba(60,50,30,.1)`): the selected tab in the draft switcher and the level switch.
 - **Lifted** (`box-shadow: 0 6px 16px rgba(60,50,30,.18)`): a line or section being dragged or keyboard-grabbed. While a section is lifted every section shows as its head alone, so the move is short; they reopen as they were on the drop.
 - **Popup** (`box-shadow: 0 8px 24px rgba(60,50,30,.18)`): the add-block and add-template popups and the hidden-items popover.
 - **Modal** (`box-shadow: 0 20px 60px rgba(60,50,30,.25)`): the modal card over a warm scrim, `rgba(35,32,26,.38)` — Pencil Ink at 38%, not black.
@@ -327,8 +327,8 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Computed sum:** mono, ink, tabular numerals; faint when empty; auto-filled components Pencil Grey italic.
 
 ### Navigation
-- **Top bar:** Cream Page, sticky, a 1px Pencil Ink rule beneath — the single strongest line on the page. Serif wordmark with mono version tag at left; unit select, category select, add-block button, add-template button (each with its own popup; the template popup opens leftward from its button's right edge; it opens with its first row focused, arrows walk the rows, Escape and Tab close it), draft switcher, and New call at right. Below it a Cream Page mono strip of key hints (11px, Pencil Grey) under a hairline.
-- **Draft switcher:** a Neutral Grey Wash track (6px corners, 2px padding) of 26px tabs; the active tab is Bright Leaf with weight 500 and the tab shadow.
+- **Top bar:** Cream Page, sticky, a 1px Pencil Ink rule beneath — the single strongest line on the page. Serif wordmark with mono version tag at left; level switch, unit select, category select (fixed 230px, so the bar holds one row at 1440px), add-block button, add-template button (each with its own popup; the template popup opens leftward from its button's right edge; it opens with its first row focused, arrows walk the rows, Escape and Tab close it), draft switcher, and New call at right. Below it a Cream Page mono strip of key hints (11px, Pencil Grey) under a hairline.
+- **Draft switcher:** a Neutral Grey Wash track (6px corners, 2px padding) of 26px tabs; the active tab is Bright Leaf with weight 500 and the tab shadow. The level switch (Paramedic / EMT) is the same control, always shown, first in the bar.
 - **Status bar:** sticky bottom, mono 11px, Pencil Grey, hairline above.
 
 ### Browser Surfaces

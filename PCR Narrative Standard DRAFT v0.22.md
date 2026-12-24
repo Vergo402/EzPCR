@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.21
+# PCR Narrative Standard, Draft v0.22
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -6,6 +6,7 @@ Conventions
 - `___` = fill in. `[ ]` = pick one or delete. `{ }` = note to self, delete before saving.
 - A bracket followed by `{any that apply}` means the options combine (any subset), joined in prose as an Oxford list ("a and b" / "a, b, and c").
 - `child:` inside a bracket is the dose choice for a pt who has not reached their 15th birthday. It is offered only when the charted age is under 15; otherwise the adult dose stands alone, and child notes and child-only lines are off the sheet too. The word does not print; the dose does. Its note gives the state limit. "Med control" in that note means the dose is not a standing order for a child: get the order and cite it in the Medical control line.
+- One standard, two chart levels. §§1–25 are the paramedic wording. §25a says what an EMT chart leaves off and which sentences read differently; every sentence it does not name is shared by both levels. A change to a sentence in §§1–25 is checked against its §25a entry in the same edit.
 - Routine data lives in the emsCharts activity log. The narrative restates only values that justify a decision.
 - Every blank and choice has a written cue on the builder worksheet that says what to enter. Cues never print. Standard EMS abbreviations are used in cues.
 - Directions to the medic ("see ___ block", "switch to ___ template") stay out of the narrative text. A pointer to another part of the same chart ("see above", "see RMA") may stay.
@@ -545,6 +546,155 @@ Released by ___. Demobilized, returned to service.
 
 ---
 
+## 25a. EMT CHART LEVEL
+{The builder has one switch at the top: Paramedic or EMT. This section is what the EMT side changes. Source: NYS Statewide BLS Protocols v26.2 and the Collaborative Protocols v26.3. ‡ marks a skill an EMT may use only if the agency is approved for it; the EMT sheet shows all of them. Agency and Westchester regional rules have not been checked against this list.}
+{How to read an entry. "Left off" lines are not on the EMT sheet. A sentence written out here replaces the paramedic sentence in the same place. A given / withheld pair is split by a slash. A chart can be switched part way: nothing entered is erased, but a paramedic-only sentence is out of the narrative while the switch is on EMT.}
+
+**Shell (§1)**
+- Left off: IV access.
+- *ALS request (EMT only, optional):* [ALS requested for ___ / ALS requested, not available, BLS txp begun / ALS not requested].
+- *12-lead:* 12-lead [acquired and transmitted to ___. [STEMI confirmed by medical control, Dr. ___ / No STEMI per Dr. ___] / not acquired: ___]. {‡ Only if your agency is approved for it. Medical control reads it.}
+
+**Disposition (pick one; replaces 1 and 2, the rest are shared)**
+- *1) BLS transport:* Pt txp BLS to ___. Hospital notified via [cell / radio / smartphone app / other…]. [No pt changes throughout txp / other…]. Pt transferred to ED staff, report given to RN. 35M___ returned to service without further incident.
+- *2) Transfer to ALS:* Pt care transferred to ___ {agency} ALS at ___ {scene, intercept point}, report given to paramedic. [Pt txp by ALS / ALS rode in with BLS unit / other…]. 35M___ returned to service without further incident.
+
+**CARDIAC BLOCK (§2)**
+- {Chest pain and other cardiac complaints. Reading and treating a rhythm is a paramedic skill: chart the pulse in Primary and the ALS request.}
+- Left off: R-sided 12-lead; Fentanyl; Norepi; Serial 12-lead; all of 2b. Cardiac / Dysrhythmia.
+- *NTG SL (own Rx):* Pt assisted with own prescribed NTG 0.4 mg SL x___, SBP ___ before each dose, pain ___ to ___/10. / NTG 0.4 mg SL withheld: ___ {SBP ≤120, no Rx of their own, phosphodiesterase-5 inhibitor within 48h}. {Pt's own Rx only. SBP >120 before each dose, 5 min apart, max 3; more only by medical control.}
+- *Hypotension:* SBP ___, ___ {skin, mental status, cap refill}. Reassessed SBP ___.
+- *STEMI escalation:* Not fired: No STEMI confirmed by medical control. Fired: STEMI confirmed by medical control on transmitted 12-lead.
+- Same sentence, EMT note: *ASA:* {‡ Only if your agency is approved for it. Took ASA before arrival but dose uncertain: give and say why.}
+
+**RESPIRATORY BLOCK (§3)**
+- Left off: Dexamethasone; Mag sulfate; NTG; Nebulized epi; Needle decompression.
+- *Presentation / vitals:* Pt [speaking full sentences / ___-word sentences / unable to speak], [tripod / supine / other…], [accessory muscle use / no accessory muscle use], [retractions / nasal flaring / pursed lips / no retractions, nasal flaring, or pursed lips] {any that apply}. RR ___, SpO2 ___% on [RA / other…]. L/S ___ {by field: clear, wheezes, rales, rhonchi, diminished, absent}.
+- *Assisted with own Rx (EMT only, optional):* Pt assisted with own prescribed ___ {drug, dose, route, e.g. albuterol inhaler}, response ___.
+- *Epi IM:* Epi [0.3 mg / child: ___ {0.15 mg if under 30 kg} mg] (1 mg/mL) IM x___ for severe distress per Dr. ___. / Epi withheld: ___. {‡ Medical control order needed for asthma. Child under 30 kg: 0.15 mg.}
+- *Choking / airway clearance:* [Partial / complete] obstruction, pt [coughing effectively / unable to cough or speak / unresponsive] on arrival. [Back blows and abdominal thrusts / Back blows and chest thrusts / Abdominal thrusts / infant <1 yo: Chest thrusts and back blows] x___ by [bystander / crew]. Airway [patent after removal / other…]. Post-event L/S ___, SpO2 ___.
+- *Reassessment:* Pt reassessed: [work of breathing improved / unchanged / worsening], RR ___, SpO2 ___, L/S ___.
+- Same sentence, EMT note: *Albuterol / ipratropium:* {‡ Only if your agency is approved for it. Max 3 doses.} *CPAP:* {‡ Only if your agency is approved for it.} *CPAP:* {‡ Only if your agency is approved for it.}
+
+**NEURO / AMS BLOCK (§4)**
+- Left off: Midazolam.
+- *Assisted with own Rx (EMT only, optional):* Pt assisted with own prescribed ___ {drug, dose, route, e.g. rectal diazepam}, response ___.
+- *Syncope details:* Event [witnessed / unwitnessed], [prodrome ___ / no prodrome], duration of LOC ___, [return to baseline / persistent ___]. Position at onset ___ {standing, seated, exertional, straining}. Orthostatics [___ supine to ___ standing / not obtained: ___]. Injuries from fall ___. {Exertional, cardiac Hx, or age >65: name it as the reason for the ALS request.}
+- *Naloxone:* Naloxone ___ mg IN for RR ___ {only for respiratory insufficiency}, response ___. / Naloxone withheld: ___ {respirations adequate}. {‡ Unit dose, up to 4 mg IN. May repeat once after 5 min.}
+- *Airway / trauma / sepsis:* Airway [self-maintained / NPA / OPA / positioned] {any that apply}. Trauma [none evident / ___]. Sepsis screen [negative / positive]. Post-ictal [Y / N].
+- *Stroke escalation:* Not fired: Stroke screen negative on initial and reassessment, no focal deficit, LKW ___. Fired: Stroke screen POSITIVE, NYS-LAMS ___/6, LKW ___ per ___, stroke alert called to ___. [NYS-LAMS 0-3: NYS-designated stroke center ___. / NYS-LAMS 4-6: exclusion criteria reviewed ___, routed to thrombectomy-capable center ___.]
+- Same sentence, EMT note: *BGL / Temp:* {BGL ‡ only if your agency is approved for it. SpO2 per activity log unless abnormal: ___.}
+
+**TRAUMA GENERAL BLOCK (§5)**
+- Left off: Fluids.
+- *Analgesia:* Analgesia: [acetaminophen 1000 mg PO / child: acetaminophen ___ {15 mg/kg, max 1000 mg} mg PO], pain ___/10 to ___/10. / Analgesia withheld: ___ {pain controlled, SBP, AMS, pt declined}. {‡ Only if your agency is approved for it. PO only if pt can swallow.}
+
+**TRAUMA MAJOR BLOCK (§6)**
+- Left off: Needle decompression; NS bolus; TXA; Analgesia.
+- *SpO2:* SpO2 ___.
+- *Reassessment:* Pt reassessed: GCS ___, SBP ___, SpO2 ___, hemorrhage control [bleeding controlled / ___].
+- Same sentence, EMT note: *Airway:* paramedic note left off. *Anticoagulated:* paramedic note left off.
+
+**TOX BLOCK (§7)**
+- Left off: Titration principle; Not given after advanced airway; Sedation; Monitoring after sedation.
+- *Vitals:* GCS ___ (E[spontaneous / to voice / to pain / none] V[oriented / confused / inappropriate words / incomprehensible sounds / none] M[obeys commands / localizes pain / withdraws from pain / abnormal flexion / abnormal extension / none]), pupils ___, RR ___, SpO2 ___, BGL ___, temp ___, skin ___.
+- *Airway:* Airway [self-maintained / NPA / OPA / BVM for RR ___].
+- *Naloxone:* Naloxone ___ {given only for respiratory insufficiency or arrest; max 4 mg IN} mg IN by [bystander / PD / VAC / 35M___] for RR ___ {given only for respiratory insufficiency or arrest; max 4 mg IN}, response: [RR ___ to ___, GCS ___ to ___ / no response, repeat dose ___ mg]. / Naloxone withheld: ___ {respirations adequate, airway self-maintained}. {‡ Unit dose, up to 4 mg IN. May repeat once after 5 min.}
+- *Response:* Response: ___.
+- *Antidote auto-injectors:* Atropine ___ mg and pralidoxime ___ mg IM by auto-injector (CHEMPACK), repeated ___, secretions [drying / ___]. {Atropine first. Add up the dose of every auto-injector. Child under 8: medical control before giving.}
+- *Reassessment:* Pt reassessed: GCS ___, RR ___, SpO2 ___.
+- Same sentence, EMT note: *SpCO:* {‡ If available}
+
+**METABOLIC / SEPSIS BLOCK (§8)**
+- Left off: D10 redosed; ETCO2; NS / reassessed; NS bolus; Norepi.
+- *Treatment:* Oral glucose ___ {15-30 g, able to swallow on command} g. {BGL <60, awake and able to swallow: 15-30 g. Not able to swallow: request ALS.}
+- *Indicators:* Indicators: temp ___, HR ___, RR ___, [fever / chills / diaphoresis / new cough / urinary sx / new AMS / flushed / pallor / rash / mottling] {any that apply}.
+- *Sepsis outcome:* [Sepsis screen negative. / Sepsis screen POSITIVE, alert called.]
+
+**GENERALIZED MEDICAL BLOCK (§9)**
+- Left off: Fluids.
+- *Fever med (EMT only, optional):* Fever treated with [acetaminophen 1000 mg PO / ibuprofen 400 mg PO / child: acetaminophen ___ {15 mg/kg, max 1000 mg} mg PO / child: ibuprofen ___ {10 mg/kg, max 400 mg, >6 mo} mg PO]. {‡ Only if your agency is approved for it. PO only if pt can swallow.}
+- *Screens result:* Not fired: Screens negative for hypoglycemia, sepsis, and stroke; pt txp for ___. Fired: Screen POSITIVE for ___.
+
+**ABDOMINAL / GI BLOCK (§10)**
+- Left off: NS bolus; Fentanyl analgesia.
+- *Isopropyl pad:* Isopropyl pad self-inhalation for ___. / Isopropyl pad withheld: ___.
+
+**ALLERGIC BLOCK (§11)**
+- Left off: NS bolus; Diphenhydramine; Dexamethasone; Epi infusion.
+- *Epi IM:* Epi [0.3 mg / child: ___ {0.15 mg if under 30 kg} mg] (1 mg/mL) IM x___, response: ___. / Epi withheld: ___ {criteria not met}. {‡ 0.3 mg, or 0.15 mg under 30 kg. May repeat once after 5 min.}
+- *Assisted with own Rx (EMT only, optional):* Pt assisted with own prescribed ___ {drug, dose, route, e.g. epi auto-injector 0.3 mg IM}, response ___.
+- Same sentence, EMT note: *Albuterol/ipratropium neb:* {‡ Only if your agency is approved for it. Max 3 doses.}
+
+**BEHAVIORAL BLOCK (§12)**
+- *Restraints:* Restraints [none / soft ___ points by ___, supine, PMS q___, reason: ___].
+
+**BURNS / ELECTRICAL BLOCK (§13)**
+- *Electrical entry/exit:* Entry ___, exit ___, [LOC / tetany / fall from ___] {any that apply}.
+- *Eye irrigation:* Eye irrigated with NS, copious.
+- *Hypothermia prevention:* Hypothermia prevention ___ {>10% BSA: dry dressings only, pt kept warm}.
+- *PO analgesia:* Analgesia: [acetaminophen 1000 mg PO / ibuprofen 400 mg PO / child: acetaminophen ___ {15 mg/kg, max 1000 mg} mg PO / child: ibuprofen ___ {10 mg/kg, max 400 mg, >6 mo} mg PO], pain ___ to ___. / Analgesia withheld: ___. {‡ Only if your agency is approved for it. PO only if pt can swallow.}
+- *Escalation line:* Not fired: Airway patent and voice unchanged throughout. RED criteria: [none / MET ___]. Fired: airway involvement progressed. RED criteria: [none / MET ___].
+
+**DOA BLOCK (§14)**
+- Left off: ALS strip if used.
+- *Obvious death criteria / MOLST:* [Obvious death criteria: ___ {ANY one, name what you saw: body decomposition / rigor mortis / dependent lividity / injury incompatible with life: ___ / submersion >1 hr} / Valid [MOLST / eMOLST / DNR] presented, verified by ___ {form location, signatures}] {any that apply}.
+
+**ENVIRONMENTAL BLOCK (§15)**
+- *Heat, AMS: active cooling:* Elevated skin temp with GCS ___ (E[spontaneous / to voice / to pain / none] V[oriented / confused / inappropriate words / incomprehensible sounds / none] M[obeys commands / localizes pain / withdraws from pain / abnormal flexion / abnormal extension / none]): active whole-body cooling initiated via ___ {in order of preference: ice/cold water immersion, TACO, cold dousing, cold-soaked towels + ice packs}, [continued until mental status returned / continued through txp].
+- *Drowning: submersion, extrication, findings:* Submersion ___ min in ___ {water type/temp}, [witnessed / unwitnessed], extricated by ___ at ___. [Breathing on our arrival / resuscitated by ___]. L/S ___, SpO2 ___(. C-spine per criteria: ___).
+
+**OB BLOCK (§17)**
+- *Pre-eclampsia screen:* BP ___ [≥160/110 / 140-159 or 90-109 with: [severe headache / visual changes / RUQ or epigastric pain / none] {any that apply}]. [Screen negative / Screen positive for pre-eclampsia, ALS requested](. Eclampsia: pt seizing, ALS requested).
+- *Postpartum hemorrhage:* Estimated blood loss ___, [firm fundus after massage / boggy]. Fundal massage performed.( Med control contacted for ___.) SBP ___ to ___.
+- *Escalation line:* Not fired: Uncomplicated, mother and infant stable. Destination [ED / L&D-capable ___ per ___]. Fired: [Postpartum hemorrhage: interventions above, hospital notified of unstable OB / Pre-eclampsia suspected, BP ___ on reassessment]. Destination [ED / L&D-capable ___ per ___].
+
+**POLICE ASSIST BLOCK (§18)**
+- Left off: LE blood draw.
+
+**TRAUMA MINOR / MUSCULOSKELETAL BLOCK (§19)**
+- *Eye:* Visual acuity [grossly intact / ___], [no globe injury evident / ___]. [Irrigation ___ / not indicated].
+- *Analgesia:* Analgesia: [acetaminophen 1000 mg PO / ibuprofen 400 mg PO / child: acetaminophen ___ {15 mg/kg, max 1000 mg} mg PO / child: ibuprofen ___ {10 mg/kg, max 400 mg, >6 mo} mg PO / none, pain ___/10, pt declined]. {‡ Only if your agency is approved for it. PO only if pt can swallow.}
+
+**Cardiac Arrest (Medical) (§20)**
+- Left off: Defibrillation; Vascular access; Epinephrine doses; Antiarrhythmic (shockable); Magnesium (torsades/hypomag); NS bolus; Hyperkalemia treatment; Post-ROSC fluids; Post-ROSC pressor support; Post-ROSC sedation; ETCO2 at termination discussion.
+- *AED:* AED applied, [shock advised, ___ shocks delivered / no shock advised].
+- *Vector change:* AED pads moved to anterior/posterior after repeated shocks.
+- *Airway management:* Airway: [OPA/NPA + BVM with O2 / iGel ___, placement confirmed by waveform capnography, ETCO2 ___]. {iGel ‡: cardiac arrest only, regionally approved, waveform capnography required.}
+- *Post-iGel ventilation:* After iGel: continuous compressions, [8-10 / child: 20-30] breaths/min.
+- *Reversible causes (H's & T's):* Reversible causes addressed: ___ {what was actually checked: BGL ___, hypoxia ___, hypothermia ___, tox ___}.
+- *AED checks q2min:* AED checks q2 min: ___.
+- *ROSC pulses/BP:* ROSC: pulses at ___, BP ___.
+- *Post-ROSC 12-lead:* 12-lead acquired and transmitted to ___. {‡ Only if your agency is approved for it.}
+- *Equipment left in place:* Airway and pads left in place.
+- Same sentence, EMT note: *BGL:* {‡ Only if your agency is approved for it.} *Med control TOR contact:* {EMT: termination only on a medical control order.}
+
+**Traumatic Arrest Addendum (§20a)**
+- Left off: Organized activity on initial ECG; Volume.
+- *Trauma-specific interventions: hemorrhage control, pelvic binder, airway with c-spine:* Trauma-specific interventions, in order done: hemorrhage control ___ {TQ/packing, times}, pelvic binder ___, airway with c-spine ___.
+- Same sentence, EMT note: *MOI:* paramedic note left off.
+
+**STEMI (§21)**
+- Left off: STEMI criteria; R-sided 12-lead (inferior); Hypotension treatment; Fentanyl for pain; Metoprolol (med control); Serial 12-lead.
+- *STEMI alert called:* STEMI alert called to ___, confirmed by Dr. ___.
+- *AED pads placed:* AED pads placed.
+- *NTG (own Rx):* Pt assisted with own prescribed NTG 0.4 mg SL x___. / NTG withheld: ___ {SBP ≤120, no Rx of their own, phosphodiesterase-5 inhibitor within 48h}. {Pt's own Rx only. SBP >120 before each dose, 5 min apart, max 3; more only by medical control.}
+- *Reassessed en route:* Reassessed en route q___: pain ___.
+- Same sentence, EMT note: *ASA:* {‡ Only if your agency is approved for it.}
+
+**Respiratory Arrest / Failure (§22)**
+- Left off: Advanced airway; Sedation/analgesia for airway tolerance.
+- *SpO2:* SpO2 ___.
+- *Airway opened:* Airway opened [head-tilt chin-lift / jaw thrust], suctioned ___, [visible obstruction removed: ___ / clear].
+- *Ventilation:* Ventilation rate ___, SpO2 ___ to ___.
+
+**Stroke / CVA (§23)**
+- *SBP management:* SBP ___(, >220 or DBP >120: med control, orders ___).
+
+**Same at both levels:** NON-CLINICAL BLOCK (§16); Active Shooter / Violent Incident (§24); MCI (§25).
+
+---
+
 ## 26. WORKED SAMPLE: 68 yo M chest pain, no STEMI
 {Uses shell + 2a. This is what a finished narrative looks like once the notes are deleted.}
 
@@ -577,6 +727,7 @@ Pt txp ALS to NYP-HVHC. Hospital notified via cell at 2233. No pt changes throug
 - v0.8 incorporates your v0.7 answers: "Upon 35M# arrival" voice, mechanical CPR device line, NYS-LAMS as the sole documented stroke scale (Neuro block and Stroke template), TOR via med control contact at the ~20-min mark, postpartum hemorrhage line reflects no oxytocin (med control instead), Morgan Lens and oxymetazoline removed, Active Shooter template defaults to staged-until-declared with the no-county-plan reality noted.
 - Resolved: START for MCI; monitor data attached for every pt assessed and/or treated (arrest code summary included).
 - One caution on NYS-LAMS-only: the protocol names Cincinnati as the required scale, with regional scales in addition. Documenting NYS-LAMS alone still captures the same three findings plus grip, so a reviewer gets everything Cincinnati asks, but if CPRPS QA ever asks "where's the Cincinnati," the answer is "contained within the NYS-LAMS components." Your call stands; just know the argument.
+- EMT level (§25a): which ‡ skills the EMTs' agency is approved for, and how an EMT unit writes its number in place of 35M___ (until then, "other…" in the unit list).
 - Next: voice-consistency pass, then the quick-reference shift version (skeletons only, notes stripped).
 
 ---
@@ -766,3 +917,10 @@ No DOC data change and no version bump.
 - Transport BLS: the "Pt [stable / unchanged] at time of release" sentence is removed (`d_bls_status`).
 - Cancelled: the reason and the "No pt contact made" sentence are removed (`d_cxl_reason`, `d_cxl_contact`).
 - Cues reworded: ALS "Hospital notified via"; RMA "What assessments or treatments pt refuses".
+
+**v0.22 — 2026-12-24.** EMT chart level. Ruling by A. Vergo: one builder with a switch at the top, no separate EMT file or link. The state protocols decide where the split falls (Statewide BLS v26.2, Collaborative v26.3); it falls inside the blocks, so §25a lists it line by line. Nothing in §§1–25 is reworded and the paramedic chart prints exactly as in v0.21.
+- Two dispositions are EMT only: BLS transport, and Transfer to ALS. They replace ALS transport and Transport BLS on the EMT side. Cancelled and both RMAs are shared.
+- New EMT-only sentences: ALS request (shell), and "Pt assisted with own prescribed ___" (reactive airway, seizure, allergic), and Fever med (General Medical).
+- An EMT chart does not read a 12-lead or a rhythm. The 12-lead is acquired and transmitted, and medical control reads it. The arrest template charts the AED instead of the rhythm and joules, and termination is only on a medical control order.
+- ETCO2 blanks are off the EMT sheet except with an iGel.
+- Drafting choices, not rulings: every ‡ skill is shown; NYS-LAMS stays the only stroke scale; AEMT and critical care levels are not covered; a new page opens on Paramedic, and New call keeps the level in use.

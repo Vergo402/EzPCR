@@ -38,6 +38,7 @@ the same PR.
   `hidden`, `showAnyway`, `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only). Indexes: `LINE_INDEX`,
   `TWIN_OF` (from `DOC.meta.twins`), `FORK_PARENT`, `PART_INDEX`.
 - Child doses (age under 15): DOC marks them `child:true` (options; `adult:true` hides one from a child), `childHint`, `childNote`, `cond:"pediatric"`. `context()` → `syncAgeChoices` sets the live `parts` / `c` / `options` / `hint` / `note` for the age, so those lists differ from the DOC JSON at runtime.
+- Chart level: `draft().level` is `medic` or `emt`. DOC tags a line, option, sub-block or disposition `level:"medic"` / `level:"emt"`; `emt:{...}` on a line or box holds its EMT wording (same line id; what it omits is shared). `context()` → `syncLevel` swaps the live lists and wording, so like child doses they differ from the DOC JSON at runtime; `LINE_INDEX` still holds both levels (`lineAtLevel`). `setLevel` parks picks the new level lacks in `parked`. The standard's §25a mirrors all of it: a changed paramedic line needs its `emt` wording and §25a entry checked too.
 - Part types: `{f}` fill, `{c, id}` choice (scored when options are `{label, v, emit?}`
   with `score:true`), `{sum:[ids], id, suffix}` computed read-only, `{aox}`, `{g}`.
 - Every field carries `q`, its written worksheet cue (`CUE_INDEX`, `partCue`); a new field

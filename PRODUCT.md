@@ -11,7 +11,8 @@ web
 One user: Alex Vergo, paramedic at Cortlandt-Peekskill Regional Paramedic Services
 (CPRPS, 35M units). He writes the narrative after the call, back in quarters at the
 station, on his own Mac (Firefox and Chrome), with patient handoff already done. No rig
-laptop is used. No second user is planned; wording and defaults are his own rulings.
+laptop is used. Wording and defaults are Alex's own rulings. From v0.22 the same page also
+charts at the EMT level, picked with a switch at the top; which EMTs will use it is not settled.
 
 ## Product Purpose
 
@@ -37,16 +38,17 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
 ## Operating Context
 
 - Workflow: open the builder, fill the shell (dispatch, primary, mental status/CC/history,
-  assessment), stack blocks and templates for the call type, pick one of four
+  assessment), stack blocks and templates for the call type, pick one of five
   dispositions, resolve open items, copy, paste into the emsCharts HPI field.
 - emsCharts limits: `PRMAIN.hpi` max 4,000 characters with silent truncation on paste;
   a hard return counts 2 characters; CC / Secondary CC 255; Stretcher Purpose 200.
-- Clinical frame: NYS ALS Collaborative Protocols v26.3 (effective 2026-12-01) and the
+- Clinical frame: NYS ALS Collaborative Protocols v26.3 (effective 2026-12-01), NYS Statewide
+  BLS Protocols v26.2 for the EMT level, and the
   National Field Triage Red/Yellow criteria. Protocol names stay out of the narrative;
   only medical-control contact and deviations are cited.
 - Service reality: very short transports (receiving hospitals are close). Time-consuming
   en-route interventions (e.g. serial 12-leads on ACS) are exceptions, not defaults.
-- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.21 today). Every
+- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.22 today). Every
   wording, option, or structure change lands there first; the builder's `window.__DOC__`
   mirrors it exactly. Rulings are recorded in the standard's REVISION HISTORY with a date.
 
@@ -54,6 +56,8 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
 
 - Shell (every call), five dispositions, 18 call-type blocks, 6 dedicated templates with
   escalation lines that switch a block to its template.
+- Two chart levels, Paramedic and EMT, from one DOC. The standard's §25a lists what the EMT
+  level drops and rewords. Switching never erases what was entered.
 - Scored fields (GCS, NYS-LAMS, burn % BSA) are entered as components; the builder computes
   the total.
 - Twin sentences across stacked blocks are suppressed to one copy, with the losers listed
@@ -76,8 +80,8 @@ own: terse clinical prose, third person, "Pt", unit "35M___". The worksheet's ow
 
 ## Evidence on Hand
 
-- `PCR Narrative Standard DRAFT v0.21.md` — the full standard, 92 KB.
-- `PCR Narrative Builder v1.html` — the shipping tool, 523 KB, DOC embedded.
+- `PCR Narrative Standard DRAFT v0.22.md` — the full standard, 122 KB.
+- `PCR Narrative Builder v1.html` — the shipping tool, 667 KB, DOC embedded.
 - `review-model.json` and `tools/extract_review_model.py` — the per-field review model
   behind the Field Ledger artifact.
 - No testimonials, adoption numbers, or external users. Do not fabricate any.
