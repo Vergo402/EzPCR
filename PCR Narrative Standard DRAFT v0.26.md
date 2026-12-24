@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.25
+# PCR Narrative Standard, Draft v0.26
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -961,3 +961,15 @@ No DOC data change and no version bump.
 - Infant charts are "Infant 1", "Infant 2", and each can be removed. They open with the dispatch details and no OB block. The APGAR scores stay in the mother's OB block.
 - A final period typed into a blank no longer prints twice.
 - Drafting choices, not rulings: disposition 4 with an age under 18 is flagged too, with emancipation named as the exception; blocks that chart a call or a role (Non-Clinical, Police Assist, Active Shooter, MCI) never count as care on a cancelled call.
+
+**v0.26 — 2026-12-24.** Working the sheet in the builder (design review findings 30 to 35, 37, 38, 41, 42, 50 to 53 and 57, and two keyboard leftovers). Approved by A. Vergo, 2026-12-24. No sentence in this standard changes, and every chart prints as in v0.25.
+- Undo: Cmd+Z steps back through every change to the chart, and Shift+Cmd+Z goes forward. The steps are kept only while the page is open, are never saved, and New call erases them.
+- Copy and the counts stay on screen, also in a narrow window. The top bar no longer covers the narrative, and the block and template menus stay inside the window.
+- A row no longer grows under the cursor unless its buttons need a second line. A blank for a sentence takes the whole row.
+- A blank not reached yet shows a dash, or `___` where the sentence needs it. Its hint shows when the cursor is on it. The key hints name only keys that work there.
+- A letter moves to the button it begins, and M, F, Y and N pick at once. Where a typed answer is allowed, letters that match no button become that answer.
+- The open count is a button that goes to the next open item. In Polish it selects the next `___`.
+- The block and template menus can be searched by name or by call type, and mark what is already on the chart.
+- Changing the worksheet in Polish no longer opens a card. The banner and the Copy button still say the worksheet changed.
+- Pop-up questions close on any click outside them, and Tab stays inside them. Typing "other" in the Unit list no longer leaves letters in the unit box.
+- Drafting choices, not rulings: the letter keys pick and search as above; a removed infant chart can be brought back with undo, so its question no longer says "cannot be undone".
