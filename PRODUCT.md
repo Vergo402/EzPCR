@@ -48,7 +48,7 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
   only medical-control contact and deviations are cited.
 - Service reality: very short transports (receiving hospitals are close). Time-consuming
   en-route interventions (e.g. serial 12-leads on ACS) are exceptions, not defaults.
-- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.23 today). Every
+- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.24 today). Every
   wording, option, or structure change lands there first; the builder's `window.__DOC__`
   mirrors it exactly. Rulings are recorded in the standard's REVISION HISTORY with a date.
 
@@ -63,6 +63,7 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
 - Twin sentences across stacked blocks are suppressed to one copy, with the losers listed
   at the foot of their box until the medic shows one.
 - Open-item tracking gates Copy; the disposition is the only standing open item.
+- The browser asks before the page closes while a chart is not copied.
 - Drafts persist in `sessionStorage` only. No `localStorage`, no network calls, no PHI
   persistence, light mode only, single HTML file, ES5-style JavaScript.
 - Terminology: block, template, shell, disposition, twin, open item, escalation, stack.
@@ -80,7 +81,7 @@ own: terse clinical prose, third person, "Pt", unit "35M___". The worksheet's ow
 
 ## Evidence on Hand
 
-- `PCR Narrative Standard DRAFT v0.23.md` — the full standard, 122 KB.
+- `PCR Narrative Standard DRAFT v0.24.md` — the full standard, 122 KB.
 - `PCR Narrative Builder v1.html` — the shipping tool, 667 KB, DOC embedded.
 - `review-model.json` and `tools/extract_review_model.py` — the per-field review model
   behind the Field Ledger artifact.

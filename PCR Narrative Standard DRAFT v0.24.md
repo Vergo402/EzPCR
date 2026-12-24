@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.23
+# PCR Narrative Standard, Draft v0.24
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -941,3 +941,11 @@ No DOC data change and no version bump.
 - Polish: when the worksheet changes after the text was edited by hand, the page says so until the text is re-synced, and Copy asks once.
 - DOA: with no criteria and no directive charted, the determination is an open item, also in Polish.
 - Shift+Backspace in a blank with text in it edits the text. It deletes the field only when the blank is empty.
+
+**v0.24 — 2026-12-24.** Copy, save and New call in the builder (design review items 12 to 20 and 43). Approved by A. Vergo, 2026-12-24. No sentence in this standard changes, and every chart prints as in v0.23.
+- Copy does nothing on a chart with no text, and says "Nothing to copy yet". Before, it emptied the clipboard.
+- A held Return no longer answers Copy's own "press again" question, and leaving the button resets that question.
+- A failed copy stays on the button until the next try or the next edit.
+- Polish: one blank line copies as one, not two.
+- A refresh keeps the last half second of typing. The browser asks before the page closes or refreshes while a chart is not copied.
+- New call names every chart it will wipe and says which are not copied. It keeps the unit number, and the cursor goes to the first field.
