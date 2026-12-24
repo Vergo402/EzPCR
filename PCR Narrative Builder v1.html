@@ -3609,6 +3609,14 @@ function focusFieldNode(n, scroll) {
   }
   focusControl(live);
 }
+/** Move the cursor to a clicked field and keep its row still on the screen: the field the
+ *  cursor leaves shrinks back to its summary, and that would pull the page up. */
+function focusInPlace(n) {
+  const top = n.closest(".ws-row").getBoundingClientRect().top;
+  focusFieldNode(n, false);
+  const live = nodeForKey(ui.focusKey);
+  if (live) holdTop(live.closest(".ws-row"), top);
+}
 function focusControl(n, caret) {
   if (!n) return;
   const inner = n.querySelector("input") ||
@@ -3990,9 +3998,23 @@ function aoxControl(n, box, f, ctx) {
 function openControl(n, box, f) {
   const b = el("button", "ws-openbtn", "+ add detail");
   b.type = "button"; b.tabIndex = 0;
-  b.addEventListener("click", function () { addOptional(f.line); structuralEdit(); });
+  b.addEventListener("click", function () { openDetail(f.line); });
   box.appendChild(b);
-  n._accept = function () { addOptional(f.line); return { rebuild: true }; };
+}
+/** Open an optional sentence where it stands: the cursor goes to its first blank and the
+ *  row keeps its place on the screen, whatever the rebuild scrolled to. */
+function openDetail(line) {
+  const find = function () {
+    return document.querySelector('#worksheet .ws-row[data-line="' + cssEsc(line.id) + '"]');
+  };
+  const was = find();
+  const top = was && was.getBoundingClientRect().top;
+  addOptional(line);
+  structuralEdit();
+  const first = find() && find().querySelector(".ws-field");
+  if (first) focusFieldNode(first, false);
+  const now = find();
+  if (was && now) holdTop(now, top);
 }
 
 /* ---- keyboard ---- */
@@ -4103,16 +4125,15 @@ function moveFocus(n, dir) {
 }
 function acceptField(n) {
   const key = n.dataset.key, f = n._f;
+  if (f.type === "open") {
+    openDetail(f.line);
+    focusFieldNode(nodeForKey(ui.focusKey), true);
+    return;
+  }
   const res = (n._accept ? n._accept() : null) || {};
   if (res.hold) return;                        // a modal owns the next step
   if (res.rebuild) structuralEdit();
   else { onFormEdit(); repaintField(key); }    // paintOpenStates skips the cursor's own field
-  if (f.type === "open") {
-    const first = document.querySelector('#worksheet .ws-row[data-line="' +
-      cssEsc(f.line.id) + '"] .ws-field');
-    focusFieldNode(first, true);
-    return;
-  }
   advanceFrom(key);
 }
 /** Next open item after `key`; wraps once; then opens a folded section that still holds
@@ -5494,13 +5515,15 @@ function wire() {
   const ws = document.getElementById("worksheet");
   ws.addEventListener("keydown", onWorksheetKey);
   ws.addEventListener("click", function (e) {
+    // a control that rebuilt the worksheet has already placed the cursor
+    if (!ws.contains(e.target)) return;
     // a click inside the cursor's own field belongs to its control, not to focus
     const n = e.target.closest ? e.target.closest(".ws-field") : null;
-    if (n) { if (n.dataset.key !== ui.focusKey) focusFieldNode(n, false); return; }
+    if (n) { if (n.dataset.key !== ui.focusKey) focusInPlace(n); return; }
     const row = e.target.closest ? e.target.closest(".ws-row") : null;
     if (!row) return;
     const first = row.querySelector(".ws-field");
-    if (first && first.dataset.key !== ui.focusKey) focusFieldNode(first, false);
+    if (first && first.dataset.key !== ui.focusKey) focusInPlace(first);
   });
   ws.addEventListener("pointerdown", onHandlePointerDown);
   ws.addEventListener("pointerdown", onNamePointerDown);
