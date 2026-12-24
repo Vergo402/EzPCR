@@ -54,6 +54,8 @@ the same PR.
   fields deleted once to check. An esc line's `normalAlt:{when, parts}` is a second not-fired
   wording, used while line `when` is charted.
 - Answers that disagree: `noteChecks` (after `assembleOnce`) → `noteCheck` adds a `kind:"check"` open item with `at` (the row) and `say` (the words); `paintFlags` writes it, `checkBits` words Copy. Clashing picks on one line are data: `DOC.meta.conflicts`; an option's `not` lists the picks it takes off. `twinDiffers` compares hidden twins by cue (`q`) or `carry`. Flag, never change an answer.
+- Screen reader: a button that repeats is named with `lineTool` / `nameFor`, a field with
+  `fieldName`; `announce` is the one status region (copy results, open count).
 - Directions to the medic ("see ___ block", "switch to ___") never print in the narrative.
 
 ## Verifying a change
