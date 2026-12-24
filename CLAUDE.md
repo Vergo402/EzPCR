@@ -27,8 +27,8 @@ the same PR.
 - Assembly: `assemble` (claim pass: `claimRows` → `twinSuppression`; a line claims only while it prints, first printing member in reading order wins) → `assembleOnce` → `renderSection`
   → `renderLine` (gates: `lineEligible`, `lineHidden`, twin `ctx.suppressed`,
   `lineAccepted`) → `renderParts` / `renderFill` / `renderChoice` / `renderSum` /
-  `renderAox`. `paragraphs()` buckets rows by `paraOrder(ctx)` (tokens `p1..p4` and
-  `owner:<id>`). Open items: `noteMissing` / `noteLineLevel` → `buildOpenIndex` →
+  `renderAox`. `paragraphs()` buckets rows by `paraLayout(ctx)` (tokens `p1..p4`,
+  `owner:<id>`, and `sec:<id>` for a shell section moved off on its own). Open items: `noteMissing` / `noteLineLevel` → `buildOpenIndex` →
   `openCounts` → `paintCopyLabel` / `doCopy`.
 - Worksheet: `renderWorksheet` → `shellSection` / `ownerBox` / `dispositionSection` →
   `renderUnit` → `unitWrap` + `lineRow` (+ `twinChip`) → `lineFields` / `partFields`
