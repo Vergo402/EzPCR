@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.22
+# PCR Narrative Standard, Draft v0.23
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -17,6 +17,9 @@ Conventions
 - The finished narrative starts from a shell of four paragraphs with the stacked material printed between the third and the fourth: (1) initial — dispatch, primary, mental status/CC/history; (2) vitals; (3) assessment — impression, secondary/exam; then **each block or template as its own paragraph, in the order they were stacked**; then (4) disposition — ongoing/transport and disposition. That is the default order, not a fixed one. Sentences, blocks and whole shell sections (Dispatch, Primary, Mental status, Assessment, Secondary, Ongoing, Disposition) may be rearranged to match the order things actually happened, and the narrative prints in the arranged order. A shell section keeps sharing a paragraph with its neighbor while the two stay together; moved apart, it becomes its own paragraph. Secondary prints with the impression, ahead of the blocks, for as long as it is the next shell section after Assessment. Each block or template is always its own paragraph.
 - A sentence that two stacked blocks both carry (analgesia withheld, ASA, NTG, GCS after an escalation) is written once. The earliest place in the chart that actually prints it states it — the shell for a sentence hoisted there (12-lead, IV access), otherwise the first stacked block — and later copies leave the worksheet, listed at the foot of their box until the medic shows one. A copy that prints nothing (untouched, set to omit, or deleted) does not count as stating it: the next copy in the chart stays in its box and prints. The twin groups are listed in the builder's DOC meta.
 - Nothing is written until the medic accepts it, and the copied narrative holds only what was accepted. A proposal the medic has not accepted is copied as `___`, never as its text — including when Copy is forced past open items and when the text is edited by hand (Polish). Picking a disposition puts its sentence in play: every blank or proposal in it is an open item until filled or accepted. Copy is clear only when nothing is left to fill or confirm.
+- A sentence with no blank in it ("Obvious death criteria reviewed: not met.") is a proposal like any other. Adding its block or template offers it; it prints once the medic accepts it.
+- Return accepts what is there to accept: an answer already given, or a proposal shown as one. Where nothing is proposed, Return picks nothing and moves on.
+- A deleted field takes its own words with it (its label, unit, and lead-in) and nothing charted beside it. Where the sentence would then say something different or stop making sense, the place stays as `___`, an open item, until the medic fills it or deletes the sentence.
 - Scored fields (GCS, NYS-LAMS) are entered as their components; the builder computes the total. Burn % BSA is typed as one number. In the sentence the total keeps the position the standard prints.
 - A signed or locked chart is not edited and not deleted. A correction is a late entry, made with the emsCharts addendum feature, that says what changed and why. The late entry carries its own date. It is never backdated.
 
@@ -67,7 +70,7 @@ Pt assessed, no ALS intervention indicated: ___ {the reason in one clause: 12-le
 35M___ cancelled [en route / on scene / other…] by ___ {agency, unit, or dispatch}. 35M___ returned to service without further incident.
 
 *4) RMA by 35M#*
-Pt [refuses transport / refuses assessment / other…] against medical advice. Pt A&Ox4, [no evidence of AMS, intoxication, head injury, suicidal intent, or irrational behavior / other…], demonstrates capacity by restating in own words the nature of the complaint and the consequences of refusing. Transport to hospital offered. Pt advised that refusing may increase the possibility of serious illness, permanent disability, and death, including ___ {the worst plausible outcome for this complaint}. Pt advised to seek medical attention, follow-up instructions given: ___. Pt confirmed understanding and continues to refuse. Pt advised to call 911 with any return or worsening of symptoms. High-risk refusal [N / Y: ___ {age >65, HR >120 or <50, SBP >200 or <90, RR >29 or <10, CP/SOB/syncope/focal deficit, significant MOI, ALS meds given}, medical control contacted, see above]. RMA signed by pt, witnessed by ___ {PD, family, partner}. Pt left in care of [self / responsible adult ___ / other…]. 35M___ returned to service without further incident. {If an interpreter was used: say that the risks and the restatement went through the interpreter.}
+Pt [refuses transport / refuses assessment / other…] against medical advice. Pt A&Ox___ (P, P, T, E) {the same answer as the mental status line; under 4, Copy asks you to check capacity}, [no evidence of AMS, intoxication, head injury, suicidal intent, or irrational behavior / other…], demonstrates capacity by restating in own words the nature of the complaint and the consequences of refusing. Transport to hospital offered. Pt advised that refusing may increase the possibility of serious illness, permanent disability, and death, including ___ {the worst plausible outcome for this complaint}. Pt advised to seek medical attention, follow-up instructions given: ___. Pt confirmed understanding and continues to refuse. Pt advised to call 911 with any return or worsening of symptoms. High-risk refusal [N / Y: ___ {age >65, HR >120 or <50, SBP >200 or <90, RR >29 or <10, CP/SOB/syncope/focal deficit, significant MOI, ALS meds given}, medical control contacted, see above]. RMA signed by pt, witnessed by ___ {PD, family, partner}. Pt left in care of [self / responsible adult ___ / other…]. 35M___ returned to service without further incident. {If an interpreter was used: say that the risks and the restatement went through the interpreter.}
 
 *5) RMA by 35M#, pt under 18*
 {Use in place of 4 when the pt is a minor. No parent or guardian reached in person or by phone: pt can't refuse, so this is not an RMA. Treat and transport under implied consent; contact medical control. Emancipated minor (married, a parent, or other legal basis): use disposition 4 and chart the basis and who stated it. If unsure, contact medical control.}
@@ -90,7 +93,7 @@ Fentanyl ___ mcg [IV / IM / IN] for pain ___/10 {before NTG} unrelieved by NTG, 
 {Hypotension only:} SBP ___, ___ {skin, mental status, cap refill}. ___ mL NS bolus, reassessed SBP ___.
 {Unstable or in pulmonary edema, after the bolus:} Norepi started at ___ {2 mcg/min, up to 20, to MAP >65 / SBP >100} mcg/min, titrated to ___ {final rate} mcg/min, MAP ___ to ___ / not indicated: ___.
 {If performed:} Serial 12-lead: [unchanged / other…].
-**Escalation line:** STEMI criteria [not met on serial 12-leads / MET on 12-lead.]
+**Escalation line:** STEMI criteria [not met on 12-lead / MET on 12-lead.] {"not met on serial 12-leads" only when the Serial 12-lead sentence is charted}
 
 ### 2b. Cardiac / Dysrhythmia
 Monitor: ___ {rhythm, rate, regularity, QRS width, P-wave relationship, block degree and type}. {Print and attach the strip that shows the diagnosis.}
@@ -369,6 +372,7 @@ Destination: [ED ___ / trauma center (burns + trauma) / burn center per med cont
 
 ## 14. DOA BLOCK
 Categories: DOA (attended), DOA (Unattended)
+{A DOA chart is not complete until the determination, the criteria or directive below, is charted.}
 No escalation. If criteria are NOT met, this block does not apply: work the arrest on the Cardiac Arrest template.
 
 Found: ___ yo [M/F] [in bed / ___], last known alive ___ per ___. Pt pulseless and apneic.
@@ -924,3 +928,16 @@ No DOC data change and no version bump.
 - An EMT chart does not read a 12-lead or a rhythm. The 12-lead is acquired and transmitted, and medical control reads it. The arrest template charts the AED instead of the rhythm and joules, and termination is only on a medical control order.
 - ETCO2 blanks are off the EMT sheet except with an iGel.
 - Drafting choices, not rulings: every ‡ skill is shown; NYS-LAMS stays the only stroke scale; AEMT and critical care levels are not covered; a new page opens on Paramedic, and New call keeps the level in use.
+
+**v0.23 — 2026-12-24.** Design review of the builder: the 11 findings that could print something the medic did not chart, or lose something the medic did. Ruling by A. Vergo: fix all 11, with these three wordings.
+- Fixed sentences (ruling): a sentence with no blank in it waits for the medic's Return like every other proposal. Before, adding a template printed them at once ("Obvious death criteria reviewed: not met."). Charts already open when the page updates keep the ones they were printing.
+- RMA (ruling): the sentence prints the A&Ox charted in the mental status line, no longer a fixed "A&Ox4". Under 4, Copy asks once to check capacity.
+- Cardiac / ACS escalation (ruling): the not-met wording is "STEMI criteria not met on 12-lead." It reads "on serial 12-leads" only when the Serial 12-lead sentence is charted. The EMT wording in §25a is unchanged.
+- Return on a choice with nothing proposed no longer takes the first button (it charted pt sex M, and ALS transport). It leaves the choice open and moves on.
+- Deleting a field takes its own label, unit, and lead-in, never a neighbor's. Where no clean cut exists the place stays as `___`.
+- Each section and the Copy button show how many questions are not answered. It is a count only; it does not hold up Copy.
+- An escalation already answered "not fired" is asked again when its template is added later.
+- Changing the category replaces only the block the category brought in. Blocks added by hand stay. If the outgoing block holds answers, the builder asks: cancel, keep both, or replace.
+- Polish: when the worksheet changes after the text was edited by hand, the page says so until the text is re-synced, and Copy asks once.
+- DOA: with no criteria and no directive charted, the determination is an open item, also in Polish.
+- Shift+Backspace in a blank with text in it edits the text. It deletes the field only when the blank is empty.
