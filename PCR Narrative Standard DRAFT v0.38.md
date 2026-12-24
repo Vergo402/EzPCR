@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.37
+# PCR Narrative Standard, Draft v0.38
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -1069,3 +1069,12 @@ No DOC data change and no version bump.
 - Trauma General: pupils, the pain screen, distracting injury and intoxication are their own sentence after the GCS. Safety equipment and ambulatory are their own sentence after the MOI. Neuro: temp is its own sentence after the BGL. These questions stay on the sheet when another block has the GCS, MOI or BGL.
 - Worksheet cues that asked one question under two names now match (epi drip titrated to, total nebs, pain before and after med, pain just before fentanyl, R-sided 12-lead result, BGL, NYS-LAMS score). Cues never print.
 - Safety equipment, when deleted, stays as `___` until filled. Before, the sentence read "Y." alone.
+
+**v0.38 — 2026-12-24.** Builder polish. Approved by A. Vergo, 2026-12-24. No sentence, option or default changes.
+- When Copy asks, no button moves. The reason shows in place of the counts ("10 to fill. Press again to copy anyway.") and the button reads "Copy anyway". Before, the button grew over Polish, so a click meant for Polish could copy an unfinished chart. A refused copy reads "Not copied. Press to try again." in the same place.
+- The active row has one blue frame. Before, the pills or the blank inside it had a second one.
+- Block notes, sub-type pills and sub-block names start in line with the section name. "Start infant narrative" starts at the value column.
+- A cue that ends in "?" no longer has a colon after it. Cues never print.
+- The × buttons and the open count have a 24 px click area.
+- The version tag is at the right of the key-hint strip, and is hidden under 860 px wide. With a second chart open the top bar holds one row at 1440 px. Under 1280 px the level switch and New call are beside the name.
+- From 1100 px wide the bars and the page have the same side margin.
