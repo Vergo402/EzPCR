@@ -182,7 +182,8 @@ components:
     textColor: "{colors.fired-red}"
     typography: "{typography.badge}"
     rounded: "4px"
-    padding: "2px 9px"
+    padding: "0 9px"
+    height: "24px"
 ---
 
 # Design System: PCR Narrative Builder

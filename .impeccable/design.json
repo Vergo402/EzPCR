@@ -183,5 +183,5 @@
       "Don't replace the hairline Rule Faint (#DFD8C9) structure with cards; sections are rules and indents, not boxes."
     ]
   },
-  "designMdFingerprint": { "algorithm": "sha256", "normalization": "lf-v1", "digest": "301e1d3af6cf0562c5504f4fc6471dd3f3ddec39505b44ab623e996e2e32a98b" }
+  "designMdFingerprint": { "algorithm": "sha256", "normalization": "lf-v1", "digest": "23657de5bb4d5324eec15e0c80774aa607a4474a6f350818de5cbf2dc3f69455" }
 }
