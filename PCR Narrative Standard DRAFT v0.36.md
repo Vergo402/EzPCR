@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.34
+# PCR Narrative Standard, Draft v0.36
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -143,7 +143,6 @@ Escalates to: Respiratory Arrest template. Allergic block if anaphylaxis is the 
 
 Pt [speaking full sentences / ___-word sentences / unable to speak], [tripod / supine / ___], [accessory muscle use / no accessory muscle use], [retractions / nasal flaring / pursed lips / no retractions, nasal flaring, or pursed lips] {any that apply}. RR ___, SpO2 ___% on [RA / ___]. L/S ___ {by field: clear, wheezes, rales, rhonchi, diminished, absent}, ETCO2 ___ with [normal / shark-fin / ___] waveform.
 Onset ___ {sudden / gradual over ___}, [exertional / at rest], associated [fever / productive cough ___ / CP / orthopnea / paroxysmal nocturnal dyspnea / leg swelling / recent illness / sick contacts / travel / none]. Hx [asthma / COPD / CHF / PE / smoker ___ packs per day / home O2 ___ LPM / prior intubation for this]. Rescue inhaler used ___ times prior to arrival.
-Working etiology ___ {reactive airway, CHF/pulmonary edema, pneumonia, PE, pneumothorax, FBAO, other}.
 
 O2 via [NC / NRB / BVM] ___ LPM, SpO2 ___ to ___. {Goal: SpO2 at or just above 92%.}
 {Pick the fork that applies. Delete the rest.}
@@ -195,10 +194,10 @@ Midazolam [10 mg IM / 10 mg IN / 5 mg IV / child: ___ mg [IM / IN / IV] {0.2 mg/
 Recovery: GCS ___ to ___.
 
 *Syncope / near-syncope:*
-Event [witnessed / unwitnessed], [prodrome ___ / no prodrome], duration of LOC ___, [return to baseline / persistent ___]. Position at onset ___ {standing, seated, exertional, straining}. 12-lead: ___ {rhythm, intervals, blocks, WPW, Brugada, prolonged QT, or "no acute changes"}. Orthostatics [___ supine to ___ standing / not obtained: ___]. Injuries from fall ___. {Exertional, cardiac Hx, abnormal 12-lead, or age >65: name it as the reason for ALS.}
+Event [witnessed / unwitnessed], [prodrome ___ / no prodrome], [return to baseline / persistent ___]. Position at onset ___ {standing, seated, exertional, straining}. Orthostatics [___ supine to ___ standing / not obtained: ___]. Injuries from fall ___. {Exertional, cardiac Hx, abnormal 12-lead, or age >65: name it as the reason for ALS.}
 
 *AMS / unresponsive:*
-Hypoglycemia [ruled out, BGL ___ / treated]. Opioid toxidrome [absent / present: ___]. Naloxone ___ mg [IN / IM / IV] for RR ___ {only for respiratory insufficiency}, response ___ / withheld: ___ {respirations adequate}. Airway [self-maintained / NPA / OPA / positioned]. Trauma [none evident / ___]. Sepsis screen [negative / positive]. Post-ictal [Y / N]. 12-lead: ___. {If none of the above explains it, say so: "no reversible cause identified in the field."}
+Hypoglycemia [ruled out, BGL ___ / treated]. Opioid toxidrome [absent / present: ___]. Naloxone ___ mg [IN / IM / IV] for RR ___ {only for respiratory insufficiency}, response ___ / withheld: ___ {respirations adequate}. Airway [self-maintained / NPA / OPA / positioned]. Trauma [none evident / ___]. Sepsis screen [negative / positive]. Post-ictal [Y / N]. {If none of the above explains it, say so: "no reversible cause identified in the field."}
 
 *Headache / dizziness:*
 Headache: onset ___, [thunderclap / gradual], severity ___/10, [worst of life Y/N], with [visual change / neck stiffness / fever / neuro deficit / none]. BP ___.
@@ -231,14 +230,14 @@ Categories: Head Injury, Stab/Gunshot Wound, Traumatic Injury, Hanging/Strangula
 Escalates to: Cardiac Arrest template with trauma addendum if pulses lost. Neuro block does not apply; head injury findings live here.
 {Order matters in this block: it reads as the MARCH sequence because that's the order you did it in.}
 
-MOI: ___ {as Trauma General, plus for penetrating: weapon, number of wounds, entrance/exit if known; for hanging: ligature type, suspension time, drop height, who cut down}. Time of injury ___. LOC [Y ___ min / N / unknown].
+MOI: ___ {as Trauma General, plus for penetrating: weapon, number of wounds, entrance/exit if known; for hanging: ligature type, suspension time, drop height, who cut down}. Time of injury ___.
 RED criteria MET: ___ {name them: penetrating head/neck/torso/proximal extremity; skull deformity or suspected fx; spinal injury with new motor/sensory loss; chest wall instability, deformity or flail; suspected pelvic fx; 2+ proximal long bone fx; crushed/degloved/mangled/pulseless extremity; amputation proximal to wrist/ankle; bleeding requiring TQ or packing with continuous pressure; motor GCS <6; RR <10 or >29; respiratory distress or need for respiratory support; RA SpO2 <90%; SBP <70 + (2 x age) (0-9 yo), <90 (10-64 yo) or <110 (≥65); HR > SBP (≥10 yo only); or provider discretion ___}. Trauma alert called to ___.
 GCS ___ (E___ V___ M___). {Head injury: repeat GCS ___; any drop of 2 or more gets its own sentence.}
 
 Massive hemorrhage: [none / ___ {site}, controlled with ___ {TQ, time written on TQ, wound packing, pressure dressing, junctional}, estimated blood loss ___]. {Hold packing at least 3 min. No TQ conversion on an amputated limb.}
 Airway: [patent, self-maintained / ___ {NPA, OPA, suction for ___, positioned}]. {Advanced airway: device, size, attempts, confirmation by ETCO2 ___ and ___, secured at ___ cm.}
 Respirations: L/S ___ {each side}, chest [symmetric / ___ {paradoxical, crepitus, open wound}]. Occlusive dressing to ___. Needle decompression ___ side, ___ ICS ___ line, [rush of air / SBP ___ to ___] / not indicated: ___. {Adult needle: 3.25 in or longer, 14 g or larger. May repeat once.} SpO2 ___, ETCO2 ___.
-Circulation: radial pulse [present / absent], SBP ___, MAP ___, skin ___. NS [500 mL bolus for SBP <100 / MAP <65 / child: ___ mL bolus {20 mL/kg} for ___ {poor perfusion, or SBP <70 (<60 if <2 yo)}], reassessed SBP ___, L/S ___, repeated ___ {to 2 L max while L/S clear, goal SBP ≥100 / MAP ≥65}. {Adult, if your agency carries blood: 1 unit for signs of shock with SBP <100 or MAP <65, and calcium chloride 1 g per 500 mL of whole blood through another line.} TXA 2 g in 100 mL over 10 min for traumatic hemorrhage with SBP <100 / withheld: ___ {SBP ≥100}. Pelvic binder for ___ / not indicated. {Go by the MOI. The exam for an unstable pelvis is not reliable.}
+Circulation: radial pulse [present / absent], SBP ___, MAP ___. NS [500 mL bolus for SBP <100 / MAP <65 / child: ___ mL bolus {20 mL/kg} for ___ {poor perfusion, or SBP <70 (<60 if <2 yo)}], reassessed SBP ___, L/S ___, repeated ___ {to 2 L max while L/S clear, goal SBP ≥100 / MAP ≥65}. {Adult, if your agency carries blood: 1 unit for signs of shock with SBP <100 or MAP <65, and calcium chloride 1 g per 500 mL of whole blood through another line.} TXA 2 g in 100 mL over 10 min for traumatic hemorrhage with SBP <100 / withheld: ___ {SBP ≥100}. Pelvic binder for ___ / not indicated. {Go by the MOI. The exam for an unstable pelvis is not reliable.}
 Head/spine: spinal motion restriction via ___. Pupils [PEARL / unequal ___], posturing [none / decorticate / decerebrate]. Signs of basilar skull fx [none / fluid from L ear / fluid from R ear / halo sign / Battle sign / raccoon eyes] {any that apply; none is exclusive by convention}. Anticoagulated [Y ___ / N]. {Herniation signs: hyperventilation to ETCO2 ___, or say not indicated.}
 Hypothermia prevention: ___ {blankets, heat on, wet clothing removed}.
 Injuries found on exam: ___ {head to toe, by region, with side}. Distal PMS ___.
@@ -258,8 +257,8 @@ Destination ___ {highest-level trauma center available: Level I / II, name}, [by
 Categories: Alcohol Related, CO Poisoning/Hazmat, Drug or Substance Use/Abuse, Ingestion/Poisoning, Overdose, Radiological Injury, Toxic Exposure
 Escalates to: Respiratory Arrest or Cardiac Arrest template. Neuro block if AMS persists after reversal with no tox explanation. Behavioral block for intentional ingestion once medically stable.
 
-Substance ___ {name, or "unknown"}, [ingested / injected / inhaled / dermal / ___], amount ___ {count, mL, bags}, time ___ {or "unknown, last seen normal ___"}, [intentional / accidental / recreational / unknown]. Co-ingestants [ETOH ___ / ___ / none reported]. Source of Hx [pt / bystander / pill bottles ___ {name, count remaining, fill date} / paraphernalia ___ / none]. {Bring the bottles.}
-Toxidrome: [opioid: pinpoint pupils, RR ___, ___ / sympathomimetic: ___ / anticholinergic: ___ / sedative: ___ / cholinergic: ___ / none identified]. GCS ___ (E___ V___ M___), pupils ___, RR ___, SpO2 ___, ETCO2 ___, BGL ___, temp ___, skin ___.
+Substance ___ {name, or "unknown"}, [ingested / injected / inhaled / dermal / ___], amount ___ {count, mL, bags}, time ___ {or "unknown, last seen normal ___"}, [intentional / accidental / recreational / unknown]. Co-ingestants [ETOH ___ / ___ / none reported]. Found on scene: [pill bottles ___ {name, count remaining, fill date} / paraphernalia ___ / none]. {Bring the bottles.}
+Toxidrome: [opioid: pinpoint pupils, RR ___, ___ / sympathomimetic: ___ / anticholinergic: ___ / sedative: ___ / cholinergic: ___ / none identified]. GCS ___ (E___ V___ M___), pupils ___, RR ___, SpO2 ___, ETCO2 ___, BGL ___, temp ___.
 Airway [self-maintained / NPA / OPA / BVM for RR ___ or ETCO2 ___]. O2 ___.
 
 {Pick the fork that applies. Delete the rest.}
@@ -305,16 +304,16 @@ Categories: Diabetic Problem, Fever/Sepsis
 Escalates to: Neuro block if AMS persists after glucose corrected. Respiratory block if the source is pulmonary and needs its own treatment.
 
 *Hypoglycemia:*
-BGL ___. {Treat below 60 mg/dL.} Pt [responsive, able to swallow / AMS, GCS ___ (E___ V___ M___) / unresponsive]. Last meal ___, last insulin/oral agent ___ {name, dose, time}, [usual regimen / recent change / missed meal / increased activity / ETOH]. Prior episodes [Y / N].
+BGL ___. {Treat below 60 mg/dL.} Pt [responsive, able to swallow / AMS, GCS ___ (E___ V___ M___) / unresponsive]. Last insulin/oral agent ___ {name, dose, time}, [usual regimen / recent change / missed meal / increased activity / ETOH]. Prior episodes [Y / N].
 Oral glucose ___ g {15-30 g, able to swallow on command} / D10 ___ mL IV {up to 25 g / 250 mL; child: 5 mL/kg by syringe, not drip} / glucagon 1 mg IM (IV unobtainable x___) / child <20 kg: glucagon 0.5 mg IM (IV unobtainable x___). Repeat BGL ___, GCS ___ to ___. D10 redosed ___ mL {child: med control} for recurrence / not required. {Adult: one redose on standing order, more by med control.}
 Pt [ate ___ after recovery / declined food]. Sulfonylurea or long-acting insulin on board [Y ___, recurrence risk explained / N]. {This line is what makes or breaks the RMA on a diabetic.}
 
 *Hyperglycemia / DKA:*
-BGL ___ [High (over range)]. Kussmaul respirations [Y / N], fruity odor [Y / N], polyuria/polydipsia ___ days, N/V ___, abd pain ___. Skin ___, mucous membranes ___. ETCO2 ___. Insulin compliance ___, [pump: ___ / new dx]. NS ___ mL {adult: 500 mL if BGL >400, may repeat once; child: 20 mL/kg if BGL >400 and dehydrated}, reassessed SBP ___, L/S ___.
+BGL ___ [High (over range)]. Kussmaul respirations [Y / N], fruity odor [Y / N], polyuria/polydipsia ___ days, N/V ___, abd pain ___. Mucous membranes ___. ETCO2 ___. Insulin compliance ___, [pump: ___ / new dx]. NS ___ mL {adult: 500 mL if BGL >400, may repeat once; child: 20 mL/kg if BGL >400 and dehydrated}, reassessed SBP ___, L/S ___.
 
 *Sepsis:*
 Suspected source ___ {UTI, pneumonia, skin/wound, indwelling line/catheter, post-op, unknown}. Onset ___. Immunocompromised [Y ___ / N]. Facility/family reports ___.
-Sepsis screen: suspected infection [Y / N] with [SBP <100 / AMS / neither]. Indicators: temp ___, HR ___, RR ___, ETCO2 ___, [fever, chills, diaphoresis, new cough, urinary sx, new AMS, flushed, pallor, rash, mottling]. {These also point to infection: HR >90, RR >20, temp >100.4 F.} [Meets septic shock criteria / suspected infection, criteria not met]. Skin ___, cap refill ___.
+Sepsis screen: suspected infection [Y / N] with [SBP <100 / AMS / neither]. Indicators: temp ___, HR ___, RR ___, ETCO2 ___, [fever, chills, diaphoresis, new cough, urinary sx, new AMS, flushed, pallor, rash, mottling]. {These also point to infection: HR >90, RR >20, temp >100.4 F.} [Meets septic shock criteria / suspected infection, criteria not met]. Cap refill ___.
 NS [500 mL bolus for SBP <100 / MAP <65 / child: ___ mL bolus {20 mL/kg} for ___ {poor perfusion, or SBP <70 (<60 if <2 yo)}], reassessed SBP ___ to ___, MAP ___, L/S ___ {repeat to 2 L while clear, goal SBP >100 / MAP >65; stop and say so if rales develop}, repeated, ___. O2 NRB. Hospital notified of suspected septic shock / not indicated: ___.
 Norepi started at ___ {2-20 mcg/min, after ≥1 L in, to MAP >65 / SBP >100} mcg/min, titrated to ___ {final rate} mcg/min, MAP ___ to ___ / not indicated: ___.
 
@@ -332,7 +331,7 @@ Pt reports ___ {in their words: weak, tired, "not right," can't get up}, onset _
 Screens: BGL ___. Temp ___. Sepsis screen [negative / positive]. NYS-LAMS [0, no focal deficit / positive]. Orthostatics [___ / not obtained: ___]. Hydration: mucous membranes ___, skin turgor ___, urine output per pt ___.
 {Fever/High Temp:} Temp ___, duration ___, [localizing sx ___ / no localizing sx], sick contacts ___, antipyretics taken ___ at ___. Sepsis screen as above.
 {If given:} Fever treated with [acetaminophen 1000 mg PO / ibuprofen 400 mg PO / child: acetaminophen ___ {15 mg/kg, max 1000 mg} mg PO / child: ibuprofen ___ {10 mg/kg, max 400 mg, >6 mo} mg PO]. {PO only if pt can swallow. Ibuprofen: not if >60, pregnant, on dialysis, on a blood thinner, actively bleeding, in shock or overdose, allergic to an NSAID or aspirin, or with CP or suspected ACS. Acetaminophen: not if >650 mg in the last 4 h, liver disease or active hepatitis C, shock, or overdose.}
-{Asymptomatic HTN:} BP ___ x___ readings, pt denies headache, vision change, CP, SOB, neuro sx. Neuro exam grossly intact. Med compliance ___. No treatment indicated; pt advised private medical doctor follow-up within ___.
+{Asymptomatic HTN:} BP ___ x___ readings, pt denies headache, vision change, CP, SOB, neuro sx. Neuro exam grossly intact. No treatment indicated; pt advised private medical doctor follow-up within ___.
 {Abnormal labs:} Sent by ___ {private medical doctor, dialysis, facility} for ___ {lab, value, drawn ___}. Pt [symptomatic ___ / asymptomatic]. Treatment ___ / none indicated in the field.
 {Unable to ambulate:} [Weakness / pain ___ / mechanical: ___]. Injuries [none / present]. Lift assist only [Y, pt assessed and at baseline / N]. {Down time >1h:} Skin check [intact / ___]. Creatine kinase-relevant down time ___.
 {Hospice, only if it applies:} Pt on hospice with ___ {agency}. Goals of care reviewed with ___ {pt, health care agent, family}: ___ {comfort only, DNR/MOLST, no hospital}. Hospice team [contacted, ___ {name, what they advised} / not reached: ___ {why, and who was called instead}]. Hospital transport [requested by ___ {pt, health care agent} / not requested]. {Hospice: call the hospice team first, med control if not reached. Txp only if the pt or their agent asks. Avoid lights, sirens, and an IV used only for access.}
@@ -350,7 +349,7 @@ Escalates to: Metabolic/Sepsis block if septic; Cardiac 2a if epigastric pain is
 
 Pain: ___ {location by quadrant}. Onset [sudden / gradual], [at rest / with exertion / woke pt from sleep / other…]. Provoked by [nothing / movement / palpation / eating / other…] {any that apply}, relieved by [nothing / lying still / position change / vomiting / BM / other…] {any that apply}. Quality: [cramping / sharp / dull / aching / burning / tearing / other…] {any that apply}. Radiation: [none / back / groin / shoulder / chest / other…] {any that apply}. Severity ___/10. Began ___ {time, or how long ago}, [constant / intermittent]. Associated [N/V ___ episodes / diarrhea / constipation, last BM ___ / fever / urinary sx / melena / hematemesis ___ {coffee-ground, bright red, volume} / hematochezia / none] {any that apply}. Last oral intake ___. {Female of childbearing age: last menstrual period ___, pregnancy [possible / denied].}
 Abd exam: [soft / rigid / guarded], [non-tender / tender ___ quadrant], [distended / non-distended], [rebound tenderness / no rebound tenderness], [pulsatile mass / no pulsatile mass]. {>50 with back/abd pain: Bilateral femoral pulses ___, "AAA not excluded" in DDx if any asymmetry or hypotension.}
-{GI bleed:} Skin ___, orthostatics ___, anticoagulated [Y ___ / N], prior GI bleed [Y / N], ETOH Hx [Y / N]. Estimated blood loss per pt/scene ___.
+{GI bleed:} Orthostatics ___, anticoagulated [Y ___ / N], prior GI bleed [Y / N], ETOH Hx [Y / N]. Estimated blood loss per pt/scene ___.
 NS ___ {adult, for N/V: 500 mL, may repeat once} mL for ___(, reassessed SBP ___, L/S ___).
 Ondansetron ___ mg {adult: 4 mg, may repeat once in 10 min; child: 2 mg IV/IM if ≤25 kg, 4 mg if >25 kg, or 4 mg ODT; none if <2 yo} [ODT / IV / IM] for ___ / isopropyl pad self-inhalation / withheld: ___.
 Analgesia: fentanyl ___ mcg {adult: 1-1.5 mcg/kg, max 200 mcg total; child: 1-1.5 mcg/kg, max 100 mcg total} [IV / IM / IN], pain ___ to ___ / withheld: ___ {no ketorolac/ibuprofen for abd pain: bleeding risk}.
@@ -382,7 +381,7 @@ Presentation: ___ {in pt's words and observed affect/behavior}. [Danger to self:
 Medical screen: BGL ___, [no evidence of trauma, intoxication, hypoxia, or acute medical cause / ___]. Psych Hx ___ {dx, meds, compliance ___, prior admissions}. Recent stressors/changes ___.
 De-escalation: [verbal effective, pt cooperative / ___]. PD [on scene / requested / not needed]. {Mental Hygiene Law status if applicable: 9.41 by PD, 9.45 by Director of Community Services, or voluntary. Involuntary transport: capacity determination and PD role documented plainly.}
 Restraints [none / soft ___ points by ___, supine, PMS q___, reason: ___]. Sedation [none / given {document it in the Tox agitated pathway}].
-Pt transported [voluntarily / involuntarily under ___] to ___ {Comprehensive Psychiatric Emergency Program-capable ED if that drove the destination}.
+Pt transported [voluntarily / involuntarily under ___]. {Destination goes in Disposition. Comprehensive Psychiatric Emergency Program-capable ED: say so there if that drove the destination.}
 **Escalation line:** Pt remained [calm and cooperative / ___] throughout. Medical causes screened: BGL ___, no acute medical findings / [medical cause suspected: ___].
 
 ---
@@ -408,7 +407,7 @@ Categories: DOA (attended), DOA (Unattended)
 {A DOA chart is not complete until the determination, the criteria or directive below, is charted.}
 No escalation. If criteria are NOT met, this block does not apply: work the arrest on the Cardiac Arrest template.
 
-Found: ___ yo [M/F] [in bed / ___], last known alive ___ per ___. Pt pulseless and apneic.
+Found: [in bed / ___], last known alive ___ per ___. Pt pulseless and apneic.
 {One or both:} [Obvious death criteria: ___ {ANY one, name what you saw: body decomposition / rigor mortis / dependent lividity / injury incompatible with life: ___ / pulseless + apneic with no organized activity on ECG after significant blunt or penetrating trauma meeting RED criteria / submersion >1 hr} / Valid [MOLST / eMOLST / DNR] presented, verified by ___ {form location, signatures}]. {Severe hypothermia: rigor, lividity, and fixed pupils do not count as obvious death.}
 {ALS strip if used:} Monitor applied: [asystole confirmed in ___ leads / no organized activity], strip attached. {Not required for obvious-death criteria; say why no strip if none.}
 Resuscitation [not initiated / initiated by ___ and discontinued per criteria above; pads and equipment left in place].
@@ -616,7 +615,7 @@ Released by ___. Demobilized, returned to service.
 **NEURO / AMS BLOCK (§4)**
 - Left off: Midazolam.
 - *Assisted with own Rx (EMT only, optional):* Pt assisted with own prescribed ___ {drug, dose, route, e.g. rectal diazepam}, response ___.
-- *Syncope details:* Event [witnessed / unwitnessed], [prodrome ___ / no prodrome], duration of LOC ___, [return to baseline / persistent ___]. Position at onset ___ {standing, seated, exertional, straining}. Orthostatics [___ supine to ___ standing / not obtained: ___]. Injuries from fall ___. {Exertional, cardiac Hx, or age >65: name it as the reason for the ALS request.}
+- *Syncope details:* Event [witnessed / unwitnessed], [prodrome ___ / no prodrome], [return to baseline / persistent ___]. Position at onset ___ {standing, seated, exertional, straining}. Orthostatics [___ supine to ___ standing / not obtained: ___]. Injuries from fall ___. {Exertional, cardiac Hx, or age >65: name it as the reason for the ALS request.}
 - *Naloxone:* Naloxone ___ mg IN for RR ___ {only for respiratory insufficiency}, response ___. / Naloxone withheld: ___ {respirations adequate}. {‡ Unit dose, up to 4 mg IN. May repeat once after 5 min.}
 - *Airway / trauma / sepsis:* Airway [self-maintained / NPA / OPA / positioned] {any that apply}. Trauma [none evident / ___]. Sepsis screen [negative / positive]. Post-ictal [Y / N].
 - *Stroke escalation:* Not fired: Stroke screen negative on initial and reassessment, no focal deficit, LKW ___. Fired: Stroke screen POSITIVE, NYS-LAMS ___/6, LKW ___ per ___, stroke alert called to ___. [NYS-LAMS 0-3: NYS-designated stroke center ___. / NYS-LAMS 4-6: exclusion criteria reviewed ___, routed to thrombectomy-capable center ___.] {Westchester: passing a stroke center for a thrombectomy center needs NYS-LAMS 4 or higher, no exclusions, and online med control approval (Advisory 24-01).}
@@ -634,7 +633,7 @@ Released by ___. Demobilized, returned to service.
 
 **TOX BLOCK (§7)**
 - Left off: Titration principle; Not given after advanced airway; Sedation; Repeat sedation; Monitoring after sedation; CHEMPACK (the EMT sheet has Antidote auto-injectors); in Tricyclic / wide QRS, Monitor and Sodium bicarb; in Dystonic reaction, Diphenhydramine.
-- *Vitals:* GCS ___ (E[spontaneous / to voice / to pain / none] V[oriented / confused / inappropriate words / incomprehensible sounds / none] M[obeys commands / localizes pain / withdraws from pain / abnormal flexion / abnormal extension / none]), pupils ___, RR ___, SpO2 ___, BGL ___, temp ___, skin ___.
+- *Vitals:* GCS ___ (E[spontaneous / to voice / to pain / none] V[oriented / confused / inappropriate words / incomprehensible sounds / none] M[obeys commands / localizes pain / withdraws from pain / abnormal flexion / abnormal extension / none]), pupils ___, RR ___, SpO2 ___, BGL ___, temp ___.
 - *Airway:* Airway [self-maintained / NPA / OPA / BVM for RR ___].
 - *Naloxone:* Naloxone ___ {given only for respiratory insufficiency or arrest; max 4 mg IN} mg IN by [bystander / PD / VAC / 35M___] for RR ___ {given only for respiratory insufficiency or arrest; max 4 mg IN}, response: [RR ___ to ___, GCS ___ to ___ / no response, repeat dose ___ mg]. / Naloxone withheld: ___ {respirations adequate, airway self-maintained}. {‡ Unit dose, up to 4 mg IN. May repeat once after 5 min.}
 - *Response:* Response: ___.
@@ -1050,3 +1049,16 @@ No DOC data change and no version bump.
 - Time of injury prints in Trauma Major. The builder paired it with the MOI sentence, so a charted MOI hid it. In Trauma General, time of injury is now its own sentence, after the MOI details. MOI pairs only with MOI, and time of injury only with time of injury.
 - The STEMI reassessment (pain, rhythm) prints with the "Pt reassessed en route" sentence. The two are no longer a pair. This replaces the v0.13 grouping.
 - The Metabolic and Generalized Medical reassessments both print when both blocks are on the chart. The two are no longer a pair.
+
+**v0.36 — 2026-12-24.** Facts that repeated the shell (Dispatch through Disposition). Asked for by A. Vergo, 2026-12-24. The shell states each fact once; the block copy is gone.
+- Loss of consciousness: Trauma Major loses its LOC sentence. Syncope loses "duration of LOC". Shell: Mental status.
+- 12-lead: Syncope and AMS lose the 12-lead blank. Shell: Assessment. The shell 12-lead is optional, so these two no longer show an open blank for it.
+- Skin: out of Trauma Major circulation, Tox vitals, DKA, Sepsis and GI bleed. Shell: Primary. Mucous membranes, cap refill and orthostatics stay.
+- Working etiology is out of Respiratory. Shell: impression and DDx.
+- Tox "Source of Hx" is now "Found on scene", with pill bottles, paraphernalia or none. The choices "pt" and "bystander" are out. Shell: who gave the history.
+- "Last meal" is out of Hypoglycemia. The "missed meal" choice stays. Shell: last oral intake, which is optional, so there is no open blank for it.
+- BP med compliance is out of Generalized Medical. Shell: Meds.
+- Age and sex are out of the DOA "Found" sentence. Shell: Dispatch.
+- The destination is out of the Behavioral transport sentence. Shell: Disposition. The Comprehensive Psychiatric Emergency Program note stays with the sentence.
+- Deleted blanks in these sentences: the last insulin/oral agent, the DOA location and what persists after a syncope stay as `___` until filled. One orthostatic reading can be deleted and the other still reads true.
+- DNR/MOLST on a Cardiac Arrest: the template states it. The shell line is not open there; it is an optional "+ DNR/MOLST status" button. DOA still opens the shell line.
