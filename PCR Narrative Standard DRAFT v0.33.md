@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.32
+# PCR Narrative Standard, Draft v0.33
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -1040,3 +1040,8 @@ No DOC data change and no version bump.
 **v0.32 — 2026-12-24.** Shorter worksheet. Approved by A. Vergo, 2026-12-24. No wording, option, or default changes; every chart prints as before.
 - An unused optional sentence is one small button with its name ("+ Norepi") in place of a full "+ add detail" row. Neighbors share a line, in chart order. Open one to move or delete it with the mouse; Escape still does both from the keyboard.
 - One-line rows are all the same height, and the counts sit beside the section name.
+
+**v0.33 — 2026-12-24.** Half-screen window. Approved by A. Vergo, 2026-12-24. No wording, option, or default changes; every chart prints as before.
+- In a window under 1100 px wide, four lines of the narrative stay on screen above Copy and follow the cursor. Before, the narrative was below the worksheet. The top bar there takes two rows in place of three.
+- At every width, a long narrative scrolls to keep the cursor's sentence in view.
+- The key hints are shorter at every width. The keys that move or delete a sentence show at the bottom right after Escape.
