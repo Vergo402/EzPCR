@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.33
+# PCR Narrative Standard, Draft v0.34
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -213,7 +213,7 @@ Pt reassessed: GCS ___, NYS-LAMS [unchanged ___ / ___].
 Categories: Assault, Fall Victim, Industrial Accident, Pain (Traumatic), Traffic Accident
 Escalates to: Trauma Major block on any RED criterion, or a discretionary trauma alert. YELLOW criteria alone: pt goes to a trauma center, documented here, block stays General. Cardiac Arrest template (trauma addendum) if pulses lost.
 
-MOI: ___ {fall from ___ ft onto ___, MVC ___ mph, restrained/unrestrained, airbag, intrusion ___, ejection, rollover, windshield/steering wheel deformity, assault with ___ to ___, machinery ___}. Time of injury ___. [Helmet / seatbelt / PPE] {any that apply} [Y / N / unknown]. Ambulatory on scene [Y / N]. {Elderly, anticoagulated, or intoxicated: say so here, it changes the triage math.}
+MOI: ___ {fall from ___ ft onto ___, MVC ___ mph, restrained/unrestrained, airbag, intrusion ___, ejection, rollover, windshield/steering wheel deformity, assault with ___ to ___, machinery ___}. [Helmet / seatbelt / PPE] {any that apply} [Y / N / unknown]. Ambulatory on scene [Y / N]. {Elderly, anticoagulated, or intoxicated: say so here, it changes the triage math.} Time of injury ___.
 GCS ___ (E___ V___ M___), pupils ___. Pt [denies / reports] head, neck, or back pain. Distracting injury [Y ___ / N]. Intoxication [Y / N].
 [no DCAP-BTLS observed head-to-toe / DCAP-BTLS +]. Injuries found on exam: ___ {by region, head to toe, with side. "Contusion L lateral chest wall, no crepitus, no paradoxical movement." Or "No injuries found."}. Distal PMS [intact x4 / ___].
 Hemorrhage control: [none required / direct pressure ___ / pressure dressing / hemostatic gauze packed ___, pressure held ___ min / tourniquet ___ 2-3 in proximal, time written on TQ(, second TQ ___ {site})]. TQ conversion [not attempted / attempted: pressure dressing applied, windlass released, ___ {no rebleed, TQ left in place loose / rebleed, re-tightened}]. Estimated blood loss ___. {Hold packing at least 3 min. No TQ conversion on an amputated limb.}
@@ -1045,3 +1045,8 @@ No DOC data change and no version bump.
 - In a window under 1100 px wide, four lines of the narrative stay on screen above Copy and follow the cursor. Before, the narrative was below the worksheet. The top bar there takes two rows in place of three.
 - At every width, a long narrative scrolls to keep the cursor's sentence in view.
 - The key hints are shorter at every width. The keys that move or delete a sentence show at the bottom right after Escape.
+
+**v0.34 — 2026-12-24.** Facts the builder hid. Asked for by A. Vergo, 2026-12-24. No option or default changes.
+- Time of injury prints in Trauma Major. The builder paired it with the MOI sentence, so a charted MOI hid it. In Trauma General, time of injury is now its own sentence, after the MOI details. MOI pairs only with MOI, and time of injury only with time of injury.
+- The STEMI reassessment (pain, rhythm) prints with the "Pt reassessed en route" sentence. The two are no longer a pair. This replaces the v0.13 grouping.
+- The Metabolic and Generalized Medical reassessments both print when both blocks are on the chart. The two are no longer a pair.
