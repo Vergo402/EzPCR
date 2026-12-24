@@ -377,6 +377,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 #copy-btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
 #copy-btn.confirming { background: var(--sheet); color: var(--red-text); border-color: var(--red-border); }
 #copy-btn.confirming:hover { background: var(--red-bg); }
+#copy-btn[aria-disabled="true"] { background: var(--gray-bg); border-color: var(--border-strong); color: var(--text-dim); cursor: default; }
 #preview {
   order: 1; flex: 1; overflow-y: auto; padding: 24px 28px 28px; max-width: 75ch; min-height: 200px;
   font-family: var(--serif);
@@ -1572,12 +1573,15 @@ function makeDraft(label, unit, level) {
     showAnyway: {},
     // Sections folded to their heading, by data-section. Display only: assembly never
     // reads it, so a folded section still prints and its open items still gate Copy.
-    folded: {}
+    folded: {},
+    // The text last copied from this chart, and whether what it reads now differs from it
+    // (see noteCopyState). They decide the warning before the page closes.
+    copiedText: null, uncopied: false
   };
 }
 let state = { drafts: [makeDraft("Call")], activeDraft: 0 };
 /** UI-only, never persisted */
-const ui = { expanded: {}, open: {}, flagged: {}, copyPending: false, polishWarned: false, focusKey: null, condSig: "",
+const ui = { expanded: {}, open: {}, flagged: {}, copyPending: false, copyFailed: false, polishWarned: false, focusKey: null, condSig: "",
              dragging: false };
 
 function draft() { return state.drafts[state.activeDraft]; }
@@ -4840,6 +4844,7 @@ function renderPreview() {
   markPreviewFocus();
   document.getElementById("unit-other").setAttribute("aria-invalid", nonEmpty(d.unit) ? "false" : "true");
   updateCounter(currentText());
+  noteCopyState();
   paintMissingBadge();
   disarmCopy();
   paintPolishBanner();
@@ -4853,6 +4858,13 @@ function currentText() {
   const d = draft();
   if (d.polish) return d.polish.text;
   return assemblyText(lastAsm || assemble(context()));
+}
+
+/** Keep the open chart's `uncopied` current. Every change to its text ends here, so a chart
+ *  that is not on screen still holds the right answer from when it last was. */
+function noteCopyState() {
+  const d = draft(), text = currentText();
+  d.uncopied = !!text.trim() && text !== d.copiedText;
 }
 
 function updateCounter(text) {
@@ -4915,10 +4927,17 @@ function paintMissingBadge() {
   }
 }
 
-/** Copy button resting label: base "Copy", draft suffix (2+ drafts), open-count suffix. */
+/** Copy button resting label: base "Copy", draft suffix (2+ drafts), open-count suffix.
+ *  A chart with no text has nothing to copy, and says so. The button is aria-disabled, not
+ *  disabled, so Return can still land on it and Tab still finds it. A failed copy stays on
+ *  the label until the next edit or the next try. */
 function paintCopyLabel() {
   const copy = document.getElementById("copy-btn");
   const d = draft();
+  const empty = !currentText().trim();
+  copy.setAttribute("aria-disabled", empty ? "true" : "false");
+  if (empty) { copy.textContent = "Nothing to copy yet"; return; }
+  if (ui.copyFailed) { copy.textContent = "Not copied — press to try again"; return; }
   let label = "Copy";
   if (state.drafts.length >= 2) label += " — " + d.label;
   if (d.polish) {
@@ -4950,9 +4969,32 @@ function polishGaps() {
 
 /** Any edit invalidates an armed copy-confirm: disarm and repaint the resting label. */
 function disarmCopy() {
-  ui.copyPending = false;
+  ui.copyPending = false; ui.copyFailed = false;
   document.getElementById("copy-btn").classList.remove("confirming");
   paintCopyLabel();
+}
+
+/** Leaving the button takes back its "press again to copy anyway", so one press much later
+ *  asks again. A failed copy stays shown: the medic may be leaving to select the text. */
+function leaveCopy() {
+  if (ui.copyPending && !ui.copyFailed) disarmCopy();
+}
+/** Leaving is focus landing elsewhere, a click elsewhere, or the window losing focus. The
+ *  button's own blur is not used: Firefox on a Mac does not focus a button on click. A click
+ *  waits until it is over, because the shorter label would move Polish out from under it. */
+function wireCopyLeave(btn) {
+  let pressing = false;
+  document.addEventListener("pointerdown", function () { pressing = true; }, true);
+  ["pointerup", "pointercancel"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      pressing = false;
+      if (!btn.contains(e.target)) setTimeout(leaveCopy, 0);
+    }, true);
+  });
+  document.addEventListener("focusin", function (e) {
+    if (!pressing && !btn.contains(e.target)) leaveCopy();
+  });
+  window.addEventListener("blur", leaveCopy);
 }
 
 /* ---- click-to-jump (prose → worksheet) ---- */
@@ -5216,7 +5258,8 @@ function removeDraft(i) {
   const gone = state.drafts[i];
   openModal({
     title: "Remove " + gone.label + "?",
-    body: "This erases the " + gone.label + " chart. The other charts stay. This cannot be undone.",
+    body: "This erases the " + gone.label + " chart." +
+      (gone.uncopied ? " It has not been copied." : "") + " The other charts stay. This cannot be undone.",
     actions: [
       { label: "Cancel", cls: "quiet" },
       { label: "Remove", cls: "danger", onClick: function () {
@@ -5284,6 +5327,30 @@ function togglePolish() {
   scheduleSave();
 }
 
+/** The text in the Polish editor, one "\n" per line the medic sees. innerText is not used:
+ *  a new line is its own <div>, an empty one is a <div><br></div>, and innerText counts that
+ *  as two. Here a <br> ends a line, and so does the edge of a block unless the line has just
+ *  ended. @param {Element} root @returns {string} */
+function polishText(root) {
+  let out = "";
+  const edge = function () { if (out && out.charAt(out.length - 1) !== "\n") out += "\n"; };
+  const walk = function (node) {
+    Array.prototype.forEach.call(node.childNodes, function (n) {
+      if (n.nodeType === 3) { out += n.data; return; }
+      if (n.nodeType !== 1) return;
+      if (n.tagName === "BR") { out += "\n"; return; }
+      const show = getComputedStyle(n).display;
+      if (show === "none") return;
+      const block = show.indexOf("inline") !== 0 && show !== "contents";
+      if (block) edge();
+      walk(n);
+      if (block) edge();
+    });
+  };
+  walk(root);
+  return out.replace(/\n$/, "");            // the last line's own ending is never drawn
+}
+
 /** Has the worksheet's narrative changed since the text being polished was taken from it?
  *  A draft put in Polish before `base` was kept cannot say, so it counts as current. */
 function polishStale() {
@@ -5335,14 +5402,18 @@ function warnPolish() {
 /** The gate is clear only when nothing is left to fill AND nothing is left to confirm.
  *  In Polish the hand-edited text is what copies, so the gate counts the "___" still in
  *  it — the same count paintCopyLabel and the badge show — plus polishGaps(). */
+let copiedTimer = null;
 function doCopy() {
   const btn = document.getElementById("copy-btn");
+  const text = currentText();
+  if (!text.trim()) return;                  // never trade the clipboard for nothing
+  clearTimeout(copiedTimer);
   const c = openCounts();
   const polish = draft().polish;
   const openActive = c.open > 0 && !polish;
   const blanks = polish ? countBlanks(polish.text) : 0;
   const gaps = polish ? polishGaps() : [];
-  const over = charCount(currentText()) - CHAR_RED;
+  const over = charCount(text) - CHAR_RED;
   const overActive = over > 0;
   if ((openActive || blanks > 0 || gaps.length || overActive) && !ui.copyPending) {
     ui.copyPending = true;
@@ -5358,13 +5429,15 @@ function doCopy() {
     btn.classList.add("confirming");
     return;
   }
-  ui.copyPending = false;
-  btn.classList.remove("confirming");
-  const text = currentText();
+  disarmCopy();
+  const d = draft();
   const done = function () {
+    d.copiedText = text;
+    if (d === draft()) noteCopyState();
+    scheduleSave();
     setStatus("copied");
     btn.textContent = "Copied ✓";
-    setTimeout(function () { renderPreview(); }, 1200);
+    copiedTimer = setTimeout(renderPreview, 1200);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
@@ -5385,7 +5458,11 @@ function legacyCopy(text, done) {
   refocus(prev);
   if (ok) { done(); return; }
   setStatus("copy failed — select the preview and copy manually");
-  renderPreview();                       // restore the button's normal label
+  // On the button, because the status line is overwritten by the next save. The gate was
+  // already answered, so the next press goes straight to another try.
+  ui.copyFailed = true; ui.copyPending = true;
+  document.getElementById("copy-btn").classList.add("confirming");
+  paintCopyLabel();
 }
 
 /* ============================ modal ============================ */
@@ -5458,12 +5535,23 @@ function scheduleSave() {
   saveTimer = setTimeout(saveNow, 500);
 }
 function saveNow() {
+  clearTimeout(saveTimer); saveTimer = null;
   try {
     sessionStorage.setItem(SS_KEY, JSON.stringify(state));
     setStatus("saved " + new Date().toLocaleTimeString());
   } catch (e) {
     setStatus("autosave unavailable");
   }
+}
+/** The page can go before the save timer does: a refresh, a closed tab, a hidden one. */
+function saveIfPending() { if (saveTimer) saveNow(); }
+/** Closing the tab takes the drafts with it, so the browser asks while a chart is not
+ *  copied. A page cannot tell a refresh from a close, so a refresh asks too. */
+function warnUncopied(e) {
+  saveIfPending();
+  if (!state.drafts.some(function (d) { return d.uncopied; })) return;
+  e.preventDefault();
+  e.returnValue = "";
 }
 /** Old saved drafts stored typed dispatch-location text directly on sh_dispatch_loc
  * (now a pill field); fold it into the "other" pill + its paired free-text field.
@@ -5578,22 +5666,36 @@ function restore() {
 }
 function setStatus(t) { document.getElementById("save-state").textContent = t; }
 
+/** What New call is about to wipe, by the names on the chart tabs. */
+function newCallWarning() {
+  const n = state.drafts.length;
+  if (n === 1) {
+    return "Wipe this chart and start a new call?" +
+      (draft().uncopied ? " It has not been copied." : "") + " This cannot be undone.";
+  }
+  return "Wipe " + (n === 2 ? "both" : "all " + n) + " charts and start a new call? " + state.drafts.map(function (d) {
+    return d.label + (d.uncopied ? " (not copied)" : "");
+  }).join(", ") + ". This cannot be undone.";
+}
 function newCall() {
   openModal({
     title: "New call",
-    body: "Wipe this narrative and start a new call? This cannot be undone.",
+    body: newCallWarning(),
     actions: [
       { label: "Cancel", cls: "quiet" },
       { label: "New call", cls: "danger", onClick: function () {
           try { sessionStorage.removeItem(SS_KEY); } catch (e) { /* noop */ }
-          // the crew does not change level between calls, so the switch stays where it was
-          state = { drafts: [makeDraft("Call", null, draft().level)], activeDraft: 0 };
+          // the crew does not change level or unit between calls, so both stay as they were
+          const next = makeDraft("Call", null, draft().level);
+          next.unit = draft().unit;            // an unfilled "other" stays unfilled, not 35M1
+          state = { drafts: [next], activeDraft: 0 };
           ui.expanded = {}; ui.polishWarned = false; ui.copyPending = false; ui.focusKey = null;
           const cs = document.getElementById("category-select");
           cs.value = "";
           const pv = document.getElementById("preview");
           pv.removeAttribute("contenteditable");
           renderAll();
+          landOn(liveFields().find(isUnresolved) || liveFields()[0]);
           setStatus("new call");
         } }
     ]
@@ -6283,7 +6385,16 @@ function wire() {
   });
   document.getElementById("polish-toggle").addEventListener("click", togglePolish);
   document.getElementById("polish-resync").addEventListener("click", askResync);
-  document.getElementById("copy-btn").addEventListener("click", doCopy);
+  const copy = document.getElementById("copy-btn");
+  copy.addEventListener("click", doCopy);
+  // a held Return is one press: it must not answer its own "press again to copy anyway"
+  copy.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.repeat) e.preventDefault();
+  });
+  wireCopyLeave(copy);
+  window.addEventListener("beforeunload", warnUncopied);
+  window.addEventListener("pagehide", saveIfPending);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) saveIfPending(); });
 
   const pv = document.getElementById("preview");
   pv.addEventListener("click", function (e) {
@@ -6300,9 +6411,10 @@ function wire() {
   pv.addEventListener("input", function () {
     const d = draft();
     if (!d.polish) return;
-    d.polish.text = pv.innerText;
+    d.polish.text = polishText(pv);
     d.polish.dirty = true;
     updateCounter(d.polish.text);
+    noteCopyState();
     paintMissingBadge();
     disarmCopy();
     scheduleSave();

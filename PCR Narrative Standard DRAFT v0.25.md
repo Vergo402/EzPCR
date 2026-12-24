@@ -944,6 +944,14 @@ No DOC data change and no version bump.
 - DOA: with no criteria and no directive charted, the determination is an open item, also in Polish.
 - Shift+Backspace in a blank with text in it edits the text. It deletes the field only when the blank is empty.
 
+**v0.24 — 2026-12-24.** Copy, save and New call in the builder (design review items 12 to 20 and 43). Approved by A. Vergo, 2026-12-24. No sentence in this standard changes, and every chart prints as in v0.23.
+- Copy does nothing on a chart with no text, and says "Nothing to copy yet". Before, it emptied the clipboard.
+- A held Return no longer answers Copy's own "press again" question, and leaving the button resets that question.
+- A failed copy stays on the button until the next try or the next edit.
+- Polish: one blank line copies as one, not two.
+- A refresh keeps the last half second of typing. The browser asks before the page closes or refreshes while a chart is not copied.
+- New call names every chart it will wipe and says which are not copied. It keeps the unit number, and the cursor goes to the first field.
+
 **v0.25 — 2026-12-24.** Design review of the builder, second build: answers that disagree (findings 21, 22, 23, 25, 26, 27, 44, 45, 54, 55). Ruling by A. Vergo: build it as planned. The builder flags a conflict and leaves the choice to the medic. No sentence in §§1–25 is reworded.
 - Flags, each written under its row and asked about once at Copy: the list is in Conventions.
 - Pulse row: picking "-" takes off "+" and the rhythm, and picking "+" or a rhythm takes off "-". Only one rhythm stays. Strength and the pulse row are two questions, so there a conflict is flagged, not changed.

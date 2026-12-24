@@ -65,6 +65,7 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
 - Answers that disagree (age, RMA type, given against withheld, pulse, cancelled with care charted)
   are flagged under their row and asked about once at Copy. The builder never changes them.
 - Open-item tracking gates Copy; the disposition is the only standing open item.
+- The browser asks before the page closes while a chart is not copied.
 - Drafts persist in `sessionStorage` only. No `localStorage`, no network calls, no PHI
   persistence, light mode only, single HTML file, ES5-style JavaScript.
 - Terminology: block, template, shell, disposition, twin, open item, escalation, stack.

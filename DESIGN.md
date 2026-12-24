@@ -299,7 +299,9 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Shape:** 30px tall, softly rounded (6px), 0 12px padding, 13px sans.
 - **Secondary (default):** Bright Leaf fill, Rule Strong border, ink text; hover → Cream Page fill with a Pencil Grey border; active → Erase Tint.
 - **Primary (Copy):** solid Pencil Ink, cream text, weight 500, min-width 176px, 34px tall; hover → Ink Pressed. The label carries the open count ("Copy (1 open)").
-- **Primary, confirming:** when Copy is pressed with open items it flips to Bright Leaf with Fired Red text and rule; hover → Fired Red Wash. This is the soft gate.
+- **Primary, confirming:** when Copy is pressed with open items it flips to Bright Leaf with Fired Red text and rule; hover → Fired Red Wash. This is the soft gate. Leaving the button puts it back.
+- **Primary, failed:** a copy the browser refused keeps the confirming look and reads "Not copied — press to try again" until the next try or edit.
+- **Primary, nothing to copy:** on a chart with no text the button is Neutral Grey Wash with Pencil Grey text and a Rule Strong border, reads "Nothing to copy yet", and does nothing. It is `aria-disabled`, so the keyboard still reaches it.
 - **Danger ghost (New call):** outline with Fired Red text and rule; hover → Fired Red Wash. Separated from the rest of the top bar by a hairline divider.
 - **Toggle (Polish):** a secondary button, 34px tall beside Copy, that inverts to ink when on.
 - **Danger (modal confirm):** Fired Red fill with Cream Page text, not white.
