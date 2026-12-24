@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.30
+# PCR Narrative Standard, Draft v0.31
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -1032,3 +1032,7 @@ No DOC data change and no version bump.
 - An accent color is now allowed. Pen blue marks the top bar, section names, accepted answers, picks, the row in use, and Copy. The narrative stays black.
 - A fired escalation's sentence is red in the preview, as it already was on the worksheet.
 - "+ add detail" is grey, so green text on a sentence means a treatment given.
+
+**v0.31 — 2026-12-24.** Larger type in the builder. Approved by A. Vergo, 2026-12-24. No wording, option, or default changes; every chart prints as before.
+- The page uses five text sizes (12, 13, 14, 16, and 20 px) in place of 11. The smallest text goes from 10 to 12 px and the narrative from 14.5 to 16 px.
+- The label column is wider, so nearly every label holds one line.
