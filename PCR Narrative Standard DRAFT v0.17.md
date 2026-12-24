@@ -428,7 +428,7 @@ Categories: Blood Draw Request, Law Enforcement Blood Draw, Medication Administr
 The chart here is as much legal record as medical record. Times, names, badge numbers, and what was NOT done carry the weight.
 
 Requested by [___ PD, Officer ___, badge ___] for ___.
-{LE blood draw:} Draw performed under [pt consent, witnessed by ___ / court order presented, reviewed / NYS EMS Policy Statement 11-01 (VTL §1194) at the request of PD]. Pt [cooperative / ___]. Site ___ cleaned with [non-alcohol prep ___]. Kit: [PD-supplied kit, sealed, lot ___], tubes x___, handed directly to Officer ___, chain of custody form [signed / ___]. No medical complaint voiced; [assessment offered and declined, see RMA / assessed: ___].
+{LE blood draw:} Draw performed under [pt consent, witnessed by ___ / court order presented, reviewed / NYS EMS Policy Statement 11-01 (VTL §1194) at the request of PD]. Pt [cooperative / ___]. Site ___ cleaned with [non-alcohol prep ___]. Kit: [PD-supplied kit, sealed, lot ___], tubes x___, handed directly to Officer ___, chain of custody form [signed / ___]. No medical complaint voiced; [no obvious need for care, called for blood draw only {Policy 11-01: do not offer care or transport} / assessment offered and declined, see RMA / assessed: ___].
 {Medication administration assist:} Medication ___ administered under ___ {standing order / med control Dr. ___}, indication ___, response ___. Custody status ___. Documented assessment before and after: ___.
 {EMS requested by LE, subject in custody:} Subject assessed: ___ {injuries or complaints, or "denies injury or complaint"}. [Tase/OC/restraint exposure: probes removed by ___, sites ___, ___ {condition of the sites}]. [Fit for incarceration NOT determined by EMS; pt advised and PD advised transport available / pt transported / RMA with PD witness ___].
 **Escalation line:** [No medical complaint identified, no treatment indicated / Clinical issue found: ___].
@@ -743,7 +743,7 @@ No DOC data change and no version bump.
 - Sepsis: the source is asked once. Metabolic closing lines print only for the pathway worked; DKA has its own (`met_dka_outcome`), and so does sepsis (`met_sep_outcome`).
 - Anaphylaxis: only the criteria this pt met. Burns: total % BSA is typed, the region list is gone. OB: prenatal care is Y or N.
 - DOA: obvious death criteria, a valid directive, or both. Hospice or MD contact has a time and a name.
-- Police blood draw: the policy choice cites NYS EMS Policy Statement 11-01 (VTL §1194).
+- Police blood draw: the policy choice cites NYS EMS Policy Statement 11-01 (VTL §1194). Added "no obvious need for care, called for blood draw only", since item 5 of that policy says not to offer care or transport on such a call. Ruling by A. Vergo, 2026-12-23.
 - Arrest: bystander CPR start time; ROSC time; unit number in "Upon 35M___ arrival". The TOR sentence in the traumatic addendum is removed.
 - Removed as duplicates: the working impression in Generalized Medical, and the typed unit number in Non-clinical.
 - Directions to the medic no longer print. The escalation buttons in the builder are unchanged.
