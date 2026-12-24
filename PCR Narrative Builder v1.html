@@ -4387,20 +4387,24 @@ function refocus(n) {
 function previewDocked() {
   return getComputedStyle(document.getElementById("preview-pane")).position === "fixed";
 }
-/** Docked, it keeps the cursor's sentence in view: that one, or while it does not print yet,
+/** The narrative keeps the cursor's sentence in view: that one, or while it does not print yet,
  *  the nearest printed one before it on the worksheet. It moves only when that is out of view. */
 function followCursor(pv) {
-  if (draft().polish || !previewDocked()) return;
+  if (draft().polish) return;
   const nodes = fieldNodes(), cur = nodeForKey(ui.focusKey);
   let at = nodes.indexOf(cur), line = null;
   for (; at >= 0 && !line; at--) line = pv.querySelector('.pv-line[data-line="' + cssEsc(nodes[at].dataset.line) + '"]');
   if (!line) { pv.scrollTop = 0; return; }
-  const hit = line.getBoundingClientRect(), lh = parseFloat(getComputedStyle(pv).lineHeight);
+  const hit = line.getBoundingClientRect(), cs = getComputedStyle(pv);
+  const lh = parseFloat(cs.lineHeight), pad = parseFloat(cs.paddingTop) - 2;
   const zero = pv.getBoundingClientRect().top + pv.clientTop - pv.scrollTop;
   const top = hit.top - zero, end = hit.bottom - zero;
-  // whole lines, so none is cut in half; a sentence taller than the dock shows its start
-  if (end > pv.scrollTop + pv.clientHeight) pv.scrollTop = Math.ceil((end - pv.clientHeight) / lh) * lh;
-  if (top < pv.scrollTop) pv.scrollTop = Math.floor(top / lh) * lh;
+  // whole lines, so none is cut in half at the top; a sentence taller than the pane shows its start
+  if (end > pv.scrollTop + pv.clientHeight) pv.scrollTop = pad + Math.ceil((end - pv.clientHeight - pad) / lh) * lh;
+  if (top < pv.scrollTop) {
+    const n = Math.floor((top - pad) / lh);
+    pv.scrollTop = n > 0 ? pad + n * lh : 0;
+  }
 }
 /** The prose side of the cursor — repainted directly, never through renderPreview. */
 function markPreviewFocus() {

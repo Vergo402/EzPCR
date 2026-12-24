@@ -1043,4 +1043,5 @@ No DOC data change and no version bump.
 
 **v0.33 — 2026-12-24.** Half-screen window. Approved by A. Vergo, 2026-12-24. No wording, option, or default changes; every chart prints as before.
 - In a window under 1100 px wide, four lines of the narrative stay on screen above Copy and follow the cursor. Before, the narrative was below the worksheet. The top bar there takes two rows in place of three.
+- At every width, a long narrative scrolls to keep the cursor's sentence in view.
 - The key hints are shorter at every width. The keys that move or delete a sentence show at the bottom right after Escape.
