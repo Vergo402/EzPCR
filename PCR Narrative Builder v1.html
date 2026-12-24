@@ -5519,7 +5519,12 @@ function wire() {
     if (!ws.contains(e.target)) return;
     // a click inside the cursor's own field belongs to its control, not to focus
     const n = e.target.closest ? e.target.closest(".ws-field") : null;
-    if (n) { if (n.dataset.key !== ui.focusKey) focusInPlace(n); return; }
+    if (n) {
+      if (n.dataset.key === ui.focusKey) return;
+      focusInPlace(n);
+      if (n._f.type === "open") openDetail(n._f.line);      // one click both selects and opens
+      return;
+    }
     const row = e.target.closest ? e.target.closest(".ws-row") : null;
     if (!row) return;
     const first = row.querySelector(".ws-field");
