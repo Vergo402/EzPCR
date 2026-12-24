@@ -34,10 +34,12 @@ the same PR.
   `renderUnit` → `unitWrap` + `lineRow` (+ `twinChip`) → `lineFields` / `partFields`
   (each entry carries `depth`) → `fieldNode` / `sumFieldNode`. Edits: `setValue`,
   `onFormEdit` (value edit), `structuralEdit` (full rerender).
+- Undo: every save runs `noteStep`, which files the chart as it was (`chartText`) if it changed; `takeStep` puts one back. Draft state that is not charting goes in `NOT_STEPS`. Memory only, and `forgetSteps` on New call: a chart must never outlive its call. A text edit sets `ui.typing` first, so a burst of typing is one step.
+- Letters at a row of choices: `typeLetter` (match → highlight, one-letter option → pick, no match → `typeOther`). `keysFor` words each control's key hint; `placeHint` puts it on the row or in the status bar. `fitPage` measures the bars into `--bar-h`, `--hint-h`, `--foot-h`, `--strip-h`.
 - Draft state: `values`, `forks`, `esc`, `attested`, `naSections`, `disposition`,
-  `hidden`, `showAnyway`, `catOwner` (the box the category brought in), `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only). Indexes: `LINE_INDEX`,
+  `hidden`, `showAnyway`, `catOwner` (the box the category brought in), `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only), `copiedText` / `uncopied` (`noteCopyState`; decide the close-tab warning). Indexes: `LINE_INDEX`,
   `TWIN_OF` (from `DOC.meta.twins`), `FORK_PARENT`, `PART_INDEX`.
-- Child doses (age under 15): DOC marks them `child:true` (options; `adult:true` hides one from a child), `childHint`, `childNote`, `cond:"pediatric"`. `context()` → `syncAgeChoices` sets the live `parts` / `c` / `options` / `hint` / `note` for the age, so those lists differ from the DOC JSON at runtime.
+- Child doses (age under 15): DOC marks them `child:true` (options; `adult:true` hides one from a child), `childHint`, `childNote`, `cond:"pediatric"`. `cond:"minor"` is a line offered only under 18 (`isMinor`). `context()` → `syncAgeChoices` sets the live `parts` / `c` / `options` / `hint` / `note` for the age, so those lists differ from the DOC JSON at runtime.
 - Chart level: `draft().level` is `medic` or `emt`. DOC tags a line, option, sub-block or disposition `level:"medic"` / `level:"emt"`; `emt:{...}` on a line or box holds its EMT wording (same line id; what it omits is shared). `context()` → `syncLevel` swaps the live lists and wording, so like child doses they differ from the DOC JSON at runtime; `LINE_INDEX` still holds both levels (`lineAtLevel`). `setLevel` parks picks the new level lacks in `parked`. The standard's §25a mirrors all of it: a changed paramedic line needs its `emt` wording and §25a entry checked too.
 - Part types: `{f}` fill, `{c, id}` choice (scored when options are `{label, v, emit?}`
   with `score:true`), `{sum:[ids], id, suffix}` computed read-only, `{aox}`, `{g}`.
@@ -51,6 +53,7 @@ the same PR.
   or `{pre, post}`, the exact words that go). A new or reworded sentence needs each of its
   fields deleted once to check. An esc line's `normalAlt:{when, parts}` is a second not-fired
   wording, used while line `when` is charted.
+- Answers that disagree: `noteChecks` (after `assembleOnce`) → `noteCheck` adds a `kind:"check"` open item with `at` (the row) and `say` (the words); `paintFlags` writes it, `checkBits` words Copy. Clashing picks on one line are data: `DOC.meta.conflicts`; an option's `not` lists the picks it takes off. `twinDiffers` compares hidden twins by cue (`q`) or `carry`. Flag, never change an answer.
 - Screen reader: a button that repeats is named with `lineTool` / `nameFor`, a field with
   `fieldName`; `announce` is the one status region (copy results, open count).
 - Directions to the medic ("see ___ block", "switch to ___") never print in the narrative.
