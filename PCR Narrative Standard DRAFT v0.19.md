@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.18
+# PCR Narrative Standard, Draft v0.19
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -105,7 +105,7 @@ TCP initiated, rate ___, capture at ___ mA confirmed by [palpable pulse / SpO2 p
 Epi infusion started at ___ mcg/min, titrated to ___ mcg/min, MAP ___ to ___ / not indicated: ___. {Adult units. Child: 0.1-1.5 mcg/kg/min, med control.}
 
 *Narrow-complex tachycardia:*
-{Stable, REGULAR:} Vagal maneuver [modified Valsalva / other…], [converted / no change]. Adenosine [6 mg / child: ___ mg {0.1 mg/kg, max 6 mg, med control}] rapid IV with flush, [converted to ___ / no change / transient block revealing ___]. {Second dose, only if given:} Adenosine [12 mg / child: ___ mg {0.2 mg/kg, max 12 mg, med control}], ___.
+{Stable, REGULAR:} Vagal maneuver [modified Valsalva / other…], [converted / no change]. Adenosine [6 mg / child: ___ mg {0.1 mg/kg, max 6 mg, med control}] rapid IV with flush, [converted to ___ / no change / transient block revealing ___]. {Second dose, only if given:} Adenosine [12 mg / child: ___ mg {0.2 mg/kg, max 12 mg, med control}], ___. {Third dose, only if 6 mg and 12 mg did not work; med control order:} Adenosine [12 mg / child: ___ mg {dose per med control}] per Dr. ___, [converted to ___ / no change / transient block revealing ___].
 {Stable, IRREGULAR:} [Diltiazem ___ mg IV over 2 min {0.25 mg/kg, max 25 mg} for ___ {A-fib/flutter RVR}, HR ___ to ___, BP ___ to ___ / metoprolol 5 mg IV over 2 min (pt on Rx beta-blocker)] {one, never both on standing order} / withheld: ___ {SBP, WPW, CHF}. {Uncontrolled after 15 min or recurrent, same drug as the first:} Diltiazem ___ mg {0.35 mg/kg, max 35 mg} / second metoprolol 5 mg.
 {UNSTABLE, regular or irregular:} Sedation [midazolam 2.5 mg IV / 5 mg IM / child: ___ mg [IV / IM / IN] {0.1 mg/kg, max 5 mg, med control}] / withheld: ___ {SBP, AMS, time-critical}. Synchronized cardioversion [200 J / child: ___ J {0.5-1 J/kg, med control}], [converted to ___ / repeated at ___ J]. Pt [aware / not aware] during shock. 12-lead post-conversion: ___.
 
@@ -753,3 +753,7 @@ No DOC data change and no version bump.
 - ACS and Abdominal, the two places that put all of OPQRST in one blank, now ask for each part on its own: onset (sudden or gradual, activity), provoked and relieved, quality, radiation, severity, and time (when it began, constant or intermittent).
 - The first blank keeps its id (`card_acs_desc`, `abd_pain_desc`) and now holds the complaint and location only.
 - The option lists are Claude's draft; every list but sudden/gradual and constant/intermittent also takes a typed answer.
+
+**v0.19 — 2026-12-23.** Third adenosine dose. Asked for by A. Vergo, 2026-12-23: "There is a 3rd dose, 12mg adenosine if the 6 & 12 does not work."
+- Cardiac 2b, stable regular narrow complex: a third dose, 12 mg, with its own result. It prints only if given.
+- v26.3 gives 6 mg, then 12 mg, on standing order. "Additional Adenosine" is a medical control option, so the sentence names the ordering physician.
