@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.20
+# PCR Narrative Standard, Draft v0.21
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -60,10 +60,10 @@ Pt reassessed en route: ___ {the load-bearing change: pain 7 to 3, SpO2 88 to 96
 Pt txp ALS to ___. Hospital notified via [cell / radio / smartphone app / other…]. [No pt changes throughout txp / other…]. Pt transferred to ED staff, report given to RN. 35M___ returned to service without further incident.
 
 *2) Transport BLS*
-Pt assessed, no ALS intervention indicated: ___ {the reason in one clause: 12-lead no acute changes, vitals stable, BGL normal, pain controlled}. Pt released to ___ {agency} BLS crew for txp to ___, report given to EMT. Pt [stable / unchanged] at time of release. 35M___ returned to service without further incident.
+Pt assessed, no ALS intervention indicated: ___ {the reason in one clause: 12-lead no acute changes, vitals stable, BGL normal, pain controlled}. Pt released to ___ {agency} BLS crew for txp to ___, report given to EMT. 35M___ returned to service without further incident.
 
 *3) 35M# cancelled*
-35M___ cancelled [en route / on scene / other…] by ___ {agency, unit, or dispatch} for ___ {e.g. no pt found, pt refused prior to arrival, or BLS handling}. [No pt contact made. / other…] 35M___ returned to service without further incident.
+35M___ cancelled [en route / on scene / other…] by ___ {agency, unit, or dispatch}. 35M___ returned to service without further incident.
 
 *4) RMA by 35M#*
 Pt [refuses transport / refuses assessment / other…] against medical advice. Pt A&Ox4, [no evidence of AMS, intoxication, head injury, suicidal intent, or irrational behavior / other…], demonstrates capacity by restating in own words the nature of the complaint and the consequences of refusing. Transport to hospital offered. Pt advised that refusing may increase the possibility of serious illness, permanent disability, and death, including ___ {the worst plausible outcome for this complaint}. Pt advised to seek medical attention, follow-up instructions given: ___. Pt confirmed understanding and continues to refuse. Pt advised to call 911 with any return or worsening of symptoms. High-risk refusal [N / Y: ___ {age >65, HR >120 or <50, SBP >200 or <90, RR >29 or <10, CP/SOB/syncope/focal deficit, significant MOI, ALS meds given}, medical control contacted, see above]. RMA signed by pt, witnessed by ___ {PD, family, partner}. Pt left in care of [self / responsible adult ___ / other…]. 35M___ returned to service without further incident. {If an interpreter was used: say that the risks and the restatement went through the interpreter.}
@@ -761,3 +761,8 @@ No DOC data change and no version bump.
 **v0.20 — 2026-12-23.** GCS components. Ruling by A. Vergo, 2026-12-23: "First GCS only."
 - The first GCS in Tox (vitals), Metabolic (hypoglycemia, AMS) and Environmental (heat, AMS) is entered as E, V and M, and the total adds itself up, as Neuro and both Trauma blocks already do.
 - Rechecks and before/after scores stay one typed number.
+
+**v0.21 — 2026-12-23.** Dispositions. Asked for by A. Vergo in the cue review, 2026-12-23.
+- Transport BLS: the "Pt [stable / unchanged] at time of release" sentence is removed (`d_bls_status`).
+- Cancelled: the reason and the "No pt contact made" sentence are removed (`d_cxl_reason`, `d_cxl_contact`).
+- Cues reworded: ALS "Hospital notified via"; RMA "What assessments or treatments pt refuses".
