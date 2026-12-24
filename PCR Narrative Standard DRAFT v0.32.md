@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.31
+# PCR Narrative Standard, Draft v0.32
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -1036,3 +1036,7 @@ No DOC data change and no version bump.
 **v0.31 — 2026-12-24.** Larger type in the builder. Approved by A. Vergo, 2026-12-24. No wording, option, or default changes; every chart prints as before.
 - The page uses five text sizes (12, 13, 14, 16, and 20 px) in place of 11. The smallest text goes from 10 to 12 px and the narrative from 14.5 to 16 px.
 - The label column is wider, so nearly every label holds one line.
+
+**v0.32 — 2026-12-24.** Shorter worksheet. Approved by A. Vergo, 2026-12-24. No wording, option, or default changes; every chart prints as before.
+- An unused optional sentence is one small button with its name ("+ Norepi") in place of a full "+ add detail" row. Neighbors share a line, in chart order. Open one to move or delete it with the mouse; Escape still does both from the keyboard.
+- One-line rows are all the same height, and the counts sit beside the section name.
