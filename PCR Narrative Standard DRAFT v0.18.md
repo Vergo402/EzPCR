@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.17
+# PCR Narrative Standard, Draft v0.18
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -80,7 +80,7 @@ Two sub-blocks. Chest pain with a normal rhythm uses 2a only. A rhythm problem w
 Escalates to: STEMI template (2a). Cardiac Arrest template if pulses lost (2b). Hypotension with a shock picture: name the etiology in DDx and add the matching block (Tox, Sepsis, Trauma, Allergic).
 
 ### 2a. Cardiac / ACS
-Pt describes ___ {OPQRST}. Associated [none / SOB / diaphoresis / N/V / lightheadedness / syncope / palpitations / other…] {any that apply}. Cardiac risk factors [diabetes mellitus / FHx / HTN / hyperlipidemia / prior MI/CABG/stent / smoker / stimulant use / other…] {any that apply}.
+Pt describes ___ {complaint and location}. Onset [sudden / gradual], [at rest / with exertion / woke pt from sleep / other…]. Provoked by [nothing / exertion / deep breath / movement / palpation / other…] {any that apply}, relieved by [nothing / rest / position change / NTG / other…] {any that apply}. Quality: [pressure / tightness / squeezing / sharp / burning / tearing / dull / other…] {any that apply}. Radiation: [none / L arm / R arm / jaw / neck / back / shoulder / other…] {any that apply}. Severity ___/10. Began ___ {time, or how long ago}, [constant / intermittent]. Associated [none / SOB / diaphoresis / N/V / lightheadedness / syncope / palpitations / other…] {any that apply}. Cardiac risk factors [diabetes mellitus / FHx / HTN / hyperlipidemia / prior MI/CABG/stent / smoker / stimulant use / other…] {any that apply}.
 {Inferior changes only:} R-sided 12-lead ___.
 ASA 324 mg chewed [administered / withheld: ___ {allergy, unable to chew, active GI bleed}]. {Took ASA before arrival but dose uncertain: give and say why.}
 NTG 0.4 mg SL [x___, ___ min apart, pain ___ to ___/10 / withheld: ___ {SBP ≤120 and MAP ≤90, R-sided changes, phosphodiesterase-5 inhibitor within 48h}]. {SBP drops <100 after NTG: supine, NS 500 mL bolus, reassessed ___.}
@@ -312,7 +312,7 @@ Pt reassessed: ___.
 Categories: Abdominal Pain, GI Bleed, Nausea/Vomiting, Pain (Non-cardiac)
 Escalates to: Metabolic/Sepsis block if septic; Cardiac 2a if epigastric pain is cardiac-suspicious (>35 yo, risk factors, diaphoresis); OB block if pregnant; Trauma if traumatic.
 
-Pain: ___ {OPQRST, location by quadrant, radiation to back/groin/shoulder, quality}. Associated [N/V ___ episodes / diarrhea / constipation, last BM ___ / fever / urinary sx / melena / hematemesis ___ {coffee-ground, bright red, volume} / hematochezia / none] {any that apply}. Last oral intake ___. {Female of childbearing age: last menstrual period ___, pregnancy [possible / denied].}
+Pain: ___ {location by quadrant}. Onset [sudden / gradual], [at rest / with exertion / woke pt from sleep / other…]. Provoked by [nothing / movement / palpation / eating / other…] {any that apply}, relieved by [nothing / lying still / position change / vomiting / BM / other…] {any that apply}. Quality: [cramping / sharp / dull / aching / burning / tearing / other…] {any that apply}. Radiation: [none / back / groin / shoulder / chest / other…] {any that apply}. Severity ___/10. Began ___ {time, or how long ago}, [constant / intermittent]. Associated [N/V ___ episodes / diarrhea / constipation, last BM ___ / fever / urinary sx / melena / hematemesis ___ {coffee-ground, bright red, volume} / hematochezia / none] {any that apply}. Last oral intake ___. {Female of childbearing age: last menstrual period ___, pregnancy [possible / denied].}
 Abd exam: [soft / rigid / guarded], [non-tender / tender ___ quadrant], [distended / non-distended], [rebound tenderness / no rebound tenderness], [pulsatile mass / no pulsatile mass]. {>50 with back/abd pain: Bilateral femoral pulses ___, "AAA not excluded" in DDx if any asymmetry or hypotension.}
 {GI bleed:} Skin ___, orthostatics ___, anticoagulated [Y ___ / N], prior GI bleed [Y / N], ETOH Hx [Y / N]. Estimated blood loss per pt/scene ___.
 NS ___ mL for ___(, reassessed SBP ___, L/S ___).
@@ -561,7 +561,7 @@ Working impression ACS. DDx unstable angina vs NSTEMI vs aortic dissection vs PE
 Secondary assessment head-to-toe unremarkable except mild diaphoresis, resolved by 2230. Abd soft, non-tender. No pedal edema. Neuro grossly intact.
 
 {The Cardiac block — the only one stacked on this call — is its own paragraph:}
-Pt describes substernal pressure, non-reproducible, non-pleuritic, no tearing quality, equal radial pulses bilaterally, no calf tenderness, no recent immobility. Associated diaphoresis, N/V, and lightheadedness. Cardiac risk factors HTN, HLD, DM, former smoker, FHx father MI at 62.
+Pt describes substernal chest pain, non-reproducible, non-pleuritic. Onset sudden, at rest. Provoked by nothing, relieved by nothing. Quality: pressure. Radiation: L arm and jaw. Severity 7/10. Began 45 min prior to arrival, constant. Equal radial pulses bilaterally, no calf tenderness, no recent immobility. Associated diaphoresis, N/V, and lightheadedness. Cardiac risk factors HTN, HLD, DM, former smoker, FHx father MI at 62.
 ASA 324 mg PO administered at 2216.
 NTG 0.4 mg SL x2 at 2217 and 2223, pain 7 to 3/10, BP 138/84 after second dose.
 Fentanyl withheld: pain improved to 3/10 with NTG, pt declined further analgesia.
@@ -748,3 +748,8 @@ No DOC data change and no version bump.
 - Removed as duplicates: the working impression in Generalized Medical, and the typed unit number in Non-clinical.
 - Directions to the medic no longer print. The escalation buttons in the builder are unchanged.
 - "None" now prints with what is absent. Fentanyl asks the route in every block. Missing periods, stray spaces and lower-case sentence starts are fixed.
+
+**v0.18 — 2026-12-23.** OPQRST split. Asked for by A. Vergo, 2026-12-23: "Break OPQRST into individual sections."
+- ACS and Abdominal, the two places that put all of OPQRST in one blank, now ask for each part on its own: onset (sudden or gradual, activity), provoked and relieved, quality, radiation, severity, and time (when it began, constant or intermittent).
+- The first blank keeps its id (`card_acs_desc`, `abd_pain_desc`) and now holds the complaint and location only.
+- The option lists are Claude's draft; every list but sudden/gradual and constant/intermittent also takes a typed answer.
