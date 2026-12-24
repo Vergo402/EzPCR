@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.37
+# PCR Narrative Standard, Draft v0.38
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -455,7 +455,7 @@ Presenting: ___ {contractions q___ min x ___ sec since ___, rupture of membranes
 {Pre-eclampsia screen, >20 wks to 6 wks postpartum:} BP ___ [≥160/110 / 140-159 or 90-109 with: severe headache / visual changes / RUQ or epigastric pain / none]. [Screen negative / PRE-ECLAMPSIA: mag 4 g in 100 mL IV over 20 min started] {Seizing:} Eclampsia: seizure treated, mag given as documented.
 {Delivery imminent: Baby crying with pulse >100: wait at least 1 min to clamp the cord, then baby on mother's bare chest. Not breathing well or pulse <100: stimulate, clear airway, BVM 40-60/min, room air first. Pulse <60: compressions 3:1.} Crowning noted. Delivery: [vertex / ___], nuchal cord [none / reduced x___], infant [suctioned as needed / stimulated], APGAR ___ at 1 min, ___ at 5 min. Cord clamped and cut. Placenta [delivered, transported / undelivered].
 {Postpartum hemorrhage: more than 1 L, up to 24 h after delivery.} estimated blood loss ___, [firm fundus after massage / boggy]. Fundal massage performed. {Per OB Hemorrhagic Shock protocol:} NS bolus ___ {500 mL if SBP <100 or MAP <65} mL(, repeated ___ {to 2 L total, goal SBP ≥100 or MAP ≥65})(, L/S ___ {stop fluids if not clear}). Oxytocin not carried; med control contacted for ___ / TXA [1 g in 100 mL over 10 min / 1 g in 100 mL over 10 min, second 1 g for bleeding continued after 30 min] {standing order if carried and trained: signs of shock, SBP <100, MAP <65}. SBP ___ to ___.
-Two patients documented from delivery forward: [infant assessment in linked PCR ___ / infant care transferred to ___]. {The infant's own chart starts with the dispatch details and no OB block, which is the mother's. Its age, sex, and how it was found are blank. Infant charts are numbered.}
+Two patients documented from delivery forward: [infant assessment in linked PCR ___ / infant care transferred to ___]. {The infant's own chart starts with the dispatch details and no OB block, which is the mother's. Its age, sex, and how it was found are blank. Newborn charts are numbered.}
 **Escalation line:** [Uncomplicated, mother and infant stable / Pre-eclampsia treated as above, BP ___ on reassessment / Postpartum hemorrhage: interventions above, hospital notified of unstable OB]. Destination [ED / L&D-capable ___ per ___].
 
 ---
@@ -1069,3 +1069,13 @@ No DOC data change and no version bump.
 - Trauma General: pupils, the pain screen, distracting injury and intoxication are their own sentence after the GCS. Safety equipment and ambulatory are their own sentence after the MOI. Neuro: temp is its own sentence after the BGL. These questions stay on the sheet when another block has the GCS, MOI or BGL.
 - Worksheet cues that asked one question under two names now match (epi drip titrated to, total nebs, pain before and after med, pain just before fentanyl, R-sided 12-lead result, BGL, NYS-LAMS score). Cues never print.
 - Safety equipment, when deleted, stays as `___` until filled. Before, the sentence read "Y." alone.
+
+**v0.38 — 2026-12-24.** Builder polish. Approved by A. Vergo, 2026-12-24. No sentence, option or default changes.
+- When Copy asks, no button moves. The reason shows in place of the counts ("10 to fill. Press again to copy anyway.") and the button reads "Copy anyway". Before, the button grew over Polish, so a click meant for Polish could copy an unfinished chart. A refused copy reads "Not copied. Press to try again." in the same place.
+- The active row has one blue frame. Before, the pills or the blank inside it had a second one.
+- Block notes, sub-type pills and sub-block names start in line with the section name. The second-chart button in OB starts at the value column.
+- That button now reads "Start newborn narrative", and its charts are "Newborn 1", "Newborn 2". Before, both said "infant". The printed sentences still say "infant".
+- A cue that ends in "?" no longer has a colon after it. Cues never print.
+- The × buttons and the open count have a 24 px click area.
+- The version tag is at the right of the key-hint strip, and is hidden under 860 px wide. With a second chart open the top bar holds one row at 1440 px. Under 1280 px the level switch and New call are beside the name.
+- From 1100 px wide the bars and the page have the same side margin.

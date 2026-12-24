@@ -15,7 +15,7 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
   line, and confirm it still parses. `STUB_DOC` below it is a dev fixture — ignore it.
 - Never change field ids, line ids, block ids, or `carry` keys; escalation `carry` maps and
   `DEFAULTS` reference them.
-- Version markers move together: MD title + filename, `#version-tag` in the HTML header,
+- Version markers move together: MD title + filename, `#version-tag` in the HTML key-hint strip,
   `DOC.meta.source`. Record every ruling in MD §28 REVISION HISTORY with a date.
 
 ## Hard runtime rules
