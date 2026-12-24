@@ -33,9 +33,12 @@ body {
   --sans: 'Archivo', system-ui, -apple-system, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius: 8px; --radius-sm: 6px; --focus-ring: #23201A;
+  /* real heights of the bars, measured by fitPage(); these are the one-row values */
+  --bar-h: 51px; --hint-h: 27px; --foot-h: 29px; --strip-h: 59px;
 }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ws-field:focus-visible { outline-offset: -1px; }
+.ws-ctl button:focus-visible { outline-offset: 0; }   /* a row is only as tall as its pills */
 ::selection { background: #EAE3D0; color: var(--ink); }
 input, select, [contenteditable] { caret-color: var(--ink); }
 html, #preview, .add-popup { scrollbar-color: var(--border-strong) transparent; scrollbar-width: thin; }
@@ -80,18 +83,21 @@ button:active { background: var(--tint); }
 #new-call::before { content: ""; position: absolute; left: -18px; top: 2px; bottom: 2px; width: 1px; background: var(--border); }
 .add-block-wrap { position: relative; margin-left: 10px; padding-left: 20px; border-left: 1px solid var(--border); }
 .add-template-wrap { position: relative; }
-#add-template-popup { left: auto; right: 0; }   /* opens leftward: stays on screen in a narrow window */
+#add-template-popup { left: auto; right: 0; }   /* opens leftward; placePopup keeps both inside the window */
 .add-popup {
   position: absolute; top: 34px; left: 0; z-index: 50; background: var(--sheet);
   border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgba(60,50,30,.18); padding: 6px; min-width: 240px;
+  box-shadow: 0 8px 24px rgba(60,50,30,.18); padding: 6px; min-width: 300px;
   max-height: 60vh; overflow-y: auto;
 }
 .popup-row {
   display: block; width: 100%; text-align: left; background: transparent;
   border: none; height: auto; padding: 7px 10px; font-size: 13px; border-radius: 5px; color: var(--text);
 }
-.popup-row:hover { background: var(--tint); color: var(--ink); }
+.popup-row:hover, .popup-row.hl { background: var(--tint); color: var(--ink); }
+.popup-tag { margin-left: 8px; font-size: 11px; color: var(--text-dim); }
+.add-popup input.popup-find { display: block; width: calc(100% - 20px); margin: 4px 10px 8px; padding: 0 2px; }
+.popup-none { padding: 7px 10px; font-size: 12px; color: var(--placeholder); }
 .popup-head { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-dim); font-weight: 500; padding: 7px 10px 2px; }
 .popup-head + .popup-head, .popup-row + .popup-head { border-top: 0.5px solid var(--border); margin-top: 4px; }
 #draft-switcher, #level-switch { display: inline-flex; gap: 2px; background: var(--gray-bg); border-radius: var(--radius-sm); padding: 2px; }
@@ -106,15 +112,16 @@ button:active { background: var(--tint); }
 }
 #form-pane { min-width: 0; }
 #preview-pane {
-  min-width: 0; position: sticky; top: 66px; align-self: start;
-  max-height: calc(100vh - 84px); display: flex; flex-direction: column;
+  min-width: 0; position: sticky; top: calc(var(--bar-h) + 15px); align-self: start;
+  /* sized for the page at rest, key hints showing, so Copy is on screen at first view */
+  max-height: calc(100vh - var(--bar-h) - var(--hint-h) - var(--foot-h) - 28px); display: flex; flex-direction: column;
   background: var(--sheet); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
 }
 #keyhint-bar {
   font-family: var(--mono); font-size: 11px; color: var(--text-dim);
   background: var(--paper); border-bottom: 1px solid var(--border); padding: 5px 16px;
 }
-#statusbar { font-family: var(--mono); font-size: 11px; color: var(--text-dim); padding: 6px 16px; border-top: 1px solid var(--border); background: var(--paper); position: sticky; bottom: 0; z-index: 30; }
+#statusbar { display: flex; justify-content: space-between; gap: 16px; min-height: 29px; font-family: var(--mono); font-size: 11px; color: var(--text-dim); padding: 6px 16px; border-top: 1px solid var(--border); background: var(--paper); position: sticky; bottom: 0; z-index: 30; }
 
 /* ---- worksheet ---- */
 #worksheet { display: flex; flex-direction: column; gap: 24px; }
@@ -162,8 +169,8 @@ body.ws-boxmove .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
    same focused or not: moving the cursor must not shift the rows around it. */
 .ws-row {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
-  padding: 3px 8px; font-size: 13.5px; min-height: 28px;
-  border: 1px solid transparent; border-radius: var(--radius-sm); scroll-margin-top: 78px;
+  padding: 3px 28px 3px 8px; font-size: 13.5px; min-height: 28px;
+  border: 1px solid transparent; border-radius: var(--radius-sm); scroll-margin-top: calc(var(--bar-h) + 27px); position: relative;
 }
 .ws-row:hover { background: var(--tint); }
 .ws-row.ws-focused {
@@ -173,7 +180,7 @@ body.ws-boxmove .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
 /* a field after a line's first (component pills, and the sum row that reads with
    them) indents as a sub-row, same idea as .ws-sub but scoped to one line. */
 /* the label column already lines a line's fields up, so continuation rows sit flush */
-.ws-row.ws-sub-1 { margin-left: 0; padding-left: 8px; border-left: 0; }
+.ws-row.ws-sub-1 { margin-left: 0; padding-left: 8px; }
 /* wraps at spaces, hyphens, and the zero-width breaks wrapLabel puts after each "/" —
    never mid-word (break-word is only a last resort for a token wider than the row) */
 .ws-label, .ws-flabel { overflow-wrap: break-word; word-break: normal; }
@@ -181,15 +188,17 @@ body.ws-boxmove .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
 /* the ledger: every row's label sits in one right-aligned column, its value beside it */
 .ws-row > .ws-label { flex: 0 0 8.75rem; text-align: right; margin-right: 4px; }
 .ws-row > .ws-field { flex: 1 1 auto; }
+/* the disposition picker is not a sentence, so it has no handle and no ×: hold their place */
+.ws-rows > .ws-row { margin-left: 50px; margin-right: 32px; }
 .ws-row > .ws-rownote { padding-left: calc(8.75rem + 14px); }
 .ws-rownote { flex-basis: 100%; font-size: 11px; color: var(--text-faint); display: none; }
 .ws-row.ws-focused .ws-rownote { display: block; }
 .ws-deferred .ws-label { color: var(--text-faint); }
 
 /* field states: confirmed / proposed / amber */
-.ws-field { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 4px; max-width: 100%; border-radius: 3px; }
+.ws-field { display: inline-flex; align-items: baseline; gap: 2px 4px; max-width: 100%; border-radius: 3px; }
 .ws-flabel { flex: 0 0 8.75rem; text-align: right; margin-right: 10px; font-size: 11.5px; color: var(--placeholder); }
-.ws-fval { overflow-wrap: anywhere; }
+.ws-fval { min-width: 0; overflow-wrap: anywhere; }
 .ws-check { font-size: 10px; color: var(--green-text); }
 .ws-set .ws-fval { color: var(--ink); font-weight: 500; }
 .ws-idle .ws-fval { color: var(--placeholder); font-size: 12px; }
@@ -212,16 +221,20 @@ body.ws-boxmove .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
 .ws-sumauto { font-style: italic; color: var(--text-dim); }
 
 /* the cursor's field: its real control, in an accent box */
-.ws-field.ws-editing { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ws-ctl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
+.ws-field.ws-editing { display: inline-flex; align-items: baseline; gap: 4px; }
+/* the control reaches into the row's own padding, so a row under the cursor is no taller
+   than the same row at rest unless its pills need a second line */
+.ws-ctl { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; flex: 1 1 0; min-width: 0; margin: -3px 0; }
+.ws-ctl.ws-tall { margin: 0; }
 .ws-opts { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .ws-ctl input[type="text"] { height: 26px; font-size: 13px; }
+.ws-ctl input.ws-wide { flex: 1 1 100%; width: 100%; min-width: 0; }
 /* a blank whose placeholder IS the proposal Enter would accept — dashed rule, matching
    the dashed proposal pills, so it never reads as an ordinary "type something" hint */
 .ws-ctl input.proposal { border-bottom-style: dashed; }
 .ws-ctl input.proposal::placeholder { font-style: italic; color: var(--text-dim); opacity: 1; }
 .ws-keyhint { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); white-space: nowrap; }
-.ws-field.ws-editing > .ws-keyhint { flex-basis: 100%; padding-left: calc(8.75rem + 14px); }
+.ws-field.ws-editing > .ws-keyhint { flex: 0 0 auto; margin-left: 12px; }
 .ws-inline-note { font-size: 11px; color: var(--text-faint); font-style: italic; }
 .ws-openbtn { height: 24px; padding: 0 10px; font-size: 12px; color: var(--green-text); background: transparent; border: 1px dashed var(--border-strong); }
 .ws-openbtn:hover { background: var(--green-bg); border-color: var(--green-border); }
@@ -256,7 +269,7 @@ body.ws-boxmove .ws-sechead .ws-opencount:not([hidden]) { display: inline; }
   flex-shrink: 0; width: 20px; height: 27px;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: transparent; cursor: grab; padding: 0; touch-action: none; scroll-margin: 90px 0 48px;
+  background: transparent; cursor: grab; padding: 0; touch-action: none; scroll-margin: calc(var(--bar-h) + 39px) 0 48px;
   opacity: 0; transition: opacity .12s ease;
 }
 .ws-line > .ws-handle { margin-top: 5px; }
@@ -315,7 +328,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 .ws-del:hover { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
 .ws-line > .ws-del-line { margin-top: 9px; }
 .ws-line:hover > .ws-del-line, .ws-del-line:focus-visible { opacity: 1; }
-.ws-row > .ws-del-field { margin-left: auto; }
+.ws-row > .ws-del-field { position: absolute; top: 4px; right: 6px; }
 .ws-row:hover > .ws-del-field, .ws-del-field:focus-visible { opacity: 1; }
 @media (hover: none) { .ws-del { opacity: 1; } }
 
@@ -344,7 +357,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 }
 
 /* ---- grouped rows: a line's later fields read as continuations of its first ---- */
-.ws-sub-1 { margin-left: 0; padding-left: 8px; border-left: 0; border-radius: 0; }
+.ws-sub-1 { margin-left: 0; padding-left: 8px; }
 .ws-sub-2 { margin-left: 36px; padding-left: 10px; border-left: 2px solid var(--border); border-radius: 0; }
 
 /* ---- pills + chips (worksheet controls and the escalation modal) ---- */
@@ -363,7 +376,8 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 #char-counter.amber { color: var(--amber-text); font-weight: 500; }
 #char-counter.red { color: var(--red-text); font-weight: 500; }
 #char-warning { order: 2; font-size: 11px; color: var(--red-text); padding: 6px 14px; background: var(--red-bg); border-bottom: 1px solid var(--border); }
-#missing-badge { font-size: 11px; font-weight: 500; color: var(--red-text); background: var(--red-bg); border-radius: 4px; padding: 2px 9px; }
+#missing-badge { font-size: 11px; font-weight: 500; color: var(--red-text); background: var(--red-bg); border: 0; height: auto; border-radius: 4px; padding: 2px 9px; }
+#missing-badge:hover { text-decoration: underline; }
 #polish-banner { order: 2; font-size: 12px; color: var(--amber-text); background: var(--amber-bg); padding: 7px 14px; border-bottom: 1px solid var(--border); }
 #unanswered { font-size: 11px; color: var(--text-dim); }
 #polish-resync { margin-left: 8px; }
@@ -374,7 +388,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 #copy-btn.confirming { background: var(--sheet); color: var(--red-text); border-color: var(--red-border); }
 #copy-btn.confirming:hover { background: var(--red-bg); }
 #preview {
-  order: 1; flex: 1; overflow-y: auto; padding: 24px 28px 28px; max-width: 75ch; min-height: 200px;
+  order: 1; flex: 1; overflow-y: auto; padding: 24px 28px 28px; max-width: 75ch; min-height: min(200px, 25vh);
   font-family: var(--serif);
   font-size: 14.5px; line-height: 1.75; color: var(--ink); white-space: pre-wrap; word-break: break-word;
 }
@@ -411,6 +425,10 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 @media (max-width: 1099px) {
   #panes { grid-template-columns: minmax(0, 1fr); }
   #preview-pane { position: static; max-height: none; }
+  /* the narrative sits under the sheet here, so its foot (count and Copy) stays on screen */
+  #preview-head { position: fixed; left: 0; right: 0; bottom: var(--foot-h); z-index: 29; padding: 8px 16px; }
+  #panes { padding-bottom: calc(var(--strip-h) + 16px); }
+  .ws-handle { scroll-margin-bottom: calc(var(--strip-h) + 48px); }
   .topbar-controls { margin-left: 0; width: 100%; }
 }
 @media (min-width: 1100px) { #panes { padding: 20px; gap: 20px; } }
@@ -451,7 +469,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
   </div>
 </header>
 
-<div id="keyhint-bar">↵ accept · type to change · Tab next · Esc sentence handle: ↵ then ↑↓ moves it, Delete removes it · nothing is written until you accept it</div>
+<div id="keyhint-bar">↵ accept · ← → or a letter picks · Tab next · ⌘Z undo · Esc sentence handle: ↵ then ↑↓ moves it, Delete removes it · nothing is written until you accept it</div>
 
 <main id="panes">
   <section id="form-pane">
@@ -462,7 +480,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
     <div id="preview-head">
       <span id="draft-chip" hidden></span>
       <span id="char-counter" title="emsCharts HPI cap: 4,000 characters">0</span>
-      <span id="missing-badge" hidden>0 open</span>
+      <button id="missing-badge" type="button" title="go to the next open item" hidden>0 open</button>
       <span id="unanswered" hidden></span>
       <button id="polish-toggle" type="button">Polish</button>
       <button id="copy-btn" type="button">Copy</button>
@@ -474,7 +492,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
   </section>
 </main>
 
-<footer id="statusbar"><span id="save-state">ready</span></footer>
+<footer id="statusbar"><span id="save-state">ready</span><span id="field-hint"></span></footer>
 <div id="modal-root" hidden></div>
 
 <script>
@@ -1569,8 +1587,10 @@ function makeDraft(label, unit, level) {
 }
 let state = { drafts: [makeDraft("Call")], activeDraft: 0 };
 /** UI-only, never persisted */
-const ui = { expanded: {}, open: {}, copyPending: false, polishWarned: false, focusKey: null, condSig: "",
-             dragging: false };
+const ui = { expanded: {}, open: {}, copyPending: false, focusKey: null, condSig: "",
+             dragging: false,
+             typed: null,       // letters typed at a row of choices: {key, text, at} (see typeLetter)
+             typing: null };    // the text blank this edit came from (see noteStep)
 
 function draft() { return state.drafts[state.activeDraft]; }
 function val(id) { return draft().values[id]; }
@@ -2971,7 +2991,7 @@ function renderTopbar() {
     const b = el("button", "draft-tab" + (i === state.activeDraft ? " active" : ""), dr.label);
     b.type = "button";
     b.addEventListener("click", function () {
-      state.activeDraft = i; ui.polishWarned = false; renderAll();
+      state.activeDraft = i; renderAll();
     });
     sw.appendChild(b);
   });
@@ -3158,7 +3178,7 @@ function hiddenChip(sec, match) {
     const willOpen = pop.hidden;
     closeHiddenPops();
     pop.hidden = !willOpen;
-    if (willOpen) focusPopupRow(pop, 0);
+    if (willOpen) { placePopup(pop); focusPopupRow(pop, 0); }
   });
   wirePopupKeys(chip, pop);
   wrap.appendChild(chip);
@@ -3634,6 +3654,11 @@ function lineRow(host, line, ctx) {
     } else if (DELETABLE_FIELD[f.type]) row.appendChild(makeDeleteField(f));
     // the line's note belongs to the line, so it rides its first field only
     if (i === 0 && line.note) row.appendChild(el("span", "ws-rownote", line.note));
+    // a choice has no placeholder to carry its hint, and some of them are limits
+    if ((f.type === "pills" || f.type === "chips") && f.p.hint &&
+        fieldLabel(f).toLowerCase().indexOf(f.p.hint.toLowerCase()) < 0) {
+      row.appendChild(el("span", "ws-rownote", plainHint(f.p.hint)));
+    }
     host.appendChild(row);
   });
   if (line.kind === "fork") {
@@ -3829,8 +3854,7 @@ function fieldValueText(f) {
     const v = d.values[f.id];
     if (nonEmpty(v)) return String(v);
     const def = defaultFor(f.id, d);
-    if (def != null) return String(def);
-    return (f.p && f.p.hint) || "—";
+    return def != null ? String(def) : emptyText(f);
   }
   if (f.type === "sum") {
     const r = sumTotal(f.p, d);
@@ -3842,7 +3866,14 @@ function fieldValueText(f) {
   if (picked.length) return choiceSummary(p, picked, d);
   const def = defaultFor(p.id, d);
   if (def != null) return choiceSummary(p, Array.isArray(def) ? def : [def], d);
-  return p.hint || "—";
+  return emptyText(f);
+}
+/** Nothing entered: a dash, or the same ___ the preview shows where the sentence needs it.
+ *  The hint waits for the cursor, because a hint at rest reads like an answer. */
+function emptyText(f) { return fieldEntry(f) ? "___" : "—"; }
+/** A hint as words: the standard writes a choice as "[met / not met]". */
+function plainHint(hint) {
+  return String(hint || "").replace(/\[([^\]]*)\]/g, function (all, x) { return x.split(" / ").join(" or "); });
 }
 
 function fieldNode(f, ctx) {
@@ -3905,8 +3936,37 @@ function fieldEditor(n, f, ctx) {
   else if (f.type === "fixed") fixedControl(n, box, f);
   else if (f.type === "open") openControl(n, box, f);
   else choiceControl(n, box, f, ctx);
-  n.appendChild(el("span", "ws-keyhint", n._opts && n._hl < 0 ? "← → to choose · ↵ or Tab skips"
-    : "↵ accept · type to change · Tab skip"));
+  n._hint = el("span", "ws-keyhint", keysFor(n, f));
+  n.appendChild(n._hint);
+}
+/** The keys that do something in this control, and only those. */
+function keysFor(n, f) {
+  if (f.type === "open") return "↵ opens · Tab skip";
+  if (n._suggest) return "type, or ↑ ↓ · ↵ accept · Tab skip";
+  if (!n._opts) {
+    return nonEmpty(val(f.id)) || defaultFor(f.id, draft()) != null
+      ? "↵ accept · type to change · Tab skip" : "type · ↵ next · Tab skip";
+  }
+  if (n._multi) return "← → or a letter, Space picks · ↵ accept";
+  if (n._hl < 0) return "← → or a letter to choose · ↵ or Tab skips";
+  if (n._scoreMap) return "↵ accept · a number picks · Tab skip";
+  if (n._other) return "↵ accept · type to change · Tab skip";
+  return "↵ accept · ← → or a letter · Tab skip";
+}
+/** The key hint sits at the end of the cursor's row. Where it would take room from the
+ *  control (a long text blank, or pills that would wrap for it) it goes to the bottom bar. */
+function placeHint() {
+  const n = nodeForKey(ui.focusKey), bar = document.getElementById("field-hint");
+  bar.textContent = "";
+  if (!n || !n._hint) return;
+  const box = n.querySelector(".ws-ctl"), input = box.querySelector("input");
+  const size = function () { return box.offsetHeight + "/" + (input ? input.offsetWidth : 0); };
+  n._hint.hidden = true;
+  box.classList.toggle("ws-tall", box.offsetHeight > 34);        // more than one line of pills
+  const free = size();
+  n._hint.hidden = !!box.querySelector(".ws-wide, .ws-fixedtext");
+  if (!n._hint.hidden && size() !== free) n._hint.hidden = true;
+  if (n._hint.hidden) bar.textContent = n._hint.textContent;
 }
 
 function withheldWord(line) {
@@ -3959,8 +4019,10 @@ function focusFieldNode(n, scroll) {
   unfoldAround(n);
   const prev = ui.focusKey;
   ui.focusKey = n.dataset.key;
+  ui.typed = null;
   if (prev && prev !== ui.focusKey) repaintField(prev);
   const live = repaintField(ui.focusKey) || n;
+  placeHint();
   markPreviewFocus();
   if (scroll) {
     const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -4035,6 +4097,7 @@ function settleFocus(place) {
   }
   const row = n.closest(".ws-row");
   if (row) row.classList.add("ws-focused");
+  placeHint();
   markPreviewFocus();
 }
 /** Put the cursor on `n` after an action that brought it (back) onto the page. */
@@ -4097,10 +4160,11 @@ function textControl(n, box, f) {
   input.tabIndex = 0;
   // The cursor must show what ENTER would accept, so a proposal outranks the hint as
   // placeholder text and the hint falls back to the tooltip.
-  const ph = def != null ? String(def) : (p.hint || "");
+  const hint = plainHint(p.hint);
+  const ph = def != null ? String(def) : hint;
   if (ph) input.placeholder = ph;
   if (def != null) input.classList.add("proposal");
-  if (p.hint || ph) input.title = p.hint || ph;
+  if (hint || ph) input.title = hint || ph;
   const v = val(f.id);
   input.value = nonEmpty(v) ? String(v) : "";
   const isHosp = p.w === "hospital";
@@ -4124,10 +4188,21 @@ function textControl(n, box, f) {
       setValue(f.id, input.value);
     };
   }
-  input.style.width = fitWidth(isHosp ? W_MAP[16] : (W_MAP[p.w] || W_MAP[8]),
-    hintChars(p.hint) > hintChars(ph) ? p.hint : ph);   // room for whichever runs longer
+  // A blank for a sentence takes the whole row. A short one is as wide as its hint, its
+  // proposal or its text, whichever runs longest, and grows as it is typed in.
+  const wide = p.w === 32 || p.w === 64;
+  if (wide) input.classList.add("ws-wide");
+  const fit = function () {
+    if (wide) return;
+    const longest = [hint, ph, input.value].sort(function (a, b) { return b.length - a.length; })[0];
+    input.style.width = fitWidth(isHosp ? W_MAP[16] : (W_MAP[p.w] || W_MAP[8]), longest);
+  };
+  fit();
   input.addEventListener("input", function () {
+    fit();
+    ui.typing = n.dataset.key;
     setValue(f.id, input.value);
+    placeHint();
   });
   box.appendChild(input);
   n._accept = function () {
@@ -4154,6 +4229,7 @@ function optionRow(n, box, list, multi, pick) {
     const b = el("button", (multi ? "chip" : "pill") + (o.on ? " on" : "") +
       (o.prop && !o.on ? " prop" : "") + (o.sv != null ? " pill-score" : ""));
     if (o.sv != null) {
+      b.dataset.scored = "1";
       b.appendChild(el("b", null, String(o.sv)));
       b.appendChild(document.createTextNode(" " + o.t));
     } else {
@@ -4184,6 +4260,7 @@ function setHighlight(n, i) {
     b.classList.toggle("hl", j === i);
   });
   n._hl = i;
+  if (n._hint) n._hint.textContent = keysFor(n, n._f);
 }
 function highlighted(n) {
   const b = n._opts && n._opts.children[n._hl];
@@ -4436,6 +4513,7 @@ function onWorksheetKey(e) {
     n._suggest(k === "ArrowDown" ? 1 : -1);
     return;
   }
+  if (/^Arrow|^Backspace$/.test(k)) ui.typed = null;
   if (k === "ArrowDown") { e.preventDefault(); moveFocus(n, 1); return; }
   if (k === "ArrowUp") { e.preventDefault(); moveFocus(n, -1); return; }
   if ((k === "ArrowLeft" || k === "ArrowRight") && n._opts) {
@@ -4447,6 +4525,8 @@ function onWorksheetKey(e) {
   }
   if (k === " " && n._opts) {
     e.preventDefault();
+    if (spaceIsText(n)) { typeLetter(n, k); return; }
+    ui.typed = null;
     const v = highlighted(n);
     if (v != null) n._pick(v);
     return;
@@ -4464,11 +4544,53 @@ function onWorksheetKey(e) {
       return;
     }
   }
-  // typing on an other:true pill run is a free-text override
-  if (n._other && k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+  if (n._opts && k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
     e.preventDefault();
-    typeOther(n, k);
+    typeLetter(n, k);
   }
+}
+/** What a one-letter button stands for when it is spelled out. */
+const SPELLED = { m: "male", f: "female", y: "yes", n: "no", l: "left", r: "right" };
+/** @returns {number[]} the options whose name starts with `text` */
+function optionsStarting(n, text) {
+  const t = text.toLowerCase(), hits = [];
+  Array.prototype.forEach.call(n._opts.children, function (b, i) {
+    const name = (b.dataset.opt === OTHER ? "other" : b.dataset.scored ? b.dataset.opt : b.textContent).toLowerCase();
+    // "1) ALS transport" answers to its number and to its name
+    if (name.indexOf(t) === 0 || name.replace(/^\d+\) /, "").indexOf(t) === 0 || (SPELLED[name] || "").indexOf(t) === 0) hits.push(i);
+  });
+  return hits;
+}
+/**
+ * Letters at a row of choices. They move the cursor to the option they begin, and Return
+ * takes it; a one-letter option (M, F, Y, N) is picked at once. Where the choice also takes
+ * free text, letters that begin no option are that text, all of them, and go on in its box.
+ */
+function typeLetter(n, ch) {
+  const key = n.dataset.key, now = Date.now(), t = ui.typed;
+  const before = t && t.key === key && (n._other || now - t.at < 1000) ? t.text : "";
+  let text = before + ch, hits = optionsStarting(n, text);
+  if (!hits.length && n._other) { ui.typed = null; typeOther(n, text); return; }
+  if (!hits.length) {                          // start over; the same letter again steps on
+    text = ch;
+    hits = optionsStarting(n, text);
+    if (!hits.length) { ui.typed = null; return; }
+    hits = hits.filter(function (i) { return i > n._hl; }).concat(hits);
+  }
+  ui.typed = { key: key, text: text, at: now };
+  const b = n._opts.children[hits[0]];
+  setHighlight(n, hits[0]);
+  focusControl(n);
+  if (!n._multi && b.dataset.opt.length === 1 && b.getAttribute("aria-checked") !== "true" &&
+      hits.length === 1) n._pick(b.dataset.opt);
+}
+/** Space picks, unless it is the next character of a name or an answer being typed. */
+function spaceIsText(n) {
+  const t = ui.typed;
+  if (!t || t.key !== n.dataset.key) return false;
+  if (optionsStarting(n, t.text + " ").length) return true;
+  return !!n._other && !n._multi && !(n._hl >= 0 &&
+    [t.text.toLowerCase(), "other"].indexOf(n._opts.children[n._hl].textContent.toLowerCase()) >= 0);
 }
 /**
  * Tab inside the worksheet: every live field and every tool (sub-type pill, N/A, restore,
@@ -4501,7 +4623,7 @@ function typeOther(n, ch) {
     d.values[f.id] = cur;
   } else d.values[f.id] = OTHER;
   d.values[f.id + "__other"] = ch;
-  ui.focusKey = fieldKey(f.line.id, f.id + "__other");
+  ui.focusKey = ui.typing = fieldKey(f.line.id, f.id + "__other");
   structuralEdit();
   focusControl(nodeForKey(ui.focusKey), ch.length);
 }
@@ -4515,6 +4637,14 @@ function moveFocus(n, dir) {
 }
 function acceptField(n) {
   const key = n.dataset.key, f = n._f;
+  // letters found this option in a pick-several row: Return takes it, not the proposal
+  const found = n._multi && ui.typed && ui.typed.key === key && n._opts.children[n._hl];
+  ui.typed = null;
+  if (found) {
+    if (found.getAttribute("aria-checked") !== "true") n._pick(found.dataset.opt);
+    advanceFrom(key);
+    return;
+  }
   // a deleted answer the sentence turned out to need: Return puts it back
   if (nonEmpty(draft().values[f.id])) setHidden("field:" + key, false);
   if (f.type === "open") {
@@ -4527,7 +4657,7 @@ function acceptField(n) {
   // Nothing chosen and nothing proposed: Return is a Tab, never a pick.
   if (res.skip) { if (!moveFocus(n, 1)) advanceFrom(key); return; }
   if (res.rebuild) structuralEdit();
-  else { onFormEdit(); repaintField(key); }    // paintOpenStates skips the cursor's own field
+  else { onFormEdit(); repaintField(key); placeHint(); }    // paintOpenStates skips the cursor's own field
   advanceFrom(key);
 }
 /** Next open item after `key`; wraps once; then opens a folded section that still holds
@@ -4573,7 +4703,6 @@ function onFormEdit() {
   if (draft().polish) {
     lastAsm = assemble(context());
     buildOpenIndex(lastAsm);
-    warnPolish();
     paintPolishBanner();
     disarmCopy();
   } else renderPreview();
@@ -4582,9 +4711,10 @@ function onFormEdit() {
   scheduleSave();
 }
 
-/** Called after a STRUCTURAL change the user made: full form rebuild + polish guard. */
+/** Called after a STRUCTURAL change the user made: full form rebuild. In Polish the banner
+ *  and the Copy button say the worksheet moved on; no card, which would take the medic's
+ *  keys in the middle of a word. */
 function structuralEdit() {
-  if (draft().polish) warnPolish();
   renderAll();
 }
 
@@ -4735,6 +4865,123 @@ function jumpToField(fieldId, lineId) {
   focusFieldNode(n, true);
 }
 function jumpToLine(lineId) { focusFieldNode(firstFieldOfLine(lineId), true); }
+
+/** The open badge: on to the next open item after the cursor, and round to the first. In
+ *  Polish the badge counts the ___ left in the text, so it selects the next of those. */
+function jumpNextOpen() {
+  if (draft().polish) { selectNextBlank(); return; }
+  const nodes = [];
+  ((lastAsm && lastAsm.missing) || []).forEach(function (m) {
+    const n = nodeForKey(fieldKey(m.lineId, m.fieldId)) || firstFieldOfLine(m.lineId) ||
+      document.querySelector('#worksheet .ws-field[data-field="' + cssEsc(m.fieldId) + '"]');
+    if (n && !n.closest(".ws-na") && nodes.indexOf(n) < 0) nodes.push(n);
+  });
+  if (!nodes.length) return;
+  const after = function (a, b) { return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING); };
+  nodes.sort(function (a, b) { return after(a, b) ? -1 : 1; });
+  const cur = nodeForKey(ui.focusKey);
+  focusFieldNode((cur && nodes.find(function (n) { return after(cur, n); })) || nodes[0], true);
+}
+function selectNextBlank() {
+  const pv = document.getElementById("preview"), sel = window.getSelection();
+  const walk = document.createTreeWalker(pv, NodeFilter.SHOW_TEXT), found = [];
+  while (walk.nextNode()) {
+    const re = /_{3,}/g;
+    let m;
+    while ((m = re.exec(walk.currentNode.data))) {
+      const r = document.createRange();
+      r.setStart(walk.currentNode, m.index);
+      r.setEnd(walk.currentNode, m.index + m[0].length);
+      found.push(r);
+    }
+  }
+  if (!found.length) return;
+  const at = sel.rangeCount && pv.contains(sel.anchorNode) ? sel.getRangeAt(0) : null;
+  const to = (at && found.find(function (r) { return r.compareBoundaryPoints(Range.START_TO_START, at) > 0; })) || found[0];
+  pv.focus({ preventScroll: true });
+  sel.removeAllRanges();
+  sel.addRange(to);
+  to.startContainer.parentElement.scrollIntoView({ block: "nearest" });
+  const box = pv.getBoundingClientRect(), hit = to.getBoundingClientRect();
+  pv.scrollTop += hit.top - box.top - box.height / 2;
+}
+
+/* ============================ undo ============================ */
+
+/* Cmd+Z steps back through whole charts: every change to the drafts, from a typed word to a
+   removed block, is one step. Steps live in this page's memory only. They are never saved,
+   and New call forgets them, so one patient's chart cannot come back in the next. Text being
+   edited in Polish, and the boxes outside the worksheet, keep the browser's own undo. */
+const STEPS_MAX = 100, TYPING_GAP = 1000;     // a pause this long (ms) starts a new step
+const steps = { back: [], fwd: [], now: null, typing: null, at: 0, off: false };
+/** The drafts as text. Folding is display only, so it is not a step. */
+function chartText() {
+  return JSON.stringify(state.drafts.map(function (d) { return Object.assign({}, d, { folded: null }); }));
+}
+function forgetSteps() { steps.back = []; steps.fwd = []; steps.now = null; steps.typing = null; }
+/** Called by every save: files the chart as it was before, if it has changed. */
+function noteStep() {
+  const typing = ui.typing, t = Date.now(), text = chartText();
+  ui.typing = null;
+  if (steps.off) return;
+  const was = steps.now;
+  steps.now = { text: text, draft: state.activeDraft };
+  if (!was || was.text === text) return;
+  const same = typing && steps.typing === typing && t - steps.at < TYPING_GAP && steps.back.length;
+  if (!same) {
+    steps.back.push({ text: was.text, draft: was.draft, focus: ui.focusKey });
+    if (steps.back.length > STEPS_MAX) steps.back.shift();
+  }
+  steps.fwd = [];
+  steps.typing = typing; steps.at = t;
+}
+/** @param {number} dir -1 undo, 1 redo */
+function takeStep(dir) {
+  const from = dir < 0 ? steps.back : steps.fwd, to = dir < 0 ? steps.fwd : steps.back;
+  const s = from.pop();
+  if (!s) { setStatus(dir < 0 ? "nothing to undo" : "nothing to redo"); return; }
+  releaseGrabbed();
+  to.push({ text: steps.now.text, draft: steps.now.draft, focus: s.focus });
+  const was = state.drafts;
+  const drafts = JSON.parse(s.text);
+  drafts.forEach(function (d) {
+    const live = was.find(function (x) { return x.id === d.id; });
+    d.folded = live ? live.folded : {};
+  });
+  state = { drafts: drafts, activeDraft: Math.min(s.draft, drafts.length - 1) };
+  ui.focusKey = s.focus; ui.typed = null;
+  // an optional sentence that is blank again stays open under the cursor
+  const lineId = String(s.focus || "").split("|")[0];
+  if (LINE_INDEX[lineId] && !lineFieldless(LINE_INDEX[lineId].line)) ui.expanded[lineId] = true;
+  document.getElementById("preview").dataset.draftId = "";     // Polish text is repainted too
+  steps.off = true;
+  renderAll();
+  steps.off = false;
+  steps.now = { text: chartText(), draft: state.activeDraft };
+  steps.typing = null;
+  const live = was.find(function (x) { return x.id === draft().id; });
+  landOn((live && placeOfChange(live, draft())) || nodeForKey(ui.focusKey));
+  setStatus(dir < 0 ? "undone" : "redone");
+}
+/** Where a step shows, when that is not the cursor's field: the sentence, field or block
+ *  that came back. */
+function placeOfChange(a, b) {
+  const key = Object.keys(a.hidden).find(function (k) { return !b.hidden[k]; });
+  if (key) return key.indexOf("line:") === 0 ? firstFieldOfLine(key.slice(5)) : nodeForKey(key.slice(6));
+  const id = b.blockIds.find(function (x) { return a.blockIds.indexOf(x) < 0; });
+  return id ? document.querySelector('#worksheet .ws-sec[data-unit="owner:' + cssEsc(id) + '"] .ws-field') : null;
+}
+function onUndoKey(e) {
+  if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k !== "z" && !(k === "y" && e.ctrlKey)) return;
+  if (!document.getElementById("modal-root").hidden || ui.dragging) return;
+  const t = e.target;
+  if (t.isContentEditable || (t.tagName === "INPUT" && t.type === "text" && !t.closest("#worksheet"))) return;
+  e.preventDefault();
+  closeAddPopups();
+  takeStep(k === "y" || e.shiftKey ? 1 : -1);
+}
 
 /* ============================ structural actions ============================ */
 
@@ -4975,7 +5222,6 @@ function startHandoff(owner) {
   }
   state.drafts.push(nd);
   state.activeDraft = state.drafts.length - 1;
-  ui.polishWarned = false;
   renderAll();
   landOn(liveFields().find(isUnresolved));   // a new chart starts at its first open item
 }
@@ -4988,18 +5234,18 @@ function togglePolish() {
     if (d.polish.dirty) {
       openModal({
         title: "Discard polish edits?",
-        body: "Hand-edited text will be replaced by the form narrative. This can't be undone.",
+        body: "Hand-edited text will be replaced by the form narrative.",
         actions: [
           { label: "Keep editing", cls: "quiet" },
           { label: "Discard edits", cls: "danger", onClick: function () {
               const d = draft();
-              d.polish = null; ui.polishWarned = false; renderAll();
+              d.polish = null; renderAll();
             } }
         ]
       });
       return;
     }
-    d.polish = null; ui.polishWarned = false; renderAll(); return;
+    d.polish = null; renderAll(); return;
   }
   const text = assemblyText(lastAsm || assemble(context()));
   d.polish = { text: text, dirty: false, base: text };
@@ -5030,7 +5276,6 @@ function resyncPolish() {
   const text = assemblyText(assemble(context()));
   draft().polish = { text: text, dirty: false, base: text };
   document.getElementById("preview").textContent = text;
-  ui.polishWarned = false;
   renderPreview();
   scheduleSave();
 }
@@ -5039,21 +5284,8 @@ function askResync() {
   if (!draft().polish.dirty) { resyncPolish(); return; }
   openModal({
     title: "Re-sync with the worksheet?",
-    body: "The text is replaced by the worksheet's narrative. Your hand edits are lost.",
+    body: "The text is replaced by the worksheet's narrative, without your hand edits.",
     actions: [{ label: "Keep editing", cls: "quiet" }, { label: "Re-sync", cls: "danger", onClick: resyncPolish }]
-  });
-}
-
-function warnPolish() {
-  if (ui.polishWarned) return;
-  ui.polishWarned = true;
-  openModal({
-    title: "Form changed",
-    body: "form changed — re-sync discards polish edits",
-    actions: [
-      { label: "Keep polish", cls: "quiet" },
-      { label: "Re-sync", cls: "primary", onClick: resyncPolish }
-    ]
   });
 }
 
@@ -5145,6 +5377,8 @@ function openModal(cfg) {
     root.hidden = true; root.innerHTML = "";
     benched.forEach(function (n) { n.inert = false; });
     document.removeEventListener("keydown", onKey);
+    root.removeEventListener("pointerdown", onPress);
+    root.removeEventListener("click", onOutside);
     // before onClose: a rebuild only keeps focus in the worksheet if it is already there
     if (!refocus(opener)) restoreWorksheetFocus();
     if (cfg.onClose) cfg.onClose();
@@ -5161,8 +5395,20 @@ function openModal(cfg) {
   });
   card.appendChild(row);
   root.appendChild(card);
-  root.addEventListener("click", function (e) { if (e.target === root) close(); }, { once: true });
-  const onKey = function (e) { if (e.key === "Escape") close(); };
+  // outside means pressed and let go outside: selecting the card's text may end out there
+  let pressed = true;
+  const onPress = function (e) { pressed = e.target === root; };
+  const onOutside = function (e) { if (e.target === root && pressed) close(); };
+  root.addEventListener("pointerdown", onPress);
+  root.addEventListener("click", onOutside);
+  const onKey = function (e) {
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;               // Tab goes round the card, not off to the browser
+    const stops = Array.prototype.slice.call(card.querySelectorAll("button, input, select"));
+    const i = stops.indexOf(document.activeElement);
+    e.preventDefault();
+    stops[(i + (e.shiftKey ? (i < 0 ? 0 : -1) : 1) + stops.length) % stops.length].focus();
+  };
   document.addEventListener("keydown", onKey);
   const first = preferred || row.querySelector("button");
   if (first) first.focus();
@@ -5180,6 +5426,7 @@ function probeStorage() {
   } catch (e) { return false; }
 }
 function scheduleSave() {
+  noteStep();
   if (ssOK) setStatus("editing…");
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 500);
@@ -5315,7 +5562,8 @@ function newCall() {
           try { sessionStorage.removeItem(SS_KEY); } catch (e) { /* noop */ }
           // the crew does not change level between calls, so the switch stays where it was
           state = { drafts: [makeDraft("Call", null, draft().level)], activeDraft: 0 };
-          ui.expanded = {}; ui.polishWarned = false; ui.copyPending = false; ui.focusKey = null;
+          ui.expanded = {}; ui.copyPending = false; ui.focusKey = null;
+          forgetSteps();                     // the last patient does not come back with Cmd+Z
           const cs = document.getElementById("category-select");
           cs.value = "";
           const pv = document.getElementById("preview");
@@ -5342,14 +5590,22 @@ function closeAddPopups() {
   ADD_POPUPS.forEach(function (p) { document.getElementById(p.pop).hidden = true; });
 }
 function focusPopupRow(pop, i) {
-  const rows = pop.querySelectorAll(".popup-row");
+  const rows = pop.querySelectorAll(".popup-row:not([hidden])");
   if (rows.length) rows[(i + rows.length) % rows.length].focus();
 }
 /** Keys inside an open popup: arrows walk the rows, Escape and Tab close it. */
 function wirePopupKeys(btn, pop) {
   pop.tabIndex = -1;                       // Firefox makes a scrolling box a Tab stop
   pop.addEventListener("keydown", function (e) {
-    const rows = Array.prototype.slice.call(pop.querySelectorAll(".popup-row"));
+    const rows = Array.prototype.slice.call(pop.querySelectorAll(".popup-row:not([hidden])"));
+    const find = pop.querySelector(".popup-find");
+    if (find && e.key === "Enter" && e.target === find) {
+      e.preventDefault(); e.stopPropagation();
+      if (rows.length && !e.repeat) rows[0].click();
+      return;
+    }
+    // a letter typed on a row goes to the box
+    if (find && e.target !== find && e.key.length === 1 && e.key !== " " && !e.metaKey && !e.ctrlKey && !e.altKey) find.focus();
     const i = rows.indexOf(document.activeElement);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault(); e.stopPropagation();
@@ -5369,22 +5625,66 @@ function toggleAddPopup(p) {
   if (wasOpen) return;
   pop.innerHTML = "";
   const bag = p.bag() || {};
+  const on = draft().blockIds;
+  const find = document.createElement("input");
+  find.type = "text"; find.className = "popup-find";
+  find.placeholder = "type to find";
+  find.setAttribute("aria-label", "find by name or call type");
+  pop.appendChild(find);
   // DOC declares owners in clinical-family order; the picker reads by name.
-  Object.keys(bag).sort(function (a, b) {
+  const rows = Object.keys(bag).sort(function (a, b) {
     return bag[a].name.localeCompare(bag[b].name);
-  }).forEach(function (k) {
+  }).map(function (k) {
     const o = bag[k];
     const btn = el("button", "popup-row", o.name);
     btn.type = "button";
-    btn.addEventListener("click", function () {
+    btn._name = o.name.toLowerCase();
+    btn._calls = o.categories || [];
+    btn._added = on.indexOf(o.id) >= 0;
+    btn._tag = el("span", "popup-tag");
+    btn.appendChild(document.createTextNode(" "));
+    btn.appendChild(btn._tag);
+    btn.addEventListener("click", function () {      // one already on the chart: just go there
       pop.hidden = true;
-      addBlock(o.id);
+      if (draft().blockIds.indexOf(o.id) < 0) addBlock(o.id);
       landOn(document.querySelector('#worksheet .ws-sec[data-unit="owner:' + cssEsc(o.id) + '"] .ws-field'));
     });
     pop.appendChild(btn);
+    return btn;
   });
+  const none = el("div", "popup-none", "no match");
+  pop.appendChild(none);
+  // The box finds a block by its name or by a dispatch category it answers ("chest").
+  const sift = function () {
+    const q = find.value.trim().toLowerCase();
+    let first = null;
+    rows.forEach(function (b) {
+      const call = q && b._name.indexOf(q) < 0
+        ? b._calls.find(function (c) { return c.toLowerCase().indexOf(q) >= 0; }) : null;
+      b.hidden = !!q && b._name.indexOf(q) < 0 && !call;
+      b._tag.textContent = [call, b._added ? "added" : ""].filter(Boolean).join(" · ");
+      if (!b.hidden && !first) first = b;
+    });
+    rows.forEach(function (b) { b.classList.toggle("hl", !!q && b === first); });   // what Return takes
+    none.hidden = !!first;
+  };
+  find.addEventListener("input", sift);
+  sift();
   pop.hidden = false;
-  focusPopupRow(pop, 0);
+  placePopup(pop);
+  find.focus({ preventScroll: true });
+}
+/** Keep an open popup inside the window, whatever its button's place in the bar. */
+function placePopup(pop) {
+  const st = pop.style, gap = 8;
+  st.marginLeft = st.marginRight = st.width = st.maxHeight = "";
+  let r = pop.getBoundingClientRect();
+  st.width = Math.min(r.width, innerWidth - 2 * gap) + "px";     // finding must not resize it
+  r = pop.getBoundingClientRect();
+  const over = r.right - (innerWidth - gap), under = gap - r.left;
+  const dx = over > 0 ? -over : under > 0 ? under : 0;
+  if (dx) { if (getComputedStyle(pop).right === "0px") st.marginRight = -dx + "px"; else st.marginLeft = dx + "px"; }
+  st.maxHeight = Math.min(innerHeight * 0.6, innerHeight - r.top - gap) + "px";
 }
 
 /* ============================ wiring ============================ */
@@ -5968,13 +6268,28 @@ function wire() {
   Array.prototype.forEach.call(document.getElementById("level-switch").children, function (b) {
     b.addEventListener("click", function () { pickLevel(b.dataset.level); });
   });
+  // Typing "other" at the closed list picks it on the first letter. The box waits for the
+  // rest of the word, or "ther" would land in it.
+  let lettersAt = 0, toBox = null;
+  const goToBox = function () {
+    clearTimeout(toBox);
+    const wait = lettersAt + 800 - Date.now();
+    if (wait > 0) { toBox = setTimeout(goToBox, wait); return; }
+    if (document.activeElement === us && us.value === OTHER) uo.focus();
+  };
+  us.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    lettersAt = e.key.length === 1 && e.key !== " " ? Date.now() : 0;
+    if (e.key === "Enter" && us.value === OTHER) { e.preventDefault(); uo.focus(); }
+  });
   us.addEventListener("change", function () {
-    if (us.value === OTHER) { uo.hidden = false; draft().unit = uo.value || ""; uo.focus(); }
+    if (us.value === OTHER) { uo.hidden = false; draft().unit = uo.value || ""; goToBox(); }
     else { uo.hidden = true; draft().unit = us.value; }
     onFormEdit();
   });
   uo.addEventListener("input", function () {
     draft().unit = uo.value;        // the unit token only ever reaches the prose
+    ui.typing = "unit";
     renderPreview(); scheduleSave();
   });
   document.getElementById("category-select").addEventListener("change", function (e) {
@@ -5986,13 +6301,23 @@ function wire() {
     });
     wirePopupKeys(document.getElementById(p.btn), document.getElementById(p.pop));
   });
+  // On the way down, so a control that stops its own click still closes an open popup. A
+  // popup's own button is left to toggle it.
   document.addEventListener("click", function (e) {
     ADD_POPUPS.forEach(function (p) {
       const pop = document.getElementById(p.pop);
-      if (!pop.hidden && !pop.contains(e.target)) pop.hidden = true;
+      if (!pop.hidden && !pop.parentNode.contains(e.target)) pop.hidden = true;
     });
     if (!(e.target.closest && e.target.closest(".ws-hidden-wrap"))) closeHiddenPops();
-  });
+  }, true);
+  document.addEventListener("keydown", onUndoKey);
+  document.getElementById("missing-badge").addEventListener("click", jumpNextOpen);
+  fitPage();
+  window.addEventListener("resize", fitPage);
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(fitPage);
+    ["topbar", "keyhint-bar", "statusbar", "preview-head"].forEach(function (id) { ro.observe(document.getElementById(id)); });
+  }
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     ADD_POPUPS.forEach(function (p) {
@@ -6027,6 +6352,7 @@ function wire() {
   pv.addEventListener("input", function () {
     const d = draft();
     if (!d.polish) return;
+    ui.typing = "polish";
     d.polish.text = pv.innerText;
     d.polish.dirty = true;
     updateCounter(d.polish.text);
@@ -6060,6 +6386,19 @@ function wire() {
   }, true);
   ws.addEventListener("keydown", onHandleKey);
   ws.addEventListener("keydown", onWorksheetTab);
+}
+
+/** The bars wrap in a narrow window, so what hangs off their heights (the narrative pane,
+ *  the Copy strip, where a row stops under the top bar) is told the real ones. */
+function fitPage() {
+  const st = document.documentElement.style;
+  [["--bar-h", "topbar"], ["--hint-h", "keyhint-bar"], ["--foot-h", "statusbar"], ["--strip-h", "preview-head"]]
+    .forEach(function (v) { st.setProperty(v[0], document.getElementById(v[1]).offsetHeight + "px"); });
+  ADD_POPUPS.forEach(function (p) {
+    const pop = document.getElementById(p.pop);
+    if (!pop.hidden) placePopup(pop);
+  });
+  placeHint();
 }
 
 /* ============================ boot ============================ */
