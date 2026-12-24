@@ -35,7 +35,7 @@ the same PR.
   (each entry carries `depth`) → `fieldNode` / `sumFieldNode`. Edits: `setValue`,
   `onFormEdit` (value edit), `structuralEdit` (full rerender).
 - Draft state: `values`, `forks`, `esc`, `attested`, `naSections`, `disposition`,
-  `hidden`, `showAnyway`, `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only). Indexes: `LINE_INDEX`,
+  `hidden`, `showAnyway`, `catOwner` (the box the category brought in), `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only). Indexes: `LINE_INDEX`,
   `TWIN_OF` (from `DOC.meta.twins`), `FORK_PARENT`, `PART_INDEX`.
 - Child doses (age under 15): DOC marks them `child:true` (options; `adult:true` hides one from a child), `childHint`, `childNote`, `cond:"pediatric"`. `context()` → `syncAgeChoices` sets the live `parts` / `c` / `options` / `hint` / `note` for the age, so those lists differ from the DOC JSON at runtime.
 - Chart level: `draft().level` is `medic` or `emt`. DOC tags a line, option, sub-block or disposition `level:"medic"` / `level:"emt"`; `emt:{...}` on a line or box holds its EMT wording (same line id; what it omits is shared). `context()` → `syncLevel` swaps the live lists and wording, so like child doses they differ from the DOC JSON at runtime; `LINE_INDEX` still holds both levels (`lineAtLevel`). `setLevel` parks picks the new level lacks in `parked`. The standard's §25a mirrors all of it: a changed paramedic line needs its `emt` wording and §25a entry checked too.
@@ -44,6 +44,13 @@ the same PR.
 - Every field carries `q`, its written worksheet cue (`CUE_INDEX`, `partCue`); a new field
   needs one. Cues never print. Choice extras: `run` (picks print in option order joined by a
   space), `cap` (capitalize the printed opening letter), option `solo` (prints only when alone).
+- A line with no blanks is a `fixed` field in the worksheet: a proposal that prints once
+  attested (`fixedControl`, `attestFixed` for older drafts).
+- A deleted field: `renderParts` marks it and `cutFields` removes its own words; where no cut
+  reads true it leaves an open `___`. A part's `cut` in the DOC settles a hard case (`"___"`,
+  or `{pre, post}`, the exact words that go). A new or reworded sentence needs each of its
+  fields deleted once to check. An esc line's `normalAlt:{when, parts}` is a second not-fired
+  wording, used while line `when` is charted.
 - Directions to the medic ("see ___ block", "switch to ___") never print in the narrative.
 
 ## Verifying a change

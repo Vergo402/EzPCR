@@ -310,11 +310,14 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Style:** 25px full pills, 0 11px, 12px sans, Bright Leaf on a Rule Strong border.
 - **On:** inverts to Pencil Ink with cream text, weight 500.
 - **Proposed:** dashed border, Pencil Grey italic — the builder's suggestion.
-- **Cursor:** a 1.5px inset ink ring marks the pill the keyboard is on; Enter accepts it.
+- **Cursor:** a 1.5px inset ink ring marks the pill the keyboard is on; Enter accepts it. It opens on the current pick, else on the proposal. With neither, no pill is ringed: the group itself holds focus, Enter picks nothing and moves on, and the arrows start a choice.
 - **Structural decisions:** the given / withheld / fired / omit options keep their clinical tone when on (green, amber, red, or neutral wash with matching text and rule).
 - **Small variants:** N/A toggle (22px, 11px, neutral wash when on); hidden and twin chips (22px, 11.5px, Pencil Grey text on a dashed Rule Strong border); paragraph badge (11px, Pencil Grey on a Rule Strong outline pill — hidden at rest, shown on hover, always shown, in amber, once the paragraph has been moved).
 
 ### Cards / Containers
+- **Not-answered count:** plain 11px Pencil Grey text, no wash ("12 not answered"), in each section heading and beside the open badge. It is information, never a gate, so it must not look like the red open count.
+- **Fixed sentence:** a sentence with no blank in it is a proposal row: the whole sentence in proposal italic, and under the cursor two pills, "print" (dashed) and "leave out".
+- **Stale polish banner:** the polish strip (Withheld Amber on its wash) says the worksheet changed and carries a Re-sync button until the text is taken again.
 - **Preview pane:** Bright Leaf, 1px Rule Faint border, 8px corners, sticky; the narrative first, then the head strip — draft chip, mono counter, open badge, Polish, and Copy — at the pane's foot on Cream Page under a hairline: read, then copy. The character warning and the Polish banner sit between the text and the foot. Until something is accepted the narrative area holds one italic Placeholder Grey line, "The narrative builds here as you accept fields."
 - **Popups:** Bright Leaf, Rule Faint border, 8px corners, popup shadow, 6px padding; rows are 7px 10px with 5px corners and an Erase Tint hover; group heads are 10px uppercase.
 - **Modal:** Bright Leaf card on the warm scrim, 8px corners, 20px padding, max 440px, modal shadow; 15px/500 title, 13px Pencil Grey body, actions right-aligned.
