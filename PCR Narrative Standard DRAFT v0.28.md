@@ -21,6 +21,7 @@ Conventions
 - Return accepts what is there to accept: an answer already given, or a proposal shown as one. Where nothing is proposed, Return picks nothing and moves on.
 - A deleted field takes its own words with it (its label, unit, and lead-in) and nothing charted beside it. Where the sentence would then say something different or stop making sense, the place stays as `___`, an open item, until the medic fills it or deletes the sentence.
 - Scored fields (GCS, NYS-LAMS) are entered as their components; the builder computes the total. Burn % BSA is typed as one number. In the sentence the total keeps the position the standard prints.
+- Two answers that cannot both be right are pointed out, never changed. The builder writes the disagreement under the row and Copy asks once. It checks: an age it cannot read, or may have read wrong ("18 mths" reads as 18 years), because the age also sets the child doses; an RMA type that does not fit the age; one treatment given in one block and withheld in another, or a hidden second copy of a sentence with a different pick or number; a pulse with a strength that is also non-palpable, or an absent pulse that is also palpable or has a rhythm; a cancelled call with no pt contact that still prints care; and a refusal with A&Ox under 4.
 - A signed or locked chart is not edited and not deleted. A correction is a late entry, made with the emsCharts addendum feature, that says what changed and why. The late entry carries its own date. It is never backdated.
 
 ---
@@ -33,7 +34,7 @@ Conventions
 
 **Primary**
 {traumaGeneral / traumaMinor / burns only — traumaMajor uses its own spinal motion restriction line in §6:} Spinal motion restriction: [c-collar applied and secured to stretcher for ___ {AMS or intoxication, neck/spine pain or tenderness, weakness/tingling/numbness since injury, spinal deformity, distracting injury, high-risk MOI: axial load, high-speed MVC/rollover, ped or bike struck, fall >3 ft/5 steps/pt height, or Red criteria blunt} / not indicated: no AMS, no spine pain or tenderness, no neuro sx, no deformity, no distracting injury, MOI not high-risk {use caution >65}].
-Pt [+ / - / other…] patent airway, [+/-] breathing w/ initial L/S [clear bilaterally / other…], [bounding {3+ to 4+} / strong {2+} / weak {1+, thready} / absent {0}], [+ {palpable} / - {non-palpable} / Reg {regular} / IRR {irregularly irregular} / IR {irregular} / Radial / Carotid / Femoral / other…] {any that apply; prints in full words, and "+" prints only when it is the only one picked: "strong, regular radial pulse"} pulse, skin ___.
+Pt [+ / - / other…] patent airway, [+/-] breathing w/ initial L/S [clear bilaterally / other…], [bounding {3+ to 4+} / strong {2+} / weak {1+, thready} / absent {0}], [+ {palpable} / - {non-palpable} / Reg {regular} / IRR {irregularly irregular} / IR {irregular} / Radial / Carotid / Femoral / other…] {any that apply, but "-" rules out "+" and a rhythm, and only one rhythm; prints in full words, and "+" prints only when it is the only one picked: "strong, regular radial pulse"} pulse, skin ___.
 {Conditional line, only if something was done before the full assessment:} ___ {e.g. "Pt placed on NRB 15 LPM." "Narcan 4 mg IN administered." "Tourniquet applied R thigh ___." Delete if nothing.}
 
 **Mental status / CC / History**
@@ -68,6 +69,7 @@ Pt txp ALS to ___. Hospital notified via [cell / radio / smartphone app / other�
 Pt assessed, no ALS intervention indicated: ___ {the reason in one clause: 12-lead no acute changes, vitals stable, BGL normal, pain controlled}. Pt released to ___ {agency} BLS crew for txp to ___, report given to EMT. 35M___ returned to service without further incident. {The BLS crew has to agree to take over care.}
 
 *3) 35M# cancelled*
+{If an assessment or care is already charted, the builder asks whether there was pt contact. With pt contact, the assessment stays in the narrative.}
 35M___ cancelled [en route / on scene / other…] by ___ {agency, unit, or dispatch}. 35M___ returned to service without further incident.
 
 *4) RMA by 35M#*
@@ -454,7 +456,7 @@ Presenting: ___ {contractions q___ min x ___ sec since ___, rupture of membranes
 {Pre-eclampsia screen, >20 wks to 6 wks postpartum:} BP ___ [≥160/110 / 140-159 or 90-109 with: severe headache / visual changes / RUQ or epigastric pain / none]. [Screen negative / PRE-ECLAMPSIA: mag 4 g in 100 mL IV over 20 min started] {Seizing:} Eclampsia: seizure treated, mag given as documented.
 {Delivery imminent: Baby crying with pulse >100: wait at least 1 min to clamp the cord, then baby on mother's bare chest. Not breathing well or pulse <100: stimulate, clear airway, BVM 40-60/min, room air first. Pulse <60: compressions 3:1.} Crowning noted. Delivery: [vertex / ___], nuchal cord [none / reduced x___], infant [suctioned as needed / stimulated], APGAR ___ at 1 min, ___ at 5 min. Cord clamped and cut. Placenta [delivered, transported / undelivered].
 {Postpartum hemorrhage: more than 1 L, up to 24 h after delivery.} estimated blood loss ___, [firm fundus after massage / boggy]. Fundal massage performed. {Per OB Hemorrhagic Shock protocol:} NS bolus ___ {500 mL if SBP <100 or MAP <65} mL(, repeated ___ {to 2 L total, goal SBP ≥100 or MAP ≥65})(, L/S ___ {stop fluids if not clear}). Oxytocin not carried; med control contacted for ___ / TXA [1 g in 100 mL over 10 min / 1 g in 100 mL over 10 min, second 1 g for bleeding continued after 30 min] {standing order if carried and trained: signs of shock, SBP <100, MAP <65}. SBP ___ to ___.
-Two patients documented from delivery forward: [infant assessment in linked PCR ___ / infant care transferred to ___].
+Two patients documented from delivery forward: [infant assessment in linked PCR ___ / infant care transferred to ___]. {The infant's own chart starts with the dispatch details and no OB block, which is the mother's. Its age, sex, and how it was found are blank. Infant charts are numbered.}
 **Escalation line:** [Uncomplicated, mother and infant stable / Pre-eclampsia treated as above, BP ___ on reassessment / Postpartum hemorrhage: interventions above, hospital notified of unstable OB]. Destination [ED / L&D-capable ___ per ___].
 
 ---
@@ -988,6 +990,28 @@ No DOC data change and no version bump.
 - Polish: one blank line copies as one, not two.
 - A refresh keeps the last half second of typing. The browser asks before the page closes or refreshes while a chart is not copied.
 - New call names every chart it will wipe and says which are not copied. It keeps the unit number, and the cursor goes to the first field.
+
+**v0.25 — 2026-12-24.** Design review of the builder, second build: answers that disagree (findings 21, 22, 23, 25, 26, 27, 44, 45, 54, 55). Ruling by A. Vergo: build it as planned. The builder flags a conflict and leaves the choice to the medic. No sentence in §§1–25 is reworded.
+- Flags, each written under its row and asked about once at Copy: the list is in Conventions.
+- Pulse row: picking "-" takes off "+" and the rhythm, and picking "+" or a rhythm takes off "-". Only one rhythm stays. Strength and the pulse row are two questions, so there a conflict is flagged, not changed.
+- Cancelled: with an assessment or care already charted, the builder asks "was there pt contact?" before it takes the assessment out.
+- A unit set to "other" and left blank prints `___` and is an open item.
+- An escalation that fired comes back with its block when the block is taken off and added again.
+- Infant charts are "Infant 1", "Infant 2", and each can be removed. They open with the dispatch details and no OB block. The APGAR scores stay in the mother's OB block.
+- A final period typed into a blank no longer prints twice.
+- Drafting choices, not rulings: disposition 4 with an age under 18 is flagged too, with emancipation named as the exception; blocks that chart a call or a role (Non-Clinical, Police Assist, Active Shooter, MCI) never count as care on a cancelled call.
+
+**v0.26 — 2026-12-24.** Working the sheet in the builder (design review findings 30 to 35, 37, 38, 41, 42, 50 to 53 and 57, and two keyboard leftovers). Approved by A. Vergo, 2026-12-24. No sentence in this standard changes, and every chart prints as in v0.25.
+- Undo: Cmd+Z steps back through every change to the chart, and Shift+Cmd+Z goes forward. The steps are kept only while the page is open, are never saved, and New call erases them.
+- Copy and the counts stay on screen, also in a narrow window. The top bar no longer covers the narrative, and the block and template menus stay inside the window.
+- A row no longer grows under the cursor unless its buttons need a second line. A blank for a sentence takes the whole row.
+- A blank not reached yet shows a dash, or `___` where the sentence needs it. Its hint shows when the cursor is on it. The key hints name only keys that work there.
+- A letter moves to the button it begins, and M, F, Y and N pick at once. Where a typed answer is allowed, letters that match no button become that answer.
+- The open count is a button that goes to the next open item. In Polish it selects the next `___`.
+- The block and template menus can be searched by name or by call type, and mark what is already on the chart.
+- Changing the worksheet in Polish no longer opens a card. The banner and the Copy button still say the worksheet changed.
+- Pop-up questions close on any click outside them, and Tab stays inside them. Typing "other" in the Unit list no longer leaves letters in the unit box.
+- Drafting choices, not rulings: the letter keys pick and search as above; a removed infant chart can be brought back with undo, so its question no longer says "cannot be undone".
 
 **v0.28 — 2026-12-24.** Missing protocol lines (Build 3), from the full check against Collaborative v26.3 and Statewide BLS v26.2. Asked for by A. Vergo, 2026-12-24 ("start 3 as well").
 - Ruling by A. Vergo: CyanoKit "is available mutual aid". One optional sentence in Tox (CO), Burns, and Cardiac Arrest says it was requested from mutual aid and who gave it. It prints once if two of those are stacked.

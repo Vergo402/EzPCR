@@ -62,6 +62,8 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
   the total.
 - Twin sentences across stacked blocks are suppressed to one copy, with the losers listed
   at the foot of their box until the medic shows one.
+- Answers that disagree (age, RMA type, given against withheld, pulse, cancelled with care charted)
+  are flagged under their row and asked about once at Copy. The builder never changes them.
 - Open-item tracking gates Copy; the disposition is the only standing open item.
 - The browser asks before the page closes while a chart is not copied.
 - Drafts persist in `sessionStorage` only. No `localStorage`, no network calls, no PHI
@@ -81,7 +83,7 @@ own: terse clinical prose, third person, "Pt", unit "35M___". The worksheet's ow
 
 ## Evidence on Hand
 
-- `PCR Narrative Standard DRAFT v0.28.md` — the full standard, 141 KB.
+- `PCR Narrative Standard DRAFT v0.28.md` — the full standard, 145 KB.
 - `PCR Narrative Builder v1.html` — the shipping tool, 667 KB, DOC embedded.
 - `review-model.json` and `tools/extract_review_model.py` — the per-field review model
   behind the Field Ledger artifact.
