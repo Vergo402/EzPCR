@@ -40,6 +40,10 @@ the same PR.
 - Child doses (age under 15): DOC marks them `child:true` (options; `adult:true` hides one from a child), `childHint`, `childNote`, `cond:"pediatric"`. `context()` → `syncAgeChoices` sets the live `parts` / `c` / `options` / `hint` / `note` for the age, so those lists differ from the DOC JSON at runtime.
 - Part types: `{f}` fill, `{c, id}` choice (scored when options are `{label, v, emit?}`
   with `score:true`), `{sum:[ids], id, suffix}` computed read-only, `{aox}`, `{g}`.
+- Every field carries `q`, its written worksheet cue (`CUE_INDEX`, `partCue`); a new field
+  needs one. Cues never print. Choice extras: `run` (picks print in option order joined by a
+  space), `cap` (capitalize the printed opening letter), option `solo` (prints only when alone).
+- Directions to the medic ("see ___ block", "switch to ___") never print in the narrative.
 
 ## Verifying a change
 - Preview: `.claude/launch.json` config `pcr-builder` serves the clone on :8791; agent
