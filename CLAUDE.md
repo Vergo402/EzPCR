@@ -24,7 +24,7 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
 - ES5-style JS matching the file; keep everything in the single HTML file.
 
 ## Engine map (names, not line numbers)
-- Assembly: `assemble` (claim pass: `claimRows` → `twinSuppression`; a line claims only while it prints, first printing member in reading order wins) → `assembleOnce` → `renderSection`
+- Assembly: `assemble` (claim pass: `claimRows` → `twinSuppression`; a line claims only while it prints; a copy is hidden only when another that prints states every answer in it, `twinStates`, matched by cue, so twins that ask one question need the same `q`; copies that each hold more both print and `noteChecks` asks; `onFormEdit` holds the row of a blank being typed into until `focusFieldNode` moves the cursor) → `assembleOnce` → `renderSection`
   → `renderLine` (gates: `lineEligible`, `lineHidden`, twin `ctx.suppressed`,
   `lineAccepted`) → `renderParts` / `renderFill` / `renderChoice` / `renderSum` /
   `renderAox`. `paragraphs()` buckets rows by `paraLayout(ctx)` (tokens `p1..p4`,
@@ -53,7 +53,7 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
   or `{pre, post}`, the exact words that go). A new or reworded sentence needs each of its
   fields deleted once to check. An esc line's `normalAlt:{when, parts}` is a second not-fired
   wording, used while line `when` is charted.
-- Answers that disagree: `noteChecks` (after `assembleOnce`) → `noteCheck` adds a `kind:"check"` open item with `at` (the row) and `say` (the words); `paintFlags` writes it, `checkBits` words Copy. Clashing picks on one line are data: `DOC.meta.conflicts`; an option's `not` lists the picks it takes off. `twinDiffers` compares hidden twins by cue (`q`) or `carry`. Flag, never change an answer.
+- Answers that disagree: `noteChecks` (after `assembleOnce`) → `noteCheck` adds a `kind:"check"` open item with `at` (the row) and `say` (the words); `paintFlags` writes it, `checkBits` words Copy. Clashing picks on one line are data: `DOC.meta.conflicts`; an option's `not` lists the picks it takes off. `twinDiffers` compares repeated twins by cue (`q`) or `carry`. Flag, never change an answer.
 - Screen reader: a button that repeats is named with `lineTool` / `nameFor`, a field with
   `fieldName`; `announce` is the one status region (copy results, open count).
 - Directions to the medic ("see ___ block", "switch to ___") never print in the narrative.

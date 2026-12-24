@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.36
+# PCR Narrative Standard, Draft v0.37
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -15,7 +15,7 @@ Conventions
 - Withheld treatments are written next to the drug they belong to, with the reason.
 - GCS appears only in the Neuro/AMS and Trauma blocks.
 - The finished narrative starts from a shell of four paragraphs with the stacked material printed between the third and the fourth: (1) initial — dispatch, primary, mental status/CC/history; (2) vitals; (3) assessment — impression, secondary/exam; then **each block or template as its own paragraph, in the order they were stacked**; then (4) disposition — ongoing/transport and disposition. That is the default order, not a fixed one. Sentences, blocks and whole shell sections (Dispatch, Primary, Mental status, Assessment, Secondary, Ongoing, Disposition) may be rearranged to match the order things actually happened, and the narrative prints in the arranged order. A shell section keeps sharing a paragraph with its neighbor while the two stay together; moved apart, it becomes its own paragraph. Secondary prints with the impression, ahead of the blocks, for as long as it is the next shell section after Assessment. Each block or template is always its own paragraph.
-- A sentence that two stacked blocks both carry (analgesia withheld, ASA, NTG, GCS after an escalation) is written once. The earliest place in the chart that actually prints it states it — the shell for a sentence hoisted there (12-lead, IV access), otherwise the first stacked block — and later copies leave the worksheet, listed at the foot of their box until the medic shows one. A copy that prints nothing (untouched, set to omit, or deleted) does not count as stating it: the next copy in the chart stays in its box and prints. The twin groups are listed in the builder's DOC meta.
+- A sentence that two stacked blocks both carry (analgesia withheld, ASA, NTG, GCS after an escalation) is written once, and no charted answer is left out. The copy that states every answer the others hold is the one that prints. When two copies say the same, the earliest place in the chart prints: the shell for a sentence hoisted there (IV access), otherwise the first stacked block. The other copies leave the worksheet, listed at the foot of their box until the medic shows one. When each copy holds an answer the other lacks, or they answer the same question differently, both print, and Copy asks about it once, because two copies can read as two treatments. A copy that prints nothing (untouched, set to omit, or deleted) does not count as stating it: the next copy in the chart stays in its box and prints. The twin groups are listed in the builder's DOC meta.
 - Nothing is written until the medic accepts it, and the copied narrative holds only what was accepted. A proposal the medic has not accepted is copied as `___`, never as its text — including when Copy is forced past open items and when the text is edited by hand (Polish). Picking a disposition puts its sentence in play: every blank or proposal in it is an open item until filled or accepted. Copy is clear only when nothing is left to fill or confirm.
 - A sentence with no blank in it ("Obvious death criteria reviewed: not met.") is a proposal like any other. Adding its block or template offers it; it prints once the medic accepts it.
 - Return accepts what is there to accept: an answer already given, or a proposal shown as one. Where nothing is proposed, Return picks nothing and moves on.
@@ -213,7 +213,7 @@ Categories: Assault, Fall Victim, Industrial Accident, Pain (Traumatic), Traffic
 Escalates to: Trauma Major block on any RED criterion, or a discretionary trauma alert. YELLOW criteria alone: pt goes to a trauma center, documented here, block stays General. Cardiac Arrest template (trauma addendum) if pulses lost.
 
 MOI: ___ {fall from ___ ft onto ___, MVC ___ mph, restrained/unrestrained, airbag, intrusion ___, ejection, rollover, windshield/steering wheel deformity, assault with ___ to ___, machinery ___}. [Helmet / seatbelt / PPE] {any that apply} [Y / N / unknown]. Ambulatory on scene [Y / N]. {Elderly, anticoagulated, or intoxicated: say so here, it changes the triage math.} Time of injury ___.
-GCS ___ (E___ V___ M___), pupils ___. Pt [denies / reports] head, neck, or back pain. Distracting injury [Y ___ / N]. Intoxication [Y / N].
+GCS ___ (E___ V___ M___). Pupils ___. Pt [denies / reports] head, neck, or back pain. Distracting injury [Y ___ / N]. Intoxication [Y / N].
 [no DCAP-BTLS observed head-to-toe / DCAP-BTLS +]. Injuries found on exam: ___ {by region, head to toe, with side. "Contusion L lateral chest wall, no crepitus, no paradoxical movement." Or "No injuries found."}. Distal PMS [intact x4 / ___].
 Hemorrhage control: [none required / direct pressure ___ / pressure dressing / hemostatic gauze packed ___, pressure held ___ min / tourniquet ___ 2-3 in proximal, time written on TQ(, second TQ ___ {site})]. TQ conversion [not attempted / attempted: pressure dressing applied, windlass released, ___ {no rebleed, TQ left in place loose / rebleed, re-tightened}]. Estimated blood loss ___. {Hold packing at least 3 min. No TQ conversion on an amputated limb.}
 Splinting: ___ {what, how, PMS before and after} / not indicated.
@@ -619,7 +619,7 @@ Released by ___. Demobilized, returned to service.
 - *Naloxone:* Naloxone ___ mg IN for RR ___ {only for respiratory insufficiency}, response ___. / Naloxone withheld: ___ {respirations adequate}. {‡ Unit dose, up to 4 mg IN. May repeat once after 5 min.}
 - *Airway / trauma / sepsis:* Airway [self-maintained / NPA / OPA / positioned] {any that apply}. Trauma [none evident / ___]. Sepsis screen [negative / positive]. Post-ictal [Y / N].
 - *Stroke escalation:* Not fired: Stroke screen negative on initial and reassessment, no focal deficit, LKW ___. Fired: Stroke screen POSITIVE, NYS-LAMS ___/6, LKW ___ per ___, stroke alert called to ___. [NYS-LAMS 0-3: NYS-designated stroke center ___. / NYS-LAMS 4-6: exclusion criteria reviewed ___, routed to thrombectomy-capable center ___.] {Westchester: passing a stroke center for a thrombectomy center needs NYS-LAMS 4 or higher, no exclusions, and online med control approval (Advisory 24-01).}
-- Same sentence, EMT note: *BGL / Temp:* {BGL ‡ only if your agency is approved for it. SpO2 per activity log unless abnormal: ___.}
+- Same sentence, EMT note: *BGL:* {BGL ‡ only if your agency is approved for it. SpO2 per activity log unless abnormal: ___.}
 
 **TRAUMA GENERAL BLOCK (§5)**
 - Left off: Fluids.
@@ -1062,3 +1062,10 @@ No DOC data change and no version bump.
 - The destination is out of the Behavioral transport sentence. Shell: Disposition. The Comprehensive Psychiatric Emergency Program note stays with the sentence.
 - Deleted blanks in these sentences: the last insulin/oral agent, the DOA location and what persists after a syncope stay as `___` until filled. One orthostatic reading can be deleted and the other still reads true.
 - DNR/MOLST on a Cardiac Arrest: the template states it. The shell line is not open there; it is an optional "+ DNR/MOLST status" button. DOA still opens the shell line.
+
+**v0.37 — 2026-12-24.** A paired sentence never hides a charted answer. Approved by A. Vergo, 2026-12-24. No option or default changes.
+- The fullest copy prints (Conventions). Naloxone in Neuro and in Tox prints once, from the copy that also says who gave it and the RR and GCS after. This replaces "the earliest copy that prints states it" (v0.13).
+- When no copy says it all, or the answers differ, both print and Copy asks: "Same event? Keep one. Two events? Leave both." Before, the later copy stayed hidden, and a different answer was only flagged.
+- Trauma General: pupils, the pain screen, distracting injury and intoxication are their own sentence after the GCS. Safety equipment and ambulatory are their own sentence after the MOI. Neuro: temp is its own sentence after the BGL. These questions stay on the sheet when another block has the GCS, MOI or BGL.
+- Worksheet cues that asked one question under two names now match (epi drip titrated to, total nebs, pain before and after med, pain just before fentanyl, R-sided 12-lead result, BGL, NYS-LAMS score). Cues never print.
+- Safety equipment, when deleted, stays as `___` until filled. Before, the sentence read "Y." alone.
