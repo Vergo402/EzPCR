@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.19
+# PCR Narrative Standard, Draft v0.20
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -237,7 +237,7 @@ Categories: Alcohol Related, CO Poisoning/Hazmat, Drug or Substance Use/Abuse, I
 Escalates to: Respiratory Arrest or Cardiac Arrest template. Neuro block if AMS persists after reversal with no tox explanation. Behavioral block for intentional ingestion once medically stable.
 
 Substance ___ {name, or "unknown"}, [ingested / injected / inhaled / dermal / ___], amount ___ {count, mL, bags}, time ___ {or "unknown, last seen normal ___"}, [intentional / accidental / recreational / unknown]. Co-ingestants [ETOH ___ / ___ / none reported]. Source of Hx [pt / bystander / pill bottles ___ {name, count remaining, fill date} / paraphernalia ___ / none]. {Bring the bottles.}
-Toxidrome: [opioid: pinpoint pupils, RR ___, ___ / sympathomimetic: ___ / anticholinergic: ___ / sedative: ___ / cholinergic: ___ / none identified]. GCS ___, pupils ___, RR ___, SpO2 ___, ETCO2 ___, BGL ___, temp ___, skin ___.
+Toxidrome: [opioid: pinpoint pupils, RR ___, ___ / sympathomimetic: ___ / anticholinergic: ___ / sedative: ___ / cholinergic: ___ / none identified]. GCS ___ (E___ V___ M___), pupils ___, RR ___, SpO2 ___, ETCO2 ___, BGL ___, temp ___, skin ___.
 Airway [self-maintained / NPA / OPA / BVM for RR ___ or ETCO2 ___]. O2 ___.
 
 {Pick the fork that applies. Delete the rest.}
@@ -273,7 +273,7 @@ Categories: Diabetic Problem, Fever/Sepsis
 Escalates to: Neuro block if AMS persists after glucose corrected. Respiratory block if the source is pulmonary and needs its own treatment.
 
 *Hypoglycemia:*
-BGL ___. Pt [responsive, able to swallow / AMS, GCS ___ / unresponsive]. Last meal ___, last insulin/oral agent ___ {name, dose, time}, [usual regimen / recent change / missed meal / increased activity / ETOH]. Prior episodes [Y / N].
+BGL ___. Pt [responsive, able to swallow / AMS, GCS ___ (E___ V___ M___) / unresponsive]. Last meal ___, last insulin/oral agent ___ {name, dose, time}, [usual regimen / recent change / missed meal / increased activity / ETOH]. Prior episodes [Y / N].
 Oral glucose ___ g {15-30 g, able to swallow on command} / D10 ___ mL IV {up to 25 g / 250 mL; child: 5 mL/kg by syringe, not drip} / glucagon 1 mg IM (IV unobtainable x___) / child <20 kg: glucagon 0.5 mg IM (IV unobtainable x___). Repeat BGL ___, GCS ___ to ___. D10 redosed ___ mL {child: med control} for recurrence / not required.
 Pt [ate ___ after recovery / declined food]. Sulfonylurea or long-acting insulin on board [Y ___, recurrence risk explained / N]. {This line is what makes or breaks the RMA on a diabetic.}
 
@@ -388,7 +388,7 @@ Escalates to: Cardiac Arrest template (hypothermic arrest: say resuscitation con
 Exposure: ___ {environment, temp if known, duration, wet/dry, clothing}. Found by ___.
 
 {Heat, normal mental status:} Skin [elevated temp / normal], clothing loosened, [oral hydration / cold packs to palms, soles, neck, groin, axillae, skin kept wet].
-{Heat, AMS:} Elevated skin temp with GCS ___: active whole-body cooling initiated via ___ {in order of preference: ice/cold water immersion, TACO, cold dousing, cold-soaked towels + ice packs}, continued until mental status returned / continued through txp. {Transport delayed for cooling: say so and why, it's protocol.} NS [500 mL / child: ___ mL {med control}] bolus, repeated ___ {to 2 L, no pulmonary edema}.
+{Heat, AMS:} Elevated skin temp with GCS ___ (E___ V___ M___): active whole-body cooling initiated via ___ {in order of preference: ice/cold water immersion, TACO, cold dousing, cold-soaked towels + ice packs}, continued until mental status returned / continued through txp. {Transport delayed for cooling: say so and why, it's protocol.} NS [500 mL / child: ___ mL {med control}] bolus, repeated ___ {to 2 L, no pulmonary edema}.
 {Cold:} {If obtained:} Core/axillary temp ___. [Cold stressed: shivering, movement intact, not hypothermic / Mild: shivering, movement impaired / Moderate: ___ {decreased LOC, usually no longer shivering} / Severe: ___ {unconscious, not shivering}]. Wet clothing removed, passive rewarming ___, active rewarming with ___ to axilla, chest and back {moderate or worse: heat source, thin barrier, check skin often}, handled gently {rough handling → VF}. [Localized: part ___, [rewarmed with ___ / not field-rewarmed: refreezing risk], not rubbed].
 {Drowning:} Submersion ___ min in ___ {water type/temp}, [witnessed / unwitnessed], extricated by ___ at ___. [Breathing on our arrival / resuscitated by ___]. L/S ___, SpO2 ___, ETCO2 ___. [C-spine per criteria: ___]. {Every symptomatic submersion gets transport advised: delayed pulmonary edema named in the RMA risk line if pt refuses.}
 Pt reassessed: GCS ___, temp trend ___, L/S ___.
@@ -757,3 +757,7 @@ No DOC data change and no version bump.
 **v0.19 — 2026-12-23.** Third adenosine dose. Asked for by A. Vergo, 2026-12-23: "There is a 3rd dose, 12mg adenosine if the 6 & 12 does not work."
 - Cardiac 2b, stable regular narrow complex: a third dose, 12 mg, with its own result. It prints only if given.
 - v26.3 gives 6 mg, then 12 mg, on standing order. "Additional Adenosine" is a medical control option, so the sentence names the ordering physician.
+
+**v0.20 — 2026-12-23.** GCS components. Ruling by A. Vergo, 2026-12-23: "First GCS only."
+- The first GCS in Tox (vitals), Metabolic (hypoglycemia, AMS) and Environmental (heat, AMS) is entered as E, V and M, and the total adds itself up, as Neuro and both Trauma blocks already do.
+- Rechecks and before/after scores stay one typed number.
