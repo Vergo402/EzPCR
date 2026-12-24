@@ -34,6 +34,8 @@ the same PR.
   `renderUnit` → `unitWrap` + `lineRow` (+ `twinChip`) → `lineFields` / `partFields`
   (each entry carries `depth`) → `fieldNode` / `sumFieldNode`. Edits: `setValue`,
   `onFormEdit` (value edit), `structuralEdit` (full rerender).
+- Undo: every save runs `noteStep`, which files the chart as it was (`chartText`) if it changed; `takeStep` puts one back. Draft state that is not charting goes in `NOT_STEPS`. Memory only, and `forgetSteps` on New call: a chart must never outlive its call. A text edit sets `ui.typing` first, so a burst of typing is one step.
+- Letters at a row of choices: `typeLetter` (match → highlight, one-letter option → pick, no match → `typeOther`). `keysFor` words each control's key hint; `placeHint` puts it on the row or in the status bar. `fitPage` measures the bars into `--bar-h`, `--hint-h`, `--foot-h`, `--strip-h`.
 - Draft state: `values`, `forks`, `esc`, `attested`, `naSections`, `disposition`,
   `hidden`, `showAnyway`, `catOwner` (the box the category brought in), `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only), `copiedText` / `uncopied` (`noteCopyState`; decide the close-tab warning). Indexes: `LINE_INDEX`,
   `TWIN_OF` (from `DOC.meta.twins`), `FORK_PARENT`, `PART_INDEX`.
@@ -51,6 +53,7 @@ the same PR.
   or `{pre, post}`, the exact words that go). A new or reworded sentence needs each of its
   fields deleted once to check. An esc line's `normalAlt:{when, parts}` is a second not-fired
   wording, used while line `when` is charted.
+- Answers that disagree: `noteChecks` (after `assembleOnce`) → `noteCheck` adds a `kind:"check"` open item with `at` (the row) and `say` (the words); `paintFlags` writes it, `checkBits` words Copy. Clashing picks on one line are data: `DOC.meta.conflicts`; an option's `not` lists the picks it takes off. `twinDiffers` compares hidden twins by cue (`q`) or `carry`. Flag, never change an answer.
 - Directions to the medic ("see ___ block", "switch to ___") never print in the narrative.
 
 ## Verifying a change
