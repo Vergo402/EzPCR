@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.38
+# PCR Narrative Standard, Draft v0.39
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -453,10 +453,10 @@ Escalates to: Neuro/Seizure for the seizure mechanics; OB Hemorrhagic Shock line
 G___ P___, ___ wks by [dates / ultrasound / pt report], prenatal care [Y / N]. Complications this pregnancy ___ {HTN, gestational diabetes mellitus, previa, multiples}. {>20 wks: pt positioned left lateral recumbent / uterus manually displaced leftward.}
 Presenting: ___ {contractions q___ min x ___ sec since ___, rupture of membranes at ___ [clear / meconium], bleeding ___, urge to push [Y/N], fetal movement ___}. {24-37 wks, preterm labor: NS 500 mL bolus. Mag 4 g in 100 mL over 20 min is by med control.}
 {Pre-eclampsia screen, >20 wks to 6 wks postpartum:} BP ___ [≥160/110 / 140-159 or 90-109 with: severe headache / visual changes / RUQ or epigastric pain / none]. [Screen negative / PRE-ECLAMPSIA: mag 4 g in 100 mL IV over 20 min started] {Seizing:} Eclampsia: seizure treated, mag given as documented.
-{Delivery imminent: Baby crying with pulse >100: wait at least 1 min to clamp the cord, then baby on mother's bare chest. Not breathing well or pulse <100: stimulate, clear airway, BVM 40-60/min, room air first. Pulse <60: compressions 3:1.} Crowning noted. Delivery: [vertex / ___], nuchal cord [none / reduced x___], infant [suctioned as needed / stimulated], APGAR ___ at 1 min, ___ at 5 min. Cord clamped and cut. Placenta [delivered, transported / undelivered].
+{Delivery imminent: Baby crying with pulse >100: wait at least 1 min to clamp the cord, then baby on mother's bare chest. Not breathing well or pulse <100: stimulate, clear airway, BVM 40-60/min, room air first. Pulse <60: compressions 3:1.} Crowning noted. Delivery: [vertex / ___], nuchal cord [none / reduced x___], newborn [suctioned as needed / stimulated], APGAR ___ at 1 min, ___ at 5 min. Cord clamped and cut. Placenta [delivered, transported / undelivered].
 {Postpartum hemorrhage: more than 1 L, up to 24 h after delivery.} estimated blood loss ___, [firm fundus after massage / boggy]. Fundal massage performed. {Per OB Hemorrhagic Shock protocol:} NS bolus ___ {500 mL if SBP <100 or MAP <65} mL(, repeated ___ {to 2 L total, goal SBP ≥100 or MAP ≥65})(, L/S ___ {stop fluids if not clear}). Oxytocin not carried; med control contacted for ___ / TXA [1 g in 100 mL over 10 min / 1 g in 100 mL over 10 min, second 1 g for bleeding continued after 30 min] {standing order if carried and trained: signs of shock, SBP <100, MAP <65}. SBP ___ to ___.
-Two patients documented from delivery forward: [infant assessment in linked PCR ___ / infant care transferred to ___]. {The infant's own chart starts with the dispatch details and no OB block, which is the mother's. Its age, sex, and how it was found are blank. Newborn charts are numbered.}
-**Escalation line:** [Uncomplicated, mother and infant stable / Pre-eclampsia treated as above, BP ___ on reassessment / Postpartum hemorrhage: interventions above, hospital notified of unstable OB]. Destination [ED / L&D-capable ___ per ___].
+Two patients documented from delivery forward: [newborn assessment in linked PCR ___ / newborn care transferred to ___]. {The newborn's own chart starts with the dispatch details and no OB block, which is the mother's. Its age, sex, and how it was found are blank. Newborn charts are numbered.}
+**Escalation line:** [Uncomplicated, mother and newborn stable / Pre-eclampsia treated as above, BP ___ on reassessment / Postpartum hemorrhage: interventions above, hospital notified of unstable OB]. Destination [ED / L&D-capable ___ per ___].
 
 ---
 
@@ -686,7 +686,7 @@ Released by ___. Demobilized, returned to service.
 **OB BLOCK (§17)**
 - *Pre-eclampsia screen:* BP ___ [≥160/110 / 140-159 or 90-109 with: [severe headache / visual changes / RUQ or epigastric pain / none] {any that apply}]. [Screen negative / Screen positive for pre-eclampsia, ALS requested](. Eclampsia: pt seizing, ALS requested).
 - *Postpartum hemorrhage:* Estimated blood loss ___, [firm fundus after massage / boggy]. Fundal massage performed.( Med control contacted for ___.) SBP ___ to ___.
-- *Escalation line:* Not fired: Uncomplicated, mother and infant stable. Destination [ED / L&D-capable ___ per ___]. Fired: [Postpartum hemorrhage: interventions above, hospital notified of unstable OB / Pre-eclampsia suspected, BP ___ on reassessment]. Destination [ED / L&D-capable ___ per ___].
+- *Escalation line:* Not fired: Uncomplicated, mother and newborn stable. Destination [ED / L&D-capable ___ per ___]. Fired: [Postpartum hemorrhage: interventions above, hospital notified of unstable OB / Pre-eclampsia suspected, BP ___ on reassessment]. Destination [ED / L&D-capable ___ per ___].
 - Same sentence, EMT note: *Presenting:* paramedic note left off.
 
 **POLICE ASSIST BLOCK (§18)**
@@ -1079,3 +1079,8 @@ No DOC data change and no version bump.
 - The × buttons and the open count have a 24 px click area.
 - The version tag is at the right of the key-hint strip, and is hidden under 860 px wide. With a second chart open the top bar holds one row at 1440 px. Under 1280 px the level switch and New call are beside the name.
 - From 1100 px wide the bars and the page have the same side margin.
+
+**v0.39 — 2026-12-25.** In OB, "infant" is now "newborn", at both levels. A newborn is a baby from birth to 28 days. Ruling by A. Vergo, 2026-12-25.
+- Printed: the delivery sentence, the two-patient sentence, and "mother and newborn stable". The cues and note for them match.
+- The button reads "Start newborn narrative", and its charts are "Newborn 1", "Newborn 2".
+- The choking choice stays "infant <1 yo", which is an age group up to one year. The Dispatch age note stays too.
