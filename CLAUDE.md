@@ -35,6 +35,7 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
   (each entry carries `depth`) → `fieldNode` / `sumFieldNode`. Edits: `setValue`,
   `onFormEdit` (value edit), `structuralEdit` (full rerender).
 - Undo: every save runs `noteStep`, which files the chart as it was (`chartText`) if it changed; `takeStep` puts one back. Draft state that is not charting goes in `NOT_STEPS`. Memory only, and `forgetSteps` on New call: a chart must never outlive its call. A text edit sets `ui.typing` first, so a burst of typing is one step.
+- Return: `acceptField` → `advanceFrom` goes to the next unanswered question (`ws-idle` too); ⌘Return passes `toOpen` and stops only at open items. After it wraps, `ui.lap` keeps it to open items.
 - Letters at a row of choices: `typeLetter` (match → highlight, one-letter option → pick, no match → `typeOther`). `keysFor` words each control's key hint; `placeHint` puts it on the row or in the status bar. `fitPage` measures the bars into `--bar-h`, `--hint-h`, `--foot-h`, `--strip-h`.
 - Draft state: `values`, `forks`, `esc`, `attested`, `naSections`, `disposition`,
   `hidden`, `showAnyway`, `catOwner` (the box the category brought in), `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only), `copiedText` / `uncopied` (`noteCopyState`; decide the close-tab warning). Indexes: `LINE_INDEX`,
