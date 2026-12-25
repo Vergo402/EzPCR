@@ -460,6 +460,9 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 .modal-title { font-size: var(--fs-read); font-weight: 500; color: var(--ink); margin-bottom: 8px; }
 .modal-body { font-size: var(--fs-text); color: var(--text-dim); margin-bottom: 18px; line-height: 1.5; }
 .modal-body p { margin: 0 0 6px; }
+.modal-list { max-height: 45vh; overflow-y: auto; margin-bottom: 10px; }
+.modal-change { border-top: 1px solid var(--border); padding: 8px 0; }
+.modal-new { color: var(--ink); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .modal-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 500; }
 .modal-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -1483,6 +1486,8 @@ function defaultFor(id, d) {
   d = d || draft();
   // An adult drug is never proposed on a child's chart.
   if (id === "card_wide_stable_drug" && isPediatric(d)) return null;
+  // Another answer was charted, and the level switch set it aside: a normal is not the new one.
+  if (d.parked && d.parked[id]) return null;
   if (DEFAULTS_FN[id]) return DEFAULTS_FN[id](d);
   const v = DEFAULTS[id];
   return v === undefined ? null : v;
@@ -1662,6 +1667,8 @@ function makeDraft(label, unit, level) {
     id: uid(), label: label || "Call", unit: unit || "35M1", category: "",
     level: level || "medic",         // who is charting: "medic" or "emt" (see chart level)
     parked: {},                      // picks the current level cannot make, kept for a switch back
+    reworded: {},                    // accepted sentences a level switch rewrote, by line, until accepted again
+    doses: {},                       // each charted dose and whether the pt was an adult then (see noteDoses)
     escKept: {},                     // fired escalations whose box left, kept for its return
     blockIds: [],
     subs: {}, values: {}, forks: {}, esc: {},
@@ -1809,6 +1816,7 @@ function isMinor(d) {
    is nothing to pick. A child's dose already picked stays until the medic clears it, so
    correcting the age never deletes something charted. */
 const AGE_SLOTS = [];
+const DOSE_IDS = Object.create(null);     // each dose with a child's version or limit: its full option list, or true for a blank
 
 /* ---- chart level ----
    One DOC serves both levels. `level:"medic"` or `level:"emt"` on a line, option,
@@ -1867,6 +1875,7 @@ function syncLevel(d) {
 /** Put a draft on a level: picks the new level cannot make are parked, ones it can come back. */
 function setLevel(d, level) {
   d.level = level;
+  d.reworded = {};                         // back to the wording that was accepted; pickLevel asks about the rest
   AGE_SLOTS.forEach(function (s) {
     if (!s.choice || !s.all.some(function (o) { return o.level; })) return;
     const id = s.choice.id, multi = !!s.choice.multi;
@@ -1886,13 +1895,16 @@ function setLevel(d, level) {
     if (parked.length) d.parked[id] = parked; else delete d.parked[id];
   });
 }
-/** The sentences now in the narrative that the other level would not print, by label. */
-function lostAtLevel(level) {
+/** What a switch to `level` does to the accepted sentences: the labels of those that leave,
+ *  and the old and new text of those that say something else there. */
+function levelChanges(level) {
   const d = draft();
   const printed = function (on) {
     const kept = Object.create(null);
     assemble(on).sections.forEach(function (s) {
-      s.lines.forEach(function (l) { if (!l.proposed) kept[l.lineId] = true; });
+      s.lines.forEach(function (l) {
+        if (!l.proposed) kept[l.lineId] = (kept[l.lineId] ? kept[l.lineId] + " " : "") + blankText(l.raw);
+      });
     });
     return kept;
   };
@@ -1901,27 +1913,61 @@ function lostAtLevel(level) {
   state.drafts[state.activeDraft] = JSON.parse(JSON.stringify(d));      // try it on a copy
   setLevel(draft(), level);
   const after = printed(context());
-  const parked = Object.keys(draft().parked);
   state.drafts[state.activeDraft] = live;
   context();                                                            // DOC back to this level
-  return Object.keys(before).filter(function (id) {
-    if (!after[id]) return true;
-    const bag = new Set();
-    collectFieldIds(LINE_INDEX[id].line, bag);
-    return parked.some(function (f) { return bag.has(f) && nonEmpty(d.values[f]); });
-  }).map(function (id) { return LINE_INDEX[id].line.label || id; });
+  const ids = Object.keys(before);
+  return {
+    lost: ids.filter(function (id) { return !after[id]; })
+      .map(function (id) { return LINE_INDEX[id].line.label || id; }),
+    reworded: ids.filter(function (id) { return after[id] && after[id] !== before[id]; })
+      .map(function (id) { return { id: id, from: before[id], to: after[id] }; })
+  };
 }
 function pickLevel(level) {
   if (draft().level === level) return;
-  const go = function () { setLevel(draft(), level); structuralEdit(); };
-  const lost = lostAtLevel(level);
-  if (!lost.length) { go(); return; }
+  const c = levelChanges(level), n = c.reworded.length, name = LEVELS[level];
+  const go = function () {
+    setLevel(draft(), level);
+    c.reworded.forEach(function (r) { draft().reworded[r.id] = true; });
+    structuralEdit();
+  };
+  if (!n && !c.lost.length) { go(); return; }
+  const body = el("div");
+  if (n) {
+    body.appendChild(el("p", null, n === 1 ? "1 sentence gets " + name + " wording. It waits for your Return again."
+      : n + " sentences get " + name + " wording. Each waits for your Return again."));
+    const list = el("div", "modal-list");
+    list.tabIndex = 0;
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", "Reworded sentences");
+    c.reworded.forEach(function (r) {
+      const item = el("div", "modal-change");
+      item.appendChild(el("div", null, r.from));
+      item.appendChild(el("div", "modal-new", "→ " + r.to));
+      list.appendChild(item);
+    });
+    body.appendChild(list);
+  }
+  body.appendChild(el("p", null, (c.lost.length ? "Leaves the narrative: " + c.lost.join("; ") + ". " : "") +
+    "Nothing is erased: switch back and it all returns."));
   openModal({
-    title: "Switch to " + LEVELS[level] + "?",
-    body: "Not on the " + LEVELS[level] + " sheet: " + lost.join("; ") +
-      ". These leave the narrative, in full or in part. Nothing is erased: switch back and they return.",
+    title: "Switch to " + name + "?",
+    bodyNode: body,
     actions: [{ label: "Cancel", cls: "quiet" }, { label: "Switch", cls: "primary", onClick: go }]
   });
+}
+/** The field a reworded sentence is accepted at: its first one still on the sheet. */
+function wordingField(line, ctx) {
+  return lineFields(line, ctx).find(function (f) { return f.type !== "sum" && !fieldHidden(line.id, f.id, ctx.d); });
+}
+/** Accept the sentence's new wording, if `f` is where that is asked. @returns {boolean} */
+function takeWording(f) {
+  const d = draft();
+  if (!d.reworded[f.line.id]) return false;
+  const at = wordingField(f.line, context());
+  if (!at || at.id !== f.id) return false;
+  delete d.reworded[f.line.id];
+  return true;
 }
 
 function indexAgeChoices() {
@@ -1929,6 +1975,11 @@ function indexAgeChoices() {
     if (o[childKey]) AGE_SLOTS.push({ hintOf: o, key: key, adult: o[key], child: o[childKey] });
   };
   const walk = function (parts) {
+    (parts || []).forEach(function (p) {
+      const kids = p.c && p.c.some(function (o) { return o.child; });
+      if (p.c && (kids || p.childHint)) DOSE_IDS[p.id] = p.c;
+      else if (p.f && p.childHint) DOSE_IDS[p.f] = true;
+    });
     const src = (parts || []).slice();
     let varies = false;
     src.forEach(function (p) {
@@ -1949,6 +2000,9 @@ function indexAgeChoices() {
     const line = LINE_INDEX[id].line;
     hinted(line, "note", "childNote");
     [line, line.emt || {}].forEach(function (b) {
+      // a limit written as the line's note is for its first blank
+      const amount = /\/kg/.test(b.childNote || "") && (b.given || b.parts || []).find(function (p) { return p.f; });
+      if (amount) DOSE_IDS[amount.f] = true;
       [b.parts, b.given, b.withheld, b.normal, b.fired].forEach(function (p) { walk(p); });
     });
     if (line.kind === "fork" && (line.options || []).some(function (o) { return o.child; })) {
@@ -2029,7 +2083,7 @@ function lineTouched(line, d) {
  *  answer: "+ label" attests the line, and that is what makes it print. One that is
  *  on the sheet without being added is a proposal, attested by Return (fixedControl). */
 function literalAdded(line, d) {
-  return !!(line.opt || line.cond) && !!(d.attested || {})[line.id] && lineFieldless(line);
+  return !!(line.opt || line.cond) && !!(d.attested || {})[line.id] && line.kind === "std";
 }
 /** "+ label": open the line's blanks, or put a sentence that has none on the chart. */
 function addOptional(line) {
@@ -2117,7 +2171,9 @@ function lineAccepted(line, d) {
   if (rec && rec.ownerType === "disposition") return true;
   if (line.kind === "tri") return triSettled(line.id);
   if (line.kind === "esc") return escSettled(line.id);
-  return lineFieldless(line) && attested(line.id);
+  // Only a sentence with no blanks is attested. A child's age or the other level can give it
+  // one: it stays on the chart and asks.
+  return line.kind !== "fork" && attested(line.id);
 }
 
 /* ============================ ASSEMBLY (authoritative) ============================ */
@@ -2604,7 +2660,7 @@ function renderLine(line, ctx, sectionId, sectionName, missing) {
     ctx.claimPass = false;
     const printed = renderLine(line, ctx, sectionId, sectionName, []);
     ctx.claimPass = true;
-    return [{ lineId: line.id, claims: printed.some(function (r) { return !r.proposed; }) }];
+    return [{ lineId: line.id, claims: printed.some(function (r) { return !r.proposed || r.reworded; }) }];
   }
   if (!eligible) return [];
   // A twin already stated earlier in the narrative emits nothing AND asks nothing —
@@ -2655,8 +2711,16 @@ function renderLine(line, ctx, sectionId, sectionName, missing) {
     raw = renderParts(fired ? line.fired : escNormal(line, ctx.d), c, "wording");
   }
   if (stripSentinels(raw).trim() === "") return [];
-  return commit([{ lineId: line.id, raw: raw, withheld: withheld, proposed: proposed,
-                   fired: line.kind === "esc" && ctx.d.esc[line.id] === "fired",
+  // A level switch rewrote an accepted sentence: a proposal again, until Return accepts it.
+  const asks = !proposed && ctx.d.reworded[line.id] && wordingField(line, ctx);
+  if (asks) {
+    noteLineLevel(missing, line, sectionId, sectionName, asks.id, "new wording", "proposed");
+    missing[missing.length - 1].say = "Reworded for " + LEVELS[ctx.d.level] + ". Read it, then Return accepts it.";
+    missing[missing.length - 1].at = asks.id;
+    proposed = true;
+  }
+  return commit([{ lineId: line.id, raw: raw, withheld: withheld, proposed: proposed, reworded: !!asks,
+                   fired: !asks && line.kind === "esc" && ctx.d.esc[line.id] === "fired",
                    para: paraOf(sectionId, line.id) }]);
 }
 
@@ -2865,6 +2929,18 @@ function noteChecks(asm, ctx) {
         "The age is " + typed + ". Use the under-18 RMA unless pt is emancipated.");
     }
   }
+  noteDoses(d);
+  if (isPediatric(d)) Object.keys(printed).forEach(function (id) {
+    const rec = LINE_INDEX[id];
+    if (!rec) return;
+    lineFields(rec.line, ctx).forEach(function (f) {
+      const dose = d.doses[f.id];
+      if (!dose || !dose.adult || !shows(id, f.id) || !adultDose(f, d)) return;
+      noteCheck(asm.missing, rec.line, "__dose__" + f.id, f.id, "adult dose on a child",
+        "Charted as an adult dose, but pt is " + String(d.values[COND_IDS.ageField]).trim() + (age.unit ? "" : " yo") +
+        ". Change it, or press Return here to keep it.");
+    });
+  });
   if (d.disposition === "cancelled" && ctx.collapse && !ctx.doaActive && care.length) {
     noteCheck(asm.missing, DISPO_LINE, "__cancelled__", "__dispo__", "cancelled, but care is charted",
       ownerNames(care) + " still prints. Tick \u201cpt contact made\u201d, or take the block off.");
@@ -2888,6 +2964,31 @@ function noteChecks(asm, ctx) {
     noteCheck(asm.missing, line, "__twice__", lineFields(line, ctx)[0].id, (line.label || t.id) + ": prints twice",
       "Also prints in " + twinOwnerName(t.by) + (x ? " with a different answer (" + x.here + " there, " + x.there + " here)" : "") +
       ". Same event? Keep one. Two events? Leave both.");
+  });
+}
+/** Remember, for each dose with a child's version or limit, whether the pt was an adult when it
+ *  was charted. Only a new answer is stamped, so an age typed one digit at a time, or put
+ *  right later, never changes what is remembered. */
+function noteDoses(d) {
+  const adult = !isPediatric(d);
+  Object.keys(DOSE_IDS).forEach(function (id) {
+    const v = d.values[id], was = d.doses[id];
+    if (!nonEmpty(v)) { if (!d.parked[id]) delete d.doses[id]; return; }      // a parked pick comes back as it was
+    if (!was || String(was.v) !== String(v)) d.doses[id] = { v: v, adult: adult };
+  });
+}
+/** Is this answer an amount for an adult? A typed one is, if it was charted for one. A picked
+ *  one is if it names a fixed amount, unless the child's dose is for an age below this pt's. */
+function adultDose(f, d) {
+  const picked = [].concat(d.values[f.id] || []);
+  if (f.type === "text") return /\d/.test(picked[0]);
+  const all = DOSE_IDS[f.id];
+  const under = all.map(function (o) { return o.child && /<(\d+) yo/.exec(o.label); }).filter(Boolean)[0];
+  if (under && ageParsed(d).years >= +under[1]) return false;
+  return all.some(function (o) {
+    if (o.child || picked.indexOf(optLabel(o)) < 0) return false;
+    const words = optLabel(o) + " " + (o.parts || []).filter(function (p) { return typeof p === "string"; }).join(" ");
+    return /\d\s*(mg|mcg|g|mEq|mL|J)\b/.test(words);
   });
 }
 function ownerNames(ids) {
@@ -4260,6 +4361,7 @@ function fieldSummary(n, f, st) {
 /** A settled structural decision keeps its clinical colour in the summary: a fired
  *  escalation must never read like an ordinary confirmed value. */
 function fieldTone(f) {
+  if (fieldState(f) === "proposed") return "";              // reworded, not accepted yet
   if (f.type === "esc") return draft().esc[f.line.id] === "fired" ? " tone-fired" : "";
   if (f.type === "tri" && triSettled(f.line.id)) {
     const m = triMode(f.line.id);
@@ -4637,11 +4739,12 @@ function optionRow(n, box, list, multi, pick, name) {
     b.setAttribute("role", multi ? "checkbox" : "radio");
     b.setAttribute("aria-checked", o.on ? "true" : "false");
     if (o.prop && !o.on) b.setAttribute("aria-description", "proposed");
-    b.addEventListener("click", function () { pick(o.v); });
+    b.addEventListener("click", function () { n._pick(o.v); });
     grp.appendChild(b);
   });
   box.appendChild(grp);
-  n._opts = grp; n._multi = multi; n._pick = pick;
+  n._opts = grp; n._multi = multi;
+  n._pick = function (v) { takeWording(n._f); pick(v); };
   let hl = list.findIndex(function (o) { return o.on; });
   if (hl < 0) hl = list.findIndex(function (o) { return o.prop; });
   setHighlight(n, hl);
@@ -5088,6 +5191,13 @@ function acceptField(n, toOpen) {
     advanceFrom(key, toOpen);
     return;
   }
+  const reworded = takeWording(f), dose = draft().doses[f.id];
+  if (dose && isPediatric(draft())) dose.adult = false;        // kept for a child (noteDoses)
+  if (reworded && f.type === "esc" && n._opts.children[n._hl].getAttribute("aria-checked") === "true") {
+    structuralEdit();                          // only the wording was asked: no second escalation card
+    advanceFrom(key, toOpen);
+    return;
+  }
   // a deleted answer the sentence turned out to need: Return puts it back
   if (nonEmpty(draft().values[f.id])) setHidden("field:" + key, false);
   if (f.type === "open") {
@@ -5097,10 +5207,9 @@ function acceptField(n, toOpen) {
   }
   const res = (n._accept ? n._accept() : null) || {};
   if (res.hold) return;                        // a modal owns the next step
+  if (res.rebuild || reworded) structuralEdit();
   // Nothing chosen and nothing proposed: Return moves on, and never picks.
-  if (res.skip) { advanceFrom(key, toOpen); return; }
-  if (res.rebuild) structuralEdit();
-  else { onFormEdit(); repaintField(key); placeHint(); }    // paintOpenStates skips the cursor's own field
+  else if (!res.skip) { onFormEdit(); repaintField(key); placeHint(); }    // paintOpenStates skips the cursor's own field
   advanceFrom(key, toOpen);
 }
 /** Next unanswered question after `key` (only the next open item with `toOpen`). Past the last
@@ -6170,7 +6279,8 @@ function restore() {
         showAnyway: d.showAnyway || {},  // drafts saved before twin dedupe existed
         folded: d.folded || {},          // drafts saved before folding existed
         // drafts saved before the EMT level existed are paramedic charts
-        level: d.level === "emt" ? "emt" : "medic", parked: d.parked || {}
+        level: d.level === "emt" ? "emt" : "medic", parked: d.parked || {},
+        reworded: d.reworded || {}, doses: d.doses || {}
       });
       // Migrate pre-owner-stack drafts: the old activeTemplate / activeAddendum pair
       // becomes the tail of the one owner stack, in that order.

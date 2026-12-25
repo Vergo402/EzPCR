@@ -333,7 +333,7 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Stale polish banner:** the polish strip (Withheld Amber on its wash) says the worksheet changed and carries a Re-sync button until the text is taken again.
 - **Preview pane:** Bright Leaf, 1px Rule Faint border, 8px corners, sticky; the narrative first, then the head strip — draft chip, mono counter, open badge, Polish, and Copy — at the pane's foot on Cream Page under a hairline: read, then copy. The character warning and the Polish banner sit between the text and the foot. Until something is accepted the narrative area holds one italic Placeholder Grey line, "The narrative builds here as you accept fields."
 - **Popups:** Bright Leaf, Rule Faint border, 8px corners, popup shadow, 6px padding; rows are 7px 10px with 5px corners and an Erase Tint hover; group heads are 12px uppercase. The two add menus open on a "type to find" blank (name or call type); the row Return would take wears the hover tint, and a block already on the chart is tagged "added" in 12px Pencil Grey.
-- **Modal:** Bright Leaf card on the warm scrim, 8px corners, 20px padding, max 440px, modal shadow; 16px/500 title, 13px Pencil Grey body, actions right-aligned.
+- **Modal:** Bright Leaf card on the warm scrim, 8px corners, 20px padding, max 440px, modal shadow; 16px/500 title, 13px Pencil Grey body, actions right-aligned. A list of reworded sentences sits between hairlines, old in Pencil Grey over new in Pencil Ink, and scrolls past 45% of the window height.
 - **Worksheet row:** transparent until hovered (Erase Tint) or focused (Pen Wash, one 2px Pen Blue frame, focused-row shadow); an N/A section's rows turn Placeholder Grey rather than fading.
 
 ### Inputs / Fields
@@ -364,7 +364,7 @@ The finished text, in serif at 16px on a 1.65 leading, max 75ch, padded 24px 28p
 A sentence already stated earlier in the chart leaves its box entirely; what remains is a 13px Pencil Grey footer naming the winner once and offering each suppressed sentence back as an ordinary chip.
 
 ### Disagreement Flag
-Two answers that cannot both be right get one sentence under the row, 12px Fired Red (the same row note a needed blank uses), aligned with the value column and visible whether or not the row is focused. It counts as an open item. It never appears on a blank while that blank is being typed into. An empty "other" unit in the top bar gets a Fired Red underline.
+Two answers that cannot both be right get one sentence under the row, 12px Fired Red (the same row note a needed blank uses), aligned with the value column and visible whether or not the row is focused. It counts as an open item. The same note marks a sentence the level switch reworded (its row and its preview sentence go back to the grey italic of a proposal) and an adult dose on a child's chart. It never appears on a blank while that blank is being typed into. An empty "other" unit in the top bar gets a Fired Red underline.
 
 ### Chart Tabs
 With more than one chart, each tab after the first is followed by its own 24px × in Pencil Grey, red on hover, which asks before it erases that chart.
