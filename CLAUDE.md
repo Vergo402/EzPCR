@@ -29,7 +29,7 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
   `lineAccepted`) → `renderParts` / `renderFill` / `renderChoice` / `renderSum` /
   `renderAox`. `paragraphs()` buckets rows by `paraLayout(ctx)` (tokens `p1..p4`,
   `owner:<id>`, and `sec:<id>` for a shell section moved off on its own). Open items: `noteMissing` / `noteLineLevel` → `buildOpenIndex` →
-  `openCounts` → `paintCopyLabel` / `doCopy`.
+  `openCounts` → `paintCopyLabel` / `doCopy`. `askCopy` puts Copy's question over the counts and holds the button's width: nothing in the foot may move while Copy asks.
 - Worksheet: `renderWorksheet` → `shellSection` / `ownerBox` / `dispositionSection` →
   `renderUnit` → `unitWrap` + `lineRow` (+ `twinChip`) → `lineFields` / `partFields`
   (each entry carries `depth`) → `fieldNode` / `sumFieldNode`. Edits: `setValue`,
