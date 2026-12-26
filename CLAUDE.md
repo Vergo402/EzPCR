@@ -1,7 +1,7 @@
 # EzPCR — working conventions
 
 Single-file offline tool: `PCR Narrative Builder v1.html` assembles a PCR narrative from a
-keyboard-driven worksheet for paste into emsCharts. `index.html` only redirects to it.
+worksheet (keyboard on the Mac, touch on a phone or tablet) for paste into emsCharts. `index.html` only redirects to it.
 Design context: `PRODUCT.md` (product truth) and `DESIGN.md` (short map of the incumbent visual
 system) are read by `/impeccable`; the full design text is `.impeccable/design-full.md`. A
 `<style>` change that moves a token or rule updates both design files in the same PR.
@@ -20,8 +20,12 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
 
 ## Hard runtime rules
 - No `localStorage` (sessionStorage drafts only), no network calls, no PHI persistence,
-  light mode only, Firefox + Chrome on Alex's own Mac (no rig laptop). `grep -c localStorage` must stay 0.
+  light mode only, Firefox + Chrome on Alex's own Mac (no rig laptop), and a phone or tablet. `grep -c localStorage` must stay 0.
 - ES5-style JS matching the file; keep everything in the single HTML file.
+
+- Phone and tablet (ruling 2026-12-26, layout not built yet): the rules are in `.impeccable/design-full.md`,
+  "Touch: phone and tablet". Same file, DOC and narrative text; the Mac layout must not change. Detect it by touch
+  (`pointer: coarse`), not by width alone: half a Mac window is 640px wide too.
 
 ## Engine map (names, not line numbers)
 - Assembly: `assemble` (claim pass: `claimRows` → `twinSuppression`; a line claims only while it prints; a copy is hidden only when another that prints states every answer in it, `twinStates`, matched by cue, so twins that ask one question need the same `q`; copies that each hold more both print and `noteChecks` asks; `onFormEdit` holds the row of a blank being typed into until `focusFieldNode` moves the cursor) → `assembleOnce` → `renderSection`
@@ -66,6 +70,8 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
   worktrees are reachable at `/.claude/worktrees/<name>/PCR%20Narrative%20Builder%20v1.html`.
 - Drive state from the console: mutate `state.drafts[state.activeDraft].values`, call
   `structuralEdit()`, read the preview and `lastAsm` (`.suppressed`, `.missing`).
+- A touch change is checked with touch at 390px (phone), 820px and 1180px (tablet upright and sideways), and the Mac layouts at 1440, 1100 and 640px
+  are checked for no change.
 - Syntax: extract the last `<script>` block and `node --check` it. A vm + DOM-stub harness
   loading the script with `el()` stubbed is the pattern for byte-identity assertions.
 

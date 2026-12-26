@@ -11,13 +11,14 @@ web
 One user: Alex Vergo, paramedic at Cortlandt-Peekskill Regional Paramedic Services
 (CPRPS, 35M units). He writes the narrative after the call, back in quarters at the
 station, on his own Mac (Firefox and Chrome), with patient handoff already done. No rig
-laptop is used. Wording and defaults are Alex's own rulings. From v0.22 the same page also
+laptop is used. A phone and a tablet are supported screens too (ruling 2026-12-26); their touch
+layout is not built yet. Wording and defaults are Alex's own rulings. From v0.22 the same page also
 charts at the EMT level, picked with a switch at the top; which EMTs will use it is not settled.
 
 ## Product Purpose
 
 `PCR Narrative Builder v1.html` assembles the HPI narrative of a patient care report from a
-keyboard-driven worksheet, for paste into Zoll emsCharts. It exists because emsCharts'
+worksheet, driven by keyboard on the Mac and by touch on a phone or tablet, for paste into Zoll emsCharts. It exists because emsCharts'
 free-text HPI field gives no structure, truncates silently at 4,000 characters, and
 tempts restating values that already live in the activity log.
 
@@ -70,6 +71,11 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
 - The browser asks before the page closes while a chart is not copied.
 - Drafts persist in `sessionStorage` only. No `localStorage`, no network calls, no PHI
   persistence, light mode only, single HTML file, ES5-style JavaScript.
+- Phone and tablet: the same single HTML file, the same DOC and the same narrative text. Touch changes
+  layout and controls only, and the Mac layout does not change for it. The storage, network and
+  PHI rules above hold there too, so a chart does not move between devices.
+- Undecided for touch: which phone, tablet and browser, how the file opens there, and whether the
+  paste into emsCharts happens on that device.
 - Terminology: block, template, shell, disposition, twin, open item, escalation, stack.
   Canonical abbreviations: NYS-LAMS, Hx, A&Ox, DNR/MOLST, NYP-HVHC; 26 others are spelled
   out per the 2026-09-03 ruling.
@@ -101,6 +107,6 @@ own: terse clinical prose, third person, "Pt", unit "35M___". The worksheet's ow
 
 ## Accessibility & Inclusion
 
-Keyboard-first operation is a product requirement (the worksheet is driven without the
-mouse). No other product-specific requirement was established; the user is one person
+Keyboard-first operation is a product requirement on the Mac (the worksheet is driven without
+the mouse). On a phone or tablet every action must work by touch alone, with no key and no hover; with a keyboard attached the Mac keys still work. No other product-specific requirement was established; the user is one person
 with no stated assistive needs.
