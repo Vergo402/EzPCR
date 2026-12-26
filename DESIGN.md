@@ -201,6 +201,7 @@ Rules:
 - The Settled Tone Rule. Green, amber, and red appear only on a decision the medic has made (given / withheld / fired) or on a gate the medic must clear (open items, the cap). The one exception is Given Green Wash on the suggestion in the cursor's row, with the Return hint that takes it.
 - The Red Interrupt Rule. Outside the clinical tones, red is reserved for New call and the open items that gate Copy.
 - The Fired Sentence Rule. A fired escalation's sentence in the preview is red text at weight 500, with no wash and no underline, because a red wash in the narrative means a blank.
+- The Same Notebook Rule. The phone is the same tool on a smaller page: only the layout and the size of the controls change, and the Mac layout never changes for it. The phone layout is not built yet; its rules are in the full file under "Phone".
 - The Two-Weight Rule. The sans has 400 and 500 and nothing heavier.
 - (+2 more)
 Elevation:
