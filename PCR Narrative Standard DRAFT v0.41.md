@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.40
+# PCR Narrative Standard, Draft v0.41
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -21,8 +21,9 @@ Conventions
 - Return accepts what is there to accept: an answer already given, or a proposal shown as one. Where nothing is proposed, Return picks nothing and moves on. It goes to the next question with no accepted answer, whether or not that question holds up Copy; the optional "+" buttons are left to Tab. ⌘Return goes to the next open item instead.
 - A deleted field takes its own words with it (its label, unit, and lead-in) and nothing charted beside it. Where the sentence would then say something different or stop making sense, the place stays as `___`, an open item, until the medic fills it or deletes the sentence.
 - Scored fields (GCS, NYS-LAMS) are entered as their components; the builder computes the total. Burn % BSA is typed as one number. In the sentence the total keeps the position the standard prints.
-- Two answers that cannot both be right are pointed out, never changed. The builder writes the disagreement under the row and Copy asks once. It checks: an age it cannot read, or may have read wrong ("18 mths" reads as 18 years), because the age also sets the child doses; an RMA type that does not fit the age; one treatment given in one block and withheld in another, or a hidden second copy of a sentence with a different pick or number; a pulse with a strength that is also non-palpable, or an absent pulse that is also palpable or has a rhythm; a cancelled call with no pt contact that still prints care; a refusal with A&Ox under 4; and a dose charted for an adult when the pt's age is now a child's. Return on the dose's row keeps it and clears the note.
+- Two answers that cannot both be right are pointed out, never changed. The builder writes the disagreement under the row and Copy asks once. It checks: an age it cannot read, or may have read wrong ("18 mths" reads as 18 years), because the age also sets the child doses; an RMA type that does not fit the age; one treatment given in one block and withheld in another, or a hidden second copy of a sentence with a different pick or number; a pulse with a strength that is also non-palpable, or an absent pulse that is also palpable or has a rhythm; a pt who is unresponsive, or responds only to pain, with any A&Ox; an unresponsive pt with "- LOC" or who gave the history; no breathing with clear lung sounds; a number outside its scale (pain 0 to 10, GCS 3 to 15, NYS-LAMS 0 to 6, APGAR 0 to 10, SpO2 0 to 100); "STEMI criteria not met on 12-lead" with no 12-lead charted (paramedic level); a cancelled call with no pt contact that still prints care; a refusal with A&Ox under 4; and a dose charted for an adult when the pt's age is now a child's. Return on the dose's row keeps it and clears the note.
 - A fixed sentence the medic accepted stays on the chart when the age becomes a child's and the dose in it no longer fits: that dose becomes `___`, an open item.
+- Under 2 years, and on a chart started with "Start newborn narrative" until its age says otherwise, nothing is proposed for A&Ox, for the pulse row (present, rhythm, site), or for who gave the history. The medic answers them, or deletes the field.
 - A signed or locked chart is not edited and not deleted. A correction is a late entry, made with the emsCharts addendum feature, that says what changed and why. The late entry carries its own date. It is never backdated.
 
 ---
@@ -97,7 +98,7 @@ Fentanyl ___ mcg {adult: 1-1.5 mcg/kg, max 200 mcg total} [IV / IM / IN] for pai
 {Hypotension only:} SBP ___, ___ {skin, mental status, cap refill}. ___ mL NS bolus, reassessed SBP ___.
 {Unstable or in pulmonary edema, after the bolus:} Norepi started at ___ {2 mcg/min, up to 20, to MAP >65 / SBP >100} mcg/min, titrated to ___ {final rate} mcg/min, MAP ___ to ___ / not indicated: ___.
 {If performed:} Serial 12-lead: [unchanged / other…].
-**Escalation line:** STEMI criteria [not met on 12-lead / MET on 12-lead.] {"not met on serial 12-leads" only when the Serial 12-lead sentence is charted}
+**Escalation line:** STEMI criteria [not met on 12-lead / MET on 12-lead.] {"not met on serial 12-leads" only when the Serial 12-lead sentence is charted. Accept "not met" only with a 12-lead charted.}
 
 ### 2b. Cardiac / Dysrhythmia
 Monitor: ___ {rhythm, rate, regularity, QRS width, P-wave relationship, block degree and type}. {Print and attach the strip that shows the diagnosis.}
@@ -1093,3 +1094,9 @@ No DOC data change and no version bump.
 - Level switch: an answer the new level does not have leaves an open blank with no default offered. Before, "BVM for RR 7" at the overdose airway was replaced by a proposed "self-maintained".
 - Child doses: a dose charted for an adult, on a pt whose age is then changed to a child's, gets a note under its row and Copy asks once. The dose is never changed. It covers every dose for which the sheet has a child's dose or limit. ASA and NTG have none, so they get no note.
 - Child doses: four cardiac arrest sentences (mag, NS bolus, hyperkalemia drugs, breaths per minute) left the narrative without notice when the age became a child's. They stay, with `___` for the child's dose.
+
+**v0.41 — 2026-12-25.** Builder: wrong facts that one Return could chart, and answers that cannot both be right. Rulings by A. Vergo, 2026-12-25, from the design critique (F26, F11, F10). No printed sentence changes.
+- Under 2 years, A&Ox, the pulse row (present, rhythm, site) and who gave the history start blank. Before, a few Returns on a newborn chart gave "regular radial pulse", "A&Ox4 (P, P, T, E)" and "Pt state". A chart from "Start newborn narrative" starts that way before its age is typed. The limit of 2 years is a ruling, not a protocol number.
+- New disagreements get a note under the row, and Copy asks once: Unresponsive or Pain with any A&Ox; Unresponsive with "- LOC"; Unresponsive with history from the pt; not breathing with clear lung sounds. The builder never changes an answer.
+- A pain score, GCS, NYS-LAMS, APGAR or SpO2 outside its scale gets a note too. Only the first number in the blank is read.
+- The STEMI escalation row shows the sentence it prints. "Not met on 12-lead" with no 12-lead charted gets a note. A charted 12-lead or serial 12-lead clears it; an R-sided one alone does not. The EMT sentence names no 12-lead, so it has no such check.

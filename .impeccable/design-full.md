@@ -364,7 +364,7 @@ The finished text, in serif at 16px on a 1.65 leading, max 75ch, padded 24px 28p
 A sentence already stated earlier in the chart leaves its box entirely; what remains is a 13px Pencil Grey footer naming the winner once and offering each suppressed sentence back as an ordinary chip.
 
 ### Disagreement Flag
-Two answers that cannot both be right get one sentence under the row, 12px Fired Red (the same row note a needed blank uses), aligned with the value column and visible whether or not the row is focused. It counts as an open item. The same note marks a sentence the level switch reworded (its row and its preview sentence go back to the grey italic of a proposal) and an adult dose on a child's chart. It never appears on a blank while that blank is being typed into. An empty "other" unit in the top bar gets a Fired Red underline.
+Two answers that cannot both be right get one sentence under the row, 12px Fired Red (the same row note a needed blank uses), aligned with the value column and visible whether or not the row is focused. It counts as an open item. The same note marks a sentence the level switch reworded (its row and its preview sentence go back to the grey italic of a proposal), an adult dose on a child's chart, a score outside its scale, and a STEMI line with no 12-lead charted. It never appears on a blank while that blank is being typed into. An empty "other" unit in the top bar gets a Fired Red underline.
 
 ### Chart Tabs
 With more than one chart, each tab after the first is followed by its own 24px × in Pencil Grey, red on hover, which asks before it erases that chart.
