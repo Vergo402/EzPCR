@@ -161,8 +161,8 @@ components:
     backgroundColor: "{colors.pen-blue}"
     textColor: "{colors.cream-page}"
   pill-proposed:
-    backgroundColor: "{colors.bright-leaf}"
-    textColor: "{colors.pencil-grey}"
+    backgroundColor: "{colors.given-green-wash}"
+    textColor: "{colors.given-green}"
   select:
     backgroundColor: "{colors.bright-leaf}"
     textColor: "{colors.pencil-ink}"
@@ -198,7 +198,7 @@ Radius: none 0, hair 3px, sm 6px, md 8px, pill 999px
 North Star: "The Field Notebook"
 Rules:
 - The Pen Rule. Selection, focus, the primary action, and an accepted answer are all expressed by Pen Blue: a fill, a border, or the text color.
-- The Settled Tone Rule. Green, amber, and red appear only on a decision the medic has made (given / withheld / fired) or on a gate the medic must clear (open items, the cap).
+- The Settled Tone Rule. Green, amber, and red appear only on a decision the medic has made (given / withheld / fired) or on a gate the medic must clear (open items, the cap). The one exception is Given Green Wash on the suggestion in the cursor's row, with the Return hint that takes it.
 - The Red Interrupt Rule. Outside the clinical tones, red is reserved for New call and the open items that gate Copy.
 - The Fired Sentence Rule. A fired escalation's sentence in the preview is red text at weight 500, with no wash and no underline, because a red wash in the narrative means a blank.
 - The Two-Weight Rule. The sans has 400 and 500 and nothing heavier.
@@ -212,7 +212,7 @@ Elevation:
 - Modal: 0 20px 60px rgba(60,50,30,.25)
 - Cursor ring: 0 0 0 1.5px #234B87 inset
 Don't:
-- Don't color a value that the medic has not settled — green, amber, and red belong to given, withheld, and fired decisions and to the open-item and cap gates only.
+- Don't color a value that the medic has not settled (the suggestion in the cursor's row is the exception) — green, amber, and red belong to given, withheld, and fired decisions and to the open-item and cap gates only.
 - Don't use red anywhere except New call, delete-on-hover, the open-item gate (including the worksheet's missing-field chip), and the fired tone.
 - Don't use italic for emphasis or titles; italic means "proposed".
 - Don't add dark mode, motion beyond the 120 ms hover reveal, or shadows in the document flow.

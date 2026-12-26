@@ -161,8 +161,8 @@ components:
     backgroundColor: "{colors.pen-blue}"
     textColor: "{colors.cream-page}"
   pill-proposed:
-    backgroundColor: "{colors.bright-leaf}"
-    textColor: "{colors.pencil-grey}"
+    backgroundColor: "{colors.given-green-wash}"
+    textColor: "{colors.given-green}"
   select:
     backgroundColor: "{colors.bright-leaf}"
     textColor: "{colors.pencil-ink}"
@@ -196,10 +196,10 @@ A pocket notebook the medic writes in after the call. The page is cream, the nar
 
 The mood is calm and clerical. Calm: one accent, Pen Blue, for what the medic has chosen and where the medic is; outside the clinical tones, red is only for the two things that interrupt the writing (starting a new call, and the open items that gate Copy — a red chip wherever a field is still missing). Clerical: small uppercase section heads, labels right-aligned in one ledger column with their values beside them, hairline rules between sections, a monospace strip of key hints. Density is deliberate — 14px values, and labels that hold one line, put a whole shell section on one screen, and the tool is driven from the keyboard, so rows are tight and controls are short.
 
-A chosen pill fills with Pen Blue; a focused row gains a blue border on Pen Wash; a confirmed value turns from faint grey pencil to Pen Blue at weight 500. Clinical meaning, when it exists, borrows the three tones the chart itself uses — given (green), withheld (amber), fired (red) — and only on settled decisions.
+A chosen pill fills with Pen Blue; a focused row gains a blue border on Pen Wash; a confirmed value turns from faint grey pencil to Pen Blue at weight 500. Clinical meaning, when it exists, borrows the three tones the chart itself uses — given (green), withheld (amber), fired (red) — and only on settled decisions, but for one: the suggestion Return would take is light green.
 
 **Key Characteristics:**
-- Pencil and pen: a proposal is grey pencil, an accepted answer is blue pen; near-black is the text color.
+- Pencil and pen: a proposal is grey pencil (light green in the cursor's row), an accepted answer is blue pen; near-black is the text color.
 - Proposals are faint italic; acceptance turns them upright, Pen Blue, weight 500.
 - Hairline warm-grey rules structure the page; shadows appear only on things that float.
 - Serif for what the medic reads (wordmark, narrative); sans for what the medic fills; mono for hints and counts.
@@ -228,7 +228,7 @@ A warm paper-and-pencil palette: two off-whites, one ink, one pen blue, four gre
 - **Neutral Grey** (#6B655B) on **Neutral Grey Wash** (#EFEBE1): the N/A toggle when on, the draft switcher and level switch tracks, the draft chip.
 
 ### Tertiary (clinical tones)
-- **Given Green** (#3E6B4F) with **Given Green Wash** (#E7EDE4) and **Given Green Rule** (#618C72): a treatment given, the handoff button, the "all" A&Ox pill.
+- **Given Green** (#3E6B4F) with **Given Green Wash** (#E7EDE4) and **Given Green Rule** (#618C72): a treatment given, the handoff button, the "all" A&Ox pill, the suggestion in the cursor's row and the "↵ accept" that takes it.
 - **Withheld Amber** (#7E6326) with **Withheld Amber Wash** (#F3ECD9) and **Withheld Amber Rule** (#9C8040): a treatment withheld with reason, a paragraph moved from its home, the character counter approaching the cap, the polish banner. Nothing else is amber.
 - **Fired Red** (#A63A2B) with **Fired Red Wash** (#F3E3DD) and **Fired Red Rule** (#B87060): an escalation that fired (its worksheet value and its sentence in the preview), the New call button, delete affordances on hover, the open-item badge, an open item on the worksheet and its blank in the preview, the counter over the cap, Copy in its confirming state. **Fired Red Pressed** (#8C2F22) is the hover of the one button filled with red, the modal's danger button.
 
@@ -237,7 +237,7 @@ The three rules are control borders, so they hold the same 3:1 floor as Rule Str
 ### Named Rules
 **The Pen Rule.** Selection, focus, the primary action, and an accepted answer are all expressed by Pen Blue: a fill, a border, or the text color. A clinical tone wins over it on a given, withheld, or fired decision, and the narrative itself stays in Pencil Ink.
 
-**The Settled Tone Rule.** Green, amber, and red appear only on a decision the medic has made (given / withheld / fired) or on a gate the medic must clear (open items, the cap). A proposal is never colored; it is faint and italic.
+**The Settled Tone Rule.** Green, amber, and red appear only on a decision the medic has made (given / withheld / fired) or on a gate the medic must clear (open items, the cap). The one exception is Given Green Wash on the suggestion in the cursor's row, with the Return hint that takes it. Every other proposal is grey italic.
 
 **The Red Interrupt Rule.** Outside the clinical tones, red is reserved for New call and the open items that gate Copy. An open item is one red chip wherever it appears: a missing field on the worksheet wears the same red-wash chip as its blank in the preview — red text, red wash, a 1.5px red underline, weight 500 (the worksheet's `.ws-amber` state class keeps its old name). Nothing else on the page is red.
 
@@ -265,7 +265,7 @@ Five sizes, each a token in the page: 12px for notes and hints (`--fs-note`), 13
 - **Control** (400, 13px): the text inside buttons, selects, and text inputs.
 - **Badge** (500, 12px, Fired Red on Fired Red Wash): the open-item count beside Copy (a button there, underlined on hover: it goes to the next open item; 24px tall), and on the heading of a folded section.
 - **Pill** (400 / 500 on, 13px): option pills and chips; 12px for the N/A toggle and the paragraph badge.
-- **Keyhint** (400, 12px mono, Pencil Grey): the hint strip with the version tag at its right end, the status bar, and the hint inside a row.
+- **Keyhint** (400, 12px mono, Pencil Grey): the hint strip with the version tag at its right end, the status bar, and the hint inside a row. "↵ accept" is a small chip (4px corners): Given Green on its wash while Return takes the suggestion, Pen Blue on Pen Wash when it takes anything else. The strip shows the green one. The other keys stay grey.
 - **Counter** (400 / 500 when amber or red, 13px mono, tabular numerals): the character count against 4,000.
 
 ### Named Rules
@@ -322,9 +322,9 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 ### Pills / Chips
 - **Style:** 25px full pills, 0 11px, 13px sans, Bright Leaf on a Rule Strong border.
 - **On:** fills with Pen Blue, cream text, weight 500.
-- **Proposed:** dashed border, Pencil Grey italic — the builder's suggestion.
+- **Proposed:** Given Green italic on Given Green Wash, dashed Given Green Rule border: the builder's suggestion.
 - **Cursor:** a 1.5px inset Pen Blue ring marks the pill the keyboard is on; Enter accepts it. It opens on the current pick, else on the proposal. A typed letter moves the ring to the pill it begins, and picks a one-letter pill at once. With neither, no pill is ringed: the group itself holds focus, Enter picks nothing and moves on, and the arrows start a choice.
-- **Structural decisions:** the given / withheld / fired / omit options keep their clinical tone when on (green, amber, red, or neutral wash with matching text; the neutral one takes a Rule Strong border).
+- **Structural decisions:** the given / withheld / fired / omit options keep their clinical tone when on. Given is solid Given Green with cream text, so it never looks like a suggestion; the others are an amber, red, or neutral wash with matching text (the neutral one takes a Rule Strong border).
 - **Small variants:** N/A toggle (22px, 12px, neutral wash when on); hidden and twin chips (22px, 13px, Pencil Grey text on a dashed Rule Strong border); paragraph badge (12px, Pencil Grey on a Rule Strong outline pill — hidden at rest, shown on hover, always shown, in amber, once the paragraph has been moved).
 
 ### Cards / Containers
@@ -337,7 +337,7 @@ Quiet until it matters: a sheet-colored outline button is the default, and the o
 - **Worksheet row:** transparent until hovered (Erase Tint) or focused (Pen Wash, one 2px Pen Blue frame, focused-row shadow); an N/A section's rows turn Placeholder Grey rather than fading.
 
 ### Inputs / Fields
-- **Text input:** no box — transparent with a 1.5px Pencil Rule (#948870) underline, 30px tall (26px inside a row), 13px sans; a blank for a sentence fills its row, a short one grows with its text; italic Placeholder Grey placeholder; hover and focus turn the underline Pen Blue. A proposal input has a dashed underline and an italic Pencil Grey placeholder that Enter accepts.
+- **Text input:** no box — transparent with a 1.5px Pencil Rule (#948870) underline, 30px tall (26px inside a row), 13px sans; a blank for a sentence fills its row, a short one grows with its text; italic Placeholder Grey placeholder; hover and focus turn the underline Pen Blue. A proposal input has a dashed Given Green Rule underline and an italic Given Green placeholder that Enter accepts.
 - **Select:** Bright Leaf box, Rule Strong border, 6px corners, 30px; hover → Cream Page fill.
 - **Field value states:** idle → 14px Placeholder Grey dash; set → Pen Blue at 500; proposed → Pencil Grey italic; open item → the red-wash chip (red text, red wash, 1.5px red underline, 500), the same one a blank wears in the preview; given / withheld / fired → their tone, fired at weight 500.
 - **Computed sum:** mono, Pen Blue, tabular numerals; faint when empty; auto-filled components Pencil Grey italic.
@@ -373,7 +373,7 @@ With more than one chart, each tab after the first is followed by its own 24px �
 
 ### Do:
 - **Do** show selection by filling with Pen Blue (#234B87) under Cream Page text (#F7F4ED); the on-pill, the Copy button, and the Polish toggle all use this one move.
-- **Do** write every proposal in Pencil Grey (#5F594C) italic with a dashed border or underline, and turn it upright and Pen Blue (weight 500) the moment it is accepted.
+- **Do** write every proposal in italic, Pencil Grey (#5F594C) at rest and Given Green (#3E6B4F) with a dashed border or underline in the cursor's row, and turn it upright and Pen Blue (weight 500) the moment it is accepted.
 - **Do** keep text inputs as underlines (1.5px #948870), not boxes; boxes are for selects, buttons, and pills.
 - **Do** keep every control border and input rule at Rule Strong (#948870) or darker, so it holds 3:1 against the page.
 - **Do** reach for the warm-brown shadow (rgba(60,50,30,…)) only when something floats — popup, lifted drag, docked narrative, modal.
@@ -381,7 +381,7 @@ With more than one chart, each tab after the first is followed by its own 24px �
 - **Do** reveal secondary controls (sentence drag handle, delete ×) on hover with the 120 ms opacity fade, and leave them visible on touch. A section's or block's own drag handle is always visible.
 
 ### Don't:
-- **Don't** color a value that the medic has not settled — green, amber, and red belong to given, withheld, and fired decisions and to the open-item and cap gates only.
+- **Don't** color a value that the medic has not settled (the suggestion in the cursor's row is the exception) — green, amber, and red belong to given, withheld, and fired decisions and to the open-item and cap gates only.
 - **Don't** use red anywhere except New call, delete-on-hover, the open-item gate (including the worksheet's missing-field chip), and the fired tone.
 - **Don't** use italic for emphasis or titles; italic means "proposed".
 - **Don't** add dark mode, motion beyond the 120 ms hover reveal, or shadows in the document flow.
