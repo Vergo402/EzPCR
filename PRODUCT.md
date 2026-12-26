@@ -57,7 +57,8 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
 - Shell (every call), five dispositions, 18 call-type blocks, 6 dedicated templates with
   escalation lines that switch a block to its template.
 - Two chart levels, Paramedic and EMT, from one DOC. The standard's §25a lists what the EMT
-  level drops and rewords. Switching never erases what was entered.
+  level drops and rewords. Switching never erases what was entered, and a reworded sentence
+  waits for the medic to accept it again.
 - Scored fields (GCS, NYS-LAMS, burn % BSA) are entered as components; the builder computes
   the total.
 - Twin sentences across stacked blocks print once, from the fullest copy, with the others listed
