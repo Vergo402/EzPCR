@@ -163,7 +163,7 @@
       { "name": "The Red Interrupt Rule", "body": "Outside the clinical tones, red is reserved for New call and the open items that gate Copy. An open item is one red chip wherever it appears: a missing field on the worksheet wears the same red-wash chip as its blank in the preview — red text, red wash, a 1.5px red underline, weight 500 (the worksheet's `.ws-amber` state class keeps its old name). Nothing else on the page is red.", "section": "colors" },
       { "name": "The Fired Sentence Rule", "body": "A fired escalation's sentence in the preview is red text at weight 500, with no wash and no underline, because a red wash in the narrative means a blank. Only an escalation the medic fired is colored; one the builder proposes stays italic.", "section": "colors" },
       { "name": "The Two-Weight Rule", "body": "The sans has 400 and 500 and nothing heavier. Emphasis beyond 500 is done with ink (color), case, or spacing — never with bold.", "section": "typography" },
-      { "name": "The Same Notebook Rule", "body": "The phone is the same tool on a smaller page: same order, words, colors and gates. Only the layout and the size of the controls change, and the Mac layout never changes for the phone.", "section": "layout" },
+      { "name": "The Same Notebook Rule", "body": "A phone or tablet shows the same tool on another page: same order, words, colors and gates. Only the layout and the size of the controls change, and the Mac layout never changes for them.", "section": "layout" },
       { "name": "The Italic Means Proposal Rule", "body": "Italic in the worksheet or preview always means \"the builder's suggestion, not yet accepted\" (proposed values, dashed proposal pills, proposal placeholders, unattested defaults) — or, for the empty preview's one placeholder line, \"nothing is written yet\". Do not use italic for emphasis or for titles.", "section": "typography" },
       { "name": "The Paper-Over-Paper Rule", "body": "Nothing in the document flow casts a shadow except the focused row. A shadow means the element is floating above the page, and it is always warm brown.", "section": "elevation" }
     ],
@@ -184,5 +184,5 @@
       "Don't replace the hairline Rule Faint (#DFD8C9) structure with cards; sections are rules and indents, not boxes."
     ]
   },
-  "designMdFingerprint": { "algorithm": "sha256", "normalization": "lf-v1", "digest": "45284ffbd04c4578cbcf0f0c25f82b5175b73a63daddd6eda85d1bd7a55a8af1" }
+  "designMdFingerprint": { "algorithm": "sha256", "normalization": "lf-v1", "digest": "47dcb4761b65a4dc3c2c1e7d02c861a2277a8fd900f0ea0a7d6cd90669f9c8e6" }
 }

@@ -281,18 +281,28 @@ The worksheet is a column of sections 24px apart. Each section has a head (name 
 
 The spacing scale is small and ad hoc rather than a strict grid: 2, 3, 4, 6, 8, 10, 16, 20, 24px. 6px is the gap inside a control cluster, 8px between controls, 16/20px between panes, 24px between worksheet sections. Control heights step down with importance: 34px for Copy and Polish at the preview's foot; 30px for top-bar selects, buttons, and inputs; 26px for in-row inputs and sub-pills; 25px pills; 24px open-detail buttons; 22px N/A toggle and hidden or twin chips.
 
-### Phone
-Direction for a layout that is not built yet (ruling 2026-12-26). Until it is, a phone gets the narrow one-pane layout above. A phone is a touch screen (`pointer: coarse`) under 600px wide. A narrow window on the Mac keeps its dense layout. An accepted mockup wins over this list.
+### Touch: phone and tablet
+Direction for a layout that is not built yet (ruling 2026-12-26). Until it is, a touch screen gets the layout above for its width. A touch screen is `pointer: coarse`; under 600px wide it is a phone, and from 600px it is a tablet. A narrow window on the Mac keeps its dense layout. An accepted mockup wins over this list.
 
-- **One column.** The label sits above its answer, not in the 11.5rem ledger column. Nothing scrolls sideways at 360px and up.
+Every touch screen:
+
 - **Touch targets:** every control takes a tap over at least 44px by 44px, with 8px between neighbors. It can be drawn smaller.
 - **Text blanks:** 16px type, because an iPhone zooms the page on a smaller one. A number blank opens the number keypad.
-- **No key hints:** the hint strip and the status bar's key hint are off. What Return does on the Mac needs a button there: one "accept" control, light green while it takes the suggestion.
+- **No key hints:** the hint strip and the status bar's key hint are off. What Return does on the Mac needs a button: one "accept" control, light green while it takes the suggestion.
 - **No hover and no drag needed:** delete, move and the paragraph badge are visible or one tap away. A move has a tap way to do it.
+- **Keyboard attached:** the Mac keys still work.
+
+Phone only:
+
+- **One column.** The label sits above its answer, not in the 11.5rem ledger column. Nothing scrolls sideways at 360px and up.
 - **Copy stays in reach:** Copy and the open count hold the bottom of the screen, above the phone's own bar and above the keyboard when it is open. The narrative opens over the worksheet from there.
 - **Top bar:** one row with the name, the chart level and a menu for the rest. New call is in the menu, away from the thumb.
 
-**The Same Notebook Rule.** The phone is the same tool on a smaller page: same order, words, colors and gates. Only the layout and the size of the controls change, and the Mac layout never changes for the phone.
+Tablet only:
+
+- **Layout:** the one or two panes above, by width, with labels in their column. Rows grow to fit the larger tap areas. Copy stays at the foot of the narrative, above the keyboard when it is open.
+
+**The Same Notebook Rule.** A phone or tablet shows the same tool on another page: same order, words, colors and gates. Only the layout and the size of the controls change, and the Mac layout never changes for them.
 
 ## Elevation & Depth
 
