@@ -23,7 +23,7 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
   light mode only, Firefox + Chrome on Alex's own Mac (no rig laptop), and a phone or tablet. `grep -c localStorage` must stay 0.
 - ES5-style JS matching the file; keep everything in the single HTML file.
 
-- Phone and tablet (ruling 2026-12-26, layout not built yet): the rules are in `.impeccable/design-full.md`,
+- Phone and tablet (ruling 2026-12-26, built in v0.44): the rules are in `.impeccable/design-full.md`,
   "Touch: phone and tablet". Same file, DOC and narrative text; the Mac layout must not change. Detect it by touch
   (`pointer: coarse`), not by width alone: half a Mac window is 640px wide too.
 
@@ -44,6 +44,7 @@ system) are read by `/impeccable`; the full design text is `.impeccable/design-f
 - Draft state: `values`, `forks`, `esc`, `attested`, `naSections`, `disposition`,
   `hidden`, `showAnyway`, `parked`, `reworded`, `doses`, `catOwner` (the box the category brought in), `topOrder`, `lineOrder`, `paraOverrides`, `folded` (display only), `copiedText` / `uncopied` (`noteCopyState`; decide the close-tab warning). Indexes: `LINE_INDEX`,
   `TWIN_OF` (from `DOC.meta.twins`), `FORK_PARENT`, `PART_INDEX`.
+- Touch: the "touch" section of the script and of the `<style>`. `TOUCH` is the live `pointer: coarse` query; `paintTouch` writes the foot bar, `touchTake` is Return, `rowMore` / `sectionTools` hold delete, move and undo, `fitKeyboard` lifts the bars over the phone keyboard (`--kb`). Each button calls what the key calls: a new key action needs a button there.
 - Child doses (age under 15): DOC marks them `child:true` (options; `adult:true` hides one from a child), `childHint`, `childNote`, `cond:"pediatric"`. `cond:"minor"` is a line offered only under 18 (`isMinor`). `context()` → `syncAgeChoices` sets the live `parts` / `c` / `options` / `hint` / `note` for the age, so those lists differ from the DOC JSON at runtime.
 - Under 2 (`isBaby`, or `draft().newborn` until an age is typed): `BABY_BLANK` fields and A&Ox propose nothing.
 - Chart level: `draft().level` is `medic` or `emt`. DOC tags a line, option, sub-block or disposition `level:"medic"` / `level:"emt"`; `emt:{...}` on a line or box holds its EMT wording (same line id; what it omits is shared). `context()` → `syncLevel` swaps the live lists and wording, so like child doses they differ from the DOC JSON at runtime; `LINE_INDEX` still holds both levels (`lineAtLevel`). `setLevel` parks picks the new level lacks in `parked`. The standard's §25a mirrors all of it: a changed paramedic line needs its `emt` wording and §25a entry checked too.

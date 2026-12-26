@@ -60,6 +60,7 @@
     "breakpoints": [
       { "name": "version-tag", "value": "859px", "purpose": "At or below: the version tag in the key-hint strip is hidden, so the hints hold one line." },
       { "name": "stack", "value": "1099px", "purpose": "At or below: one pane. The narrative docks above the status bar, four lines tall (two when the window is under 640px high)." },
+      { "name": "phone", "value": "599px", "purpose": "Touch screens only (pointer: coarse), or under 500px high: one column, the question over its answer, menu and narrative behind a button." },
       { "name": "two-row-bar", "value": "1279px", "purpose": "At or below: the top bar is two rows, with the level switch and New call beside the wordmark." },
       { "name": "wide", "value": "1100px", "purpose": "At or above: two panes; pane gap and padding, and the side padding of the bars, grow to 20px." },
       { "name": "tight-foot", "value": "1240px", "purpose": "At or below, with two panes: the foot strip tightens so it holds one line." }
@@ -184,5 +185,5 @@
       "Don't replace the hairline Rule Faint (#DFD8C9) structure with cards; sections are rules and indents, not boxes."
     ]
   },
-  "designMdFingerprint": { "algorithm": "sha256", "normalization": "lf-v1", "digest": "47dcb4761b65a4dc3c2c1e7d02c861a2277a8fd900f0ea0a7d6cd90669f9c8e6" }
+  "designMdFingerprint": { "algorithm": "sha256", "normalization": "lf-v1", "digest": "c10ecf299df129d77ea504228f69dec1bcbd5810ada080a5b770acb3bcad21f5" }
 }

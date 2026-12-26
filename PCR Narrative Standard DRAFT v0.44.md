@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.43
+# PCR Narrative Standard, Draft v0.44
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -1110,3 +1110,11 @@ No DOC data change and no version bump.
 - The suggested button is light green, still italic with a dashed border. A suggestion inside a blank has green text and a green line. In rows without the cursor a suggestion stays grey italic.
 - In the key hints, "↵ accept" is the same light green while Return takes the suggestion, and blue when it takes something else.
 - A chosen "given" is solid green with light text, so it does not look like a suggestion.
+
+**v0.44 — 2026-12-26.** Builder: a touch layout for a phone and a tablet. Rulings by A. Vergo, 2026-12-26. No sentence, option or default changes, and the Mac layout does not change.
+- On a touch screen one tap on an answer charts it and goes to the next question. A pick-several row waits for Next. Back returns to the question just answered.
+- A bar at the foot has Back, Accept and Skip. Accept names the answer it takes and is light green, as the Return hint is on the Mac. With no suggestion it reads Next.
+- "More" on the row has delete, move and undo. A tap on a section's dots shows its move buttons; a drag still works.
+- A phone has one column, and "Menu" holds the level, unit, category, add buttons and New call. "Narrative" opens the text over the worksheet.
+- The phone's auto-capital and autocorrect are off in the chart blanks, so a typed drug name stays as typed.
+- A chart written on a phone or tablet is pasted into emsCharts on that same device. Nothing moves between devices, and the storage rules do not change.
