@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.42
+# PCR Narrative Standard, Draft v0.43
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -1105,3 +1105,8 @@ No DOC data change and no version bump.
 - v0.41 left both blank under 2 years. An answer accepted before the age was typed or corrected stayed with no note. Now any A&Ox, or "Pt" as who gave the history, gets a note under its row, and Copy asks once. The builder never changes the answer.
 - It uses the same test as the blanks: under 2 years, or a chart from "Start newborn narrative" with no age yet.
 - The pulse row gets no note. A baby can have a present, regular pulse, so age alone does not make that answer wrong.
+
+**v0.43 — 2026-12-26.** Builder: a suggested answer is light green in the row you are on. Ruling by A. Vergo, 2026-12-26. No sentence, option or default changes.
+- The suggested button is light green, still italic with a dashed border. A suggestion inside a blank has green text and a green line. In rows without the cursor a suggestion stays grey italic.
+- In the key hints, "↵ accept" is the same light green while Return takes the suggestion, and blue when it takes something else.
+- A chosen "given" is solid green with light text, so it does not look like a suggestion.
