@@ -282,21 +282,23 @@ The worksheet is a column of sections 24px apart. Each section has a head (name 
 The spacing scale is small and ad hoc rather than a strict grid: 2, 3, 4, 6, 8, 10, 16, 20, 24px. 6px is the gap inside a control cluster, 8px between controls, 16/20px between panes, 24px between worksheet sections. Control heights step down with importance: 34px for Copy and Polish at the preview's foot; 30px for top-bar selects, buttons, and inputs; 26px for in-row inputs and sub-pills; 25px pills; 24px open-detail buttons; 22px N/A toggle and hidden or twin chips.
 
 ### Touch: phone and tablet
-Direction for a layout that is not built yet (ruling 2026-12-26). Until it is, a touch screen gets the layout above for its width. A touch screen is `pointer: coarse`; under 600px wide it is a phone, and from 600px it is a tablet. A narrow window on the Mac keeps its dense layout. An accepted mockup wins over this list.
+Built in v0.44 (ruling 2026-12-26). A touch screen is `pointer: coarse`; under 600px wide, or under 500px high (a phone on its side), it is a phone, else a tablet. A narrow window on the Mac keeps its dense layout.
 
 Every touch screen:
 
 - **Touch targets:** every control takes a tap over at least 44px by 44px, with 8px between neighbors. It can be drawn smaller.
-- **Text blanks:** 16px type, because an iPhone zooms the page on a smaller one. A number blank opens the number keypad.
-- **No key hints:** the hint strip and the status bar's key hint are off. What Return does on the Mac needs a button: one "accept" control, light green while it takes the suggestion.
-- **No hover and no drag needed:** delete, move and the paragraph badge are visible or one tap away. A move has a tap way to do it.
+- **Text blanks:** 16px type, because an iPhone zooms the page on a smaller one. Number blanks keep the full keyboard, because many take a unit or a slash ("8 mo", "120/80"). A blank with a suggestion does not bring up the keyboard until it is tapped. Chart blanks turn off the phone's auto-capital and autocorrect, which would reword a drug.
+- **No key hints:** the hint strip and the status bar's key hint are off. A bar fixed at the foot has the keys as buttons, 48px tall: Back, a wide Accept, Skip. Accept names the answer it takes ("Accept: clear bilaterally") in Given Green on its wash; with no suggestion it reads "Next" in Pen Blue and Skip goes.
+- **One tap answers:** a tap on an answer charts it and goes to the next question. A pick-several row waits for Next. Back returns to the row just left.
+- **No hover and no drag needed:** the × and the sentence handle are gone. "More" on the cursor's row opens Delete answer, Delete sentence, Move up, Move down and Undo under a Pen Rule hairline. A tap on a section's handle shows its two move buttons; a drag on it still works. The paragraph badge is not shown.
 - **Keyboard attached:** the Mac keys still work.
 
 Phone only:
 
 - **One column.** The label sits above its answer, not in the 11.5rem ledger column. Nothing scrolls sideways at 360px and up.
-- **Copy stays in reach:** Copy and the open count hold the bottom of the screen, above the phone's own bar and above the keyboard when it is open. The narrative opens over the worksheet from there.
-- **Top bar:** one row with the name, the chart level and a menu for the rest. New call is in the menu, away from the thumb.
+- **Copy stays in reach:** the open count, "Narrative" and Copy sit in one line over the foot bar; on its side a phone has the two bars in one line. "Narrative" opens the text over the worksheet, with the counter and Polish. Copy's reason takes a line of its own above, so Copy does not move.
+- **Keyboard open:** only the foot bar stays, on top of the keyboard, and the row being typed in is kept in view.
+- **Top bar:** one row with the name and "Menu", which opens the level, unit, category, add buttons and New call. It is open on a new chart and closes on the first answer, or when a category or block is picked.
 
 Tablet only:
 

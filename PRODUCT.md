@@ -11,8 +11,8 @@ web
 One user: Alex Vergo, paramedic at Cortlandt-Peekskill Regional Paramedic Services
 (CPRPS, 35M units). He writes the narrative after the call, back in quarters at the
 station, on his own Mac (Firefox and Chrome), with patient handoff already done. No rig
-laptop is used. A phone and a tablet are supported screens too (ruling 2026-12-26); their touch
-layout is not built yet. Wording and defaults are Alex's own rulings. From v0.22 the same page also
+laptop is used. A phone and a tablet are supported screens too (ruling 2026-12-26); the touch
+layout is in from v0.44. Wording and defaults are Alex's own rulings. From v0.22 the same page also
 charts at the EMT level, picked with a switch at the top; which EMTs will use it is not settled.
 
 ## Product Purpose
@@ -49,7 +49,7 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
   only medical-control contact and deviations are cited.
 - Service reality: very short transports (receiving hospitals are close). Time-consuming
   en-route interventions (e.g. serial 12-leads on ACS) are exceptions, not defaults.
-- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.43 today). Every
+- Governing document: the newest `PCR Narrative Standard DRAFT v*.md` (v0.44 today). Every
   wording, option, or structure change lands there first; the builder's `window.__DOC__`
   mirrors it exactly. Rulings are recorded in the standard's REVISION HISTORY with a date.
 
@@ -74,8 +74,9 @@ dump — which a stock emsCharts template or dictation cannot truthfully produce
 - Phone and tablet: the same single HTML file, the same DOC and the same narrative text. Touch changes
   layout and controls only, and the Mac layout does not change for it. The storage, network and
   PHI rules above hold there too, so a chart does not move between devices.
-- Undecided for touch: which phone, tablet and browser, how the file opens there, and whether the
-  paste into emsCharts happens on that device.
+- On touch the page opens from GitHub Pages (https://vergo402.github.io/EzPCR/), and the narrative is
+  pasted into emsCharts on the same device (ruling 2026-12-26). Loading the page is the only network use.
+- Undecided for touch: which phone, tablet and browser.
 - Terminology: block, template, shell, disposition, twin, open item, escalation, stack.
   Canonical abbreviations: NYS-LAMS, Hx, A&Ox, DNR/MOLST, NYP-HVHC; 26 others are spelled
   out per the 2026-09-03 ruling.
@@ -91,7 +92,7 @@ own: terse clinical prose, third person, "Pt", unit "35M___". The worksheet's ow
 
 ## Evidence on Hand
 
-- `PCR Narrative Standard DRAFT v0.43.md` — the full standard, 145 KB.
+- `PCR Narrative Standard DRAFT v0.44.md` — the full standard, 145 KB.
 - `PCR Narrative Builder v1.html` — the shipping tool, 667 KB, DOC embedded.
 - `review-model.json` and `tools/extract_review_model.py` — the per-field review model
   behind the Field Ledger artifact.
