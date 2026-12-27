@@ -519,6 +519,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
 /* ---- touch: phone and tablet ---- */
 /* Only a touch screen (pointer: coarse) sees any of this; the Mac layout is all above. */
 #touch-bar, #menu-btn, #read-btn { display: none; }
+#page-foot { position: fixed; bottom: 0; height: 0; visibility: hidden; }     /* fitKeyboard measures to it */
 @media (pointer: coarse) {
   * { -webkit-tap-highlight-color: transparent; }
   #keyhint-bar, #statusbar, .ws-keyhint, .ws-para,
@@ -563,12 +564,16 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
   #touch-take.sug { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
   #panes { padding-bottom: calc(var(--foot-h) + 24px); }
   /* the keyboard is up: the row and its bar get the room. In Polish the text has it. */
-  body.kb-row #preview-pane, body.kb-text #touch-bar { display: none; }
+  body.kb-row #preview-pane, body.kb-text #touch-bar, body.kb-tight #touch-bar { display: none; }
   body.kb-row #touch-bar, body.kb-text #preview-pane { padding-bottom: 8px; }
 }
 @media (pointer: coarse) and (max-width: 1099px) {
   #panes { padding-bottom: calc(var(--strip-h) + var(--foot-h) + 24px); }
   #preview-pane { bottom: calc(var(--foot-h) + var(--kb, 0px)); }
+}
+/* room for the last rows to scroll clear of the keyboard */
+@media (pointer: coarse) {
+  body.kb-row #panes { padding-bottom: calc(var(--foot-h) + var(--kb-h, 0px) + 24px); }
 }
 /* a tablet: the sentence's own handle is gone, so the values move left by its room */
 @media (pointer: coarse) and (min-width: 600px) and (min-height: 500px) {
@@ -693,6 +698,7 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
   </section>
 </main>
 
+<div id="page-foot" aria-hidden="true"></div>
 <div id="touch-bar" role="group" aria-label="Answer">
   <button id="touch-back" type="button">Back</button>
   <button id="touch-take" type="button">Next</button>
@@ -4672,7 +4678,8 @@ function focusFieldNode(n, scroll) {
   paintFlags(true);
   placeHint();
   markPreviewFocus();
-  if (scroll) {
+  if (scroll && ui.kbUp) settleKeyboard(true);      // half the page is keyboard: its center is not the page's
+  else if (scroll) {
     const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
     live.scrollIntoView({ block: "center", behavior: instant ? "auto" : "smooth" });
   }
@@ -7519,25 +7526,61 @@ function openReading(on) {
 }
 /** The phone's keyboard covers the foot of the page without resizing it: lift the bars over
  *  it, and keep the row being typed in on show. */
-function fitKeyboard() {
-  const vv = window.visualViewport, act = document.activeElement;
-  // an iPhone also slides the page up behind the keyboard: only what is left of it lifts the bars
-  const gone = TOUCH.matches && vv.scale < 1.05 ? innerHeight - vv.height : 0;
-  const up = gone > 120, kb = Math.max(0, Math.round(gone - vv.offsetTop)), text = act && act.id === "preview";
-  document.documentElement.style.setProperty("--kb", (up ? kb : 0) + "px");
+function fitKeyboard(e) {
+  const was = ui.kbUp;
+  liftBars();
+  // the page moves when the keyboard comes and again when it goes. Never on a scroll: the row
+  // is put back by a scroll, and that would answer itself without end.
+  if (e.type === "resize") settleKeyboard(was || ui.kbUp);
+}
+function liftBars() {
+  const vv = window.visualViewport, act = document.activeElement, root = document.documentElement;
+  // The page's height is measured: on an iPhone innerHeight changes while the page slides, and
+  // clientHeight leaves out the room a small address bar gives.
+  const high = document.getElementById("page-foot").getBoundingClientRect().bottom -
+    document.getElementById("topbar").getBoundingClientRect().top;
+  // it also slides the page up behind the keyboard: only what is left of it lifts the bars
+  const gone = TOUCH.matches && vv.scale < 1.05 ? high - vv.height : 0;
+  // only a text blank brings the keyboard up: a page just opened can measure as if it were
+  const typing = !!act && (act.tagName === "INPUT" || act.isContentEditable), text = !!act && act.id === "preview";
+  const up = gone > 120 && (ui.kbUp || typing), kb = Math.max(0, Math.round(gone - vv.offsetTop));
+  root.style.setProperty("--kb", (up ? kb : 0) + "px");
+  root.style.setProperty("--kb-h", (up ? Math.round(gone) : 0) + "px");
   document.body.classList.toggle("kb-row", up && !text);
-  document.body.classList.toggle("kb-text", up && !!text);
+  document.body.classList.toggle("kb-text", up && text);
+  // a phone on its side shows a line or two over the keyboard: the blank gets it, and Return moves on
+  document.body.classList.toggle("kb-tight", up && vv.height < 160);
   fitPage();
-  // the page moves when the keyboard comes and again when it goes: the cursor's row stays on show
-  const n = nodeForKey(ui.focusKey);
-  if (n && !text && (up || ui.kbUp)) keepRowSeen(n.closest(".ws-row"));
   ui.kbUp = up;
 }
+/** Once the phone has finished its own slide: measure again, because a page just opened gives
+ *  its height late, and put the cursor's row back on show. */
+function settleKeyboard(show) {
+  ui.rowDue = ui.rowDue || show;
+  clearTimeout(ui.kbTimer);
+  ui.kbTimer = setTimeout(function () {
+    const n = nodeForKey(ui.focusKey), due = ui.rowDue;
+    ui.rowDue = false;
+    liftBars();
+    if (due && n && document.activeElement.id !== "preview") keepRowSeen(n.closest(".ws-row"));
+  }, 150);
+}
 function keepRowSeen(row) {
-  const r = row.getBoundingClientRect(), foot = document.getElementById("touch-bar").getBoundingClientRect().top;
-  const top = Math.max(document.getElementById("topbar").getBoundingClientRect().bottom, window.visualViewport.offsetTop);
-  if (r.bottom > foot - 8) window.scrollBy(0, Math.min(r.bottom - foot + 8, r.top - top - 8));
-  else if (r.top < top + 8) window.scrollBy(0, r.top - top - 8);
+  const pane = document.getElementById("preview-pane");
+  if (pane.classList.contains("reading")) return;              // the narrative is over the worksheet
+  const vv = window.visualViewport, bar = document.getElementById("topbar").getBoundingClientRect();
+  const foots = [document.getElementById("touch-bar")].concat(previewDocked() ? pane : []);
+  // an iPhone measures from the part of the page on show, Android from the whole page. The top
+  // bar stays at the page's 0, so its own place says which.
+  const seen = bar.top + vv.offsetTop, top = Math.max(bar.bottom, seen) + 8;
+  const foot = foots.filter(function (b) { return b.offsetHeight; }).reduce(function (y, b) {
+    return Math.min(y, b.getBoundingClientRect().top);
+  }, seen + vv.height) - 8;
+  const act = document.activeElement;
+  let r = row.getBoundingClientRect();
+  if (ui.kbUp && r.height > foot - top && row.contains(act)) r = act.getBoundingClientRect();   // no room for the row: its blank
+  if (r.bottom > foot) window.scrollBy(0, Math.min(r.bottom - foot, r.top - top));
+  else if (r.top < top) window.scrollBy(0, r.top - top);
 }
 function wireTouch() {
   const on = function (id, fn) { document.getElementById(id).addEventListener("click", fn); };
