@@ -288,6 +288,7 @@ Every touch screen:
 
 - **Touch targets:** every control takes a tap over at least 44px by 44px, with 8px between neighbors. It can be drawn smaller.
 - **Text blanks:** 16px type, because an iPhone zooms the page on a smaller one. Number blanks keep the full keyboard, because many take a unit or a slash ("8 mo", "120/80"). A blank with a suggestion does not bring up the keyboard until it is tapped. Chart blanks turn off the phone's auto-capital and autocorrect, which would reword a drug.
+- **Long hints:** a gray hint that does not fit its blank goes under it as a row note, wrapped, and stays while the blank is typed in (ruling 2026-12-27). One that fits stays in the blank. Never cut a hint off, and never put a wrapped one inside the blank: it would go at the first letter.
 - **No key hints:** the hint strip and the status bar's key hint are off. A bar fixed at the foot has the keys as buttons, 48px tall: Back, a wide Accept, Skip. Accept names the answer it takes ("Accept: clear bilaterally") in Given Green on its wash; with no suggestion it reads "Next" in Pen Blue and Skip goes.
 - **One tap answers:** a tap on an answer charts it and goes to the next question. A pick-several row waits for Next. Back returns to the row just left.
 - **No hover and no drag needed:** the × and the sentence handle are gone. "More" on the cursor's row opens Delete answer, Delete sentence, Move up, Move down and Undo under a Pen Rule hairline. A tap on a section's handle shows its two move buttons; a drag on it still works. The paragraph badge is not shown.

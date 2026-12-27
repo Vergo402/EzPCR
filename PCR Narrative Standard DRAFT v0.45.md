@@ -1,4 +1,4 @@
-# PCR Narrative Standard, Draft v0.44
+# PCR Narrative Standard, Draft v0.45
 Cortlandt-Peekskill Regional Paramedic Services, emsCharts, NYS ALS Collaborative Protocols
 Author: A. Vergo. Status: working draft, aligned to NYS Collaborative Protocols v26.3 (eff. 12/1/26) and the National Field Triage Red/Yellow criteria. Shell, five dispositions, all 18 blocks, all 6 dedicated templates. Complete first full draft.
 
@@ -1118,3 +1118,7 @@ No DOC data change and no version bump.
 - A phone has one column, and "Menu" holds the level, unit, category, add buttons and New call. "Narrative" opens the text over the worksheet.
 - The phone's auto-capital and autocorrect are off in the chart blanks, so a typed drug name stays as typed.
 - A chart written on a phone or tablet is pasted into emsCharts on that same device. Nothing moves between devices, and the storage rules do not change.
+
+**v0.45 — 2026-12-27.** Builder: on a phone or tablet a hint too long for its blank shows under it. Ruling by A. Vergo, 2026-12-27. No sentence, option, hint or default changes, and the Mac layout does not change.
+- The long hint wraps in small type under the blank and stays there while the blank is typed in. A hint that fits stays in the blank.
+- With the phone's keyboard open, the row and the foot bar stay on show above it. On a phone on its side the bar gives its room to the blank, and Return on the keyboard moves on.
