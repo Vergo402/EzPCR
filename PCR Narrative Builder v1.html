@@ -110,6 +110,10 @@ button:active { background: var(--tint); }
   border: none; height: auto; padding: 7px 10px; font-size: var(--fs-text); border-radius: 5px; color: var(--text);
 }
 .popup-row:hover, .popup-row.hl { background: var(--tint); color: var(--ink); }
+.popup-row.popup-hit { padding: 4px 10px 4px 24px; }
+.popup-hit:not(.hl):not(:hover) { color: var(--text-dim); }
+.popup-row b { font-weight: 500; color: var(--accent); }
+.popup-more { padding: 2px 10px 4px 24px; font-size: var(--fs-note); color: var(--text-dim); }
 .popup-tag { margin-left: 8px; font-size: var(--fs-note); color: var(--text-dim); }
 .add-popup input.popup-find { display: block; width: calc(100% - 20px); margin: 4px 10px 8px; padding: 0 2px; }
 .popup-none { padding: 7px 10px; font-size: var(--fs-text); color: var(--placeholder); }
@@ -598,7 +602,8 @@ body.ws-boxmove { overflow-anchor: none; }     /* holdTop() keeps the place itse
   #new-call::before { display: none; }
   #topbar .add-popup {
     position: fixed; top: auto; left: 8px; right: 8px; bottom: calc(8px + var(--kb, 0px));
-    width: auto !important; max-height: 60dvh !important; margin: 0 !important;
+    width: auto !important; margin: 0 !important;
+    max-height: min(60dvh, calc(100dvh - var(--kb-h, 0px) - 16px)) !important;     /* the box to type in stays on show over the keyboard */
   }
   .ws-rows, .ws-sub { --reach: 0px; padding-left: 0; }
   .ws-sub { margin-left: 0; padding-left: 12px; }
@@ -4761,6 +4766,7 @@ function landOn(n) {
   focusFieldNode(n, false);
   const live = nodeForKey(ui.focusKey);
   if (live) live.scrollIntoView({ block: "center" });
+  if (ui.kbUp) settleKeyboard(true);       // that center is behind the phone's keyboard
 }
 function restoreWorksheetFocus(caret) { focusControl(nodeForKey(ui.focusKey), caret); }
 /** Hand focus back to `n` if it is still on the page; true when it took it. */
@@ -6597,7 +6603,8 @@ function wirePopupKeys(btn, pop) {
     const find = pop.querySelector(".popup-find");
     if (find && e.key === "Enter" && e.target === find) {
       e.preventDefault(); e.stopPropagation();
-      if (rows.length && !e.repeat) rows[0].click();
+      const take = pop.querySelector(".popup-row.hl") || rows[0];
+      if (take && !e.repeat) take.click();
       return;
     }
     // a letter typed on a row goes to the box
@@ -6605,7 +6612,8 @@ function wirePopupKeys(btn, pop) {
     const i = rows.indexOf(document.activeElement);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault(); e.stopPropagation();
-      focusPopupRow(pop, e.key === "ArrowDown" ? i + 1 : (i < 0 ? 0 : i) - 1);
+      const lit = Math.max(0, rows.indexOf(pop.querySelector(".popup-row.hl")));
+      focusPopupRow(pop, e.key === "ArrowDown" ? (i < 0 ? lit : i + 1) : (i < 0 ? 0 : i) - 1);
     } else if (e.key === "Escape" || (e.key === "Tab" && e.shiftKey)) {
       e.preventDefault(); e.stopPropagation();
       pop.hidden = true; btn.focus();
@@ -6613,6 +6621,107 @@ function wirePopupKeys(btn, pop) {
       btn.focus(); pop.hidden = true;      // this same Tab then leaves from the button
     }
   });
+}
+/* ---- the words inside a box ---- */
+
+const HITS_SHOWN = 3;                    // per box; more words narrow it
+/** Where `q` starts a word in `text`, or -1: "iv" is not in "given". A sign ("%") counts anywhere. */
+function wordAt(text, q) {
+  const t = text.toLowerCase(), word = /[a-z0-9]/;
+  let i = t.indexOf(q);
+  while (i > 0 && word.test(q[0]) && word.test(t[i - 1])) i = t.indexOf(q, i + 1);
+  return i;
+}
+/** The words around `q` in a text too long for a row. */
+function clipAround(text, q) {
+  if (text.length <= 64) return text;
+  const i = wordAt(text, q);
+  let a = Math.max(0, i - 22), b = Math.min(text.length, i + q.length + 22);
+  if (a) a = Math.min(i, text.indexOf(" ", a) + 1);
+  if (b < text.length) b = Math.max(i + q.length, text.lastIndexOf(" ", b));
+  return (a ? "…" : "") + text.slice(a, b) + (b < text.length ? "…" : "");
+}
+/** Splits `text` into `n`, with the letters found in the accent color. */
+function markFound(n, text, i, len) {
+  n.textContent = "";
+  if (i < 0) { n.textContent = text; return; }
+  n.appendChild(document.createTextNode(text.slice(0, i)));
+  n.appendChild(el("b", "", text.slice(i, i + len)));
+  n.appendChild(document.createTextNode(text.slice(i + len)));
+}
+/**
+ * Every text in a box that can be found, in reading order. It walks the live DOC lists, not
+ * LINE_INDEX, because those already suit the chart's level and the patient's age.
+ * `rank`: 0 a question or sub-block, 1 an answer, 2 a line's label, 3 its sentence or a hint.
+ * `at`: the field to land on, then the answers it sits under, nearest first.
+ */
+function insideOf(owner, ctx) {
+  const out = [];
+  const lines = function (list, sub) {
+    (list || []).forEach(function (line) {
+      if (/^(pediatric|minor)$/.test(line.cond || "") && !ctx.cond[line.cond] && !lineTouched(line, ctx.d)) return;
+      const add = function (rank, lead, text, at) {
+        if (text && text.trim()) out.push({ rank: rank, lead: lead, text: text.trim(), line: line.id, at: at, sub: sub });
+      };
+      const walk = function (parts, up) {
+        (parts || []).forEach(function (p) {
+          if (typeof p === "string") { add(3, line.label, p, up); return; }
+          if (p.g) { walk(p.g, up); return; }
+          const at = [p.f || p.aox || p.id].concat(up);
+          add(0, "", p.q, at);
+          add(3, p.q, plainHint(p.hint), at);
+          (p.c || []).forEach(function (o) { add(1, p.q, optLabel(o), at); walk(o.parts, at); });
+        });
+      };
+      add(2, "", line.label, []);
+      if (line.kind === "esc") { walk(escNormal(line, ctx.d), []); walk(line.fired, []); }
+      else [line.parts, line.given, line.withheld].forEach(function (p) { walk(p, []); });
+      if (line.kind === "fork") {
+        line.options.forEach(function (o) { add(1, line.label, o.label, []); lines(o.lines, sub); });
+      }
+    });
+  };
+  (owner.subBlocks || []).forEach(function (sb) {
+    out.push({ rank: 0, lead: "", text: sb.name, line: sb.lines.length ? sb.lines[0].id : "", at: [], sub: sb.id });
+    lines(sb.lines, sb.id);
+  });
+  lines(owner.lines, null);
+  return out;
+}
+/** What `q` finds in an insideOf list, questions first. One question shows once, and a line's
+ *  label or sentence shows only when none of its questions or answers has the word. */
+function hitsIn(texts, q) {
+  const best = Object.create(null), seen = Object.create(null);
+  return texts.filter(function (t) {
+    if (wordAt(t.text, q) < 0) return false;
+    best[t.line] = Math.min(t.line in best ? best[t.line] : 9, t.rank);
+    return true;
+  }).sort(function (a, b) { return a.rank - b.rank; }).filter(function (t) {
+    if (t.rank > 1 && t.rank !== best[t.line]) return false;
+    const key = t.rank === 3 ? "line:" + t.line : t.rank === 1 ? t.lead : t.text;
+    if (seen[key]) return false;
+    return (seen[key] = true);
+  });
+}
+/** Take a found question: its box on the chart, its sub-block and optional line open, the
+ *  cursor on it, or on the nearest question above it that is on the page. */
+function goToHit(owner, hit) {
+  const d = draft(), had = d.blockIds.indexOf(owner.id) >= 0;
+  const open = (owner.subBlocks || []).filter(function (sb) { return sb.id === hit.sub || (had && subActive(owner, sb)); });
+  pushOwner(d, owner.id);
+  if (hit.sub) {
+    const on = had ? d.subs[owner.id].slice() : [];
+    open.forEach(function (sb) { if (on.indexOf(sb.id) < 0) on.push(sb.id); });
+    d.subs[owner.id] = on;
+  }
+  if (hit.line && !lineFieldless(LINE_INDEX[hit.line].line)) ui.expanded[hit.line] = true;
+  structuralEdit();
+  const box = '#worksheet .ws-sec[data-unit="owner:' + cssEsc(owner.id) + '"] .ws-field';
+  const twin = twinSkipped()[hit.line];    // another box already asks it: go there
+  let n = null;
+  hit.at.forEach(function (id) { n = n || nodeForKey(fieldKey(hit.line, id)); });
+  landOn(n || firstFieldOfLine(hit.line) || (twin && firstFieldOfLine(twin.by)) ||
+    firstFieldOfLine(FORK_PARENT[hit.line] || "") || document.querySelector(box));
 }
 function toggleAddPopup(p) {
   const pop = document.getElementById(p.pop);
@@ -6625,16 +6734,19 @@ function toggleAddPopup(p) {
   const find = document.createElement("input");
   find.type = "text"; find.className = "popup-find";
   find.placeholder = "type to find";
-  find.setAttribute("aria-label", "find by name or call type");
+  find.setAttribute("aria-label", "find by name, call type or a word inside");
   pop.appendChild(find);
+  const ctx = context();
   // DOC declares owners in clinical-family order; the picker reads by name.
   const rows = Object.keys(bag).sort(function (a, b) {
     return bag[a].name.localeCompare(bag[b].name);
   }).map(function (k) {
     const o = bag[k];
-    const btn = el("button", "popup-row", o.name);
+    const btn = el("button", "popup-row");
     btn.type = "button";
-    btn._name = o.name.toLowerCase();
+    btn._owner = o;
+    btn._texts = insideOf(o, ctx);
+    btn._label = btn.appendChild(el("span", "", o.name));
     btn._calls = o.categories || [];
     btn._added = on.indexOf(o.id) >= 0;
     btn._tag = el("span", "popup-tag");
@@ -6650,19 +6762,39 @@ function toggleAddPopup(p) {
   });
   const none = el("div", "popup-none", "no match");
   pop.appendChild(none);
-  // The box finds a block by its name or by a dispatch category it answers ("chest").
+  // The box finds a block by its name, by a dispatch category it answers ("chest"), or by
+  // the words inside it. The first two come first, so Return still takes the block they name.
   const sift = function () {
     const q = find.value.trim().toLowerCase();
-    let first = null;
+    let lit = null;
+    pop.querySelectorAll(".popup-hit, .popup-more").forEach(function (n) { n.remove(); });
     rows.forEach(function (b) {
-      const call = q && b._name.indexOf(q) < 0
-        ? b._calls.find(function (c) { return c.toLowerCase().indexOf(q) >= 0; }) : null;
-      b.hidden = !!q && b._name.indexOf(q) < 0 && !call;
+      const name = b._owner.name, i = q ? name.toLowerCase().indexOf(q) : -1;
+      const call = q && i < 0 ? b._calls.find(function (c) { return c.toLowerCase().indexOf(q) >= 0; }) : null;
+      markFound(b._label, name, i, q.length);
+      b._named = i >= 0 || !!call;
+      b._hits = q ? hitsIn(b._texts, q) : [];
+      b.hidden = !!q && !b._named && !b._hits.length;
+      b.classList.remove("hl");
       b._tag.textContent = [call, b._added ? "added" : ""].filter(Boolean).join(" · ");
-      if (!b.hidden && !first) first = b;
     });
-    rows.forEach(function (b) { b.classList.toggle("hl", !!q && b === first); });   // what Return takes
-    none.hidden = !!first;
+    rows.filter(function (b) { return b._named; }).concat(rows.filter(function (b) { return !b._named; })).forEach(function (b) {
+      pop.insertBefore(b, none);
+      if (q && b._named && !lit) lit = b;
+      b._hits.slice(0, HITS_SHOWN).forEach(function (h) {
+        const row = el("button", "popup-row popup-hit"), text = (h.lead ? h.lead + ": " : "") + clipAround(h.text, q);
+        row.type = "button";
+        markFound(row, text, wordAt(text, q), q.length);
+        row.setAttribute("aria-label", nameFor(text, b._owner.name));
+        row.addEventListener("click", function () { pop.hidden = true; goToHit(b._owner, h); });
+        pop.insertBefore(row, none);
+        if (!lit) lit = row;
+      });
+      const more = b._hits.length - HITS_SHOWN;
+      if (more > 0) pop.insertBefore(el("div", "popup-more", more + " more"), none);
+    });
+    if (lit) lit.classList.add("hl");      // what Return takes
+    none.hidden = !q || !!lit;
   };
   find.addEventListener("input", sift);
   sift();
