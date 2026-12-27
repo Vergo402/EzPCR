@@ -297,7 +297,7 @@ Phone only:
 
 - **One column.** The label sits above its answer, not in the 11.5rem ledger column. Nothing scrolls sideways at 360px and up.
 - **Copy stays in reach:** the open count, "Narrative" and Copy sit in one line over the foot bar; on its side a phone has the two bars in one line. "Narrative" opens the text over the worksheet, with the counter and Polish. Copy's reason takes a line of its own above, so Copy does not move.
-- **Keyboard open:** only the foot bar stays, on top of the keyboard, and the row being typed in is kept in view.
+- **Keyboard open:** only the foot bar stays, on top of the keyboard, and the row being typed in is kept in view above it. With under 160px left over the keyboard (a phone on its side) the bar goes too, and Return on the keyboard moves on.
 - **Top bar:** one row with the name and "Menu", which opens the level, unit, category, add buttons and New call. It is open on a new chart and closes on the first answer, or when a category or block is picked.
 
 Tablet only:
