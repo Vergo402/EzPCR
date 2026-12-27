@@ -1111,6 +1111,12 @@ No DOC data change and no version bump.
 - In the key hints, "↵ accept" is the same light green while Return takes the suggestion, and blue when it takes something else.
 - A chosen "given" is solid green with light text, so it does not look like a suggestion.
 
+**Search inside blocks — 2026-12-27.** Builder: "type to find" in the two add menus also finds the words inside each block and template. Ruling by A. Vergo, 2026-12-27. No sentence, option or default changes, and no version bump.
+- It looks in the questions, answers, hints and sentence text, not the side notes. "%" finds "Total % BSA" under Burns / Electrical.
+- Each block shows up to three matches, then "N more". A block found by its name or call type stays first, so Return still adds it.
+- A press on a match adds the block and puts the cursor on that question, or on the nearest question above it when it is not on the sheet yet.
+- It finds only what suits the chart's level and the pt's age: an EMT chart does not find fentanyl, and a child's dose needs the age first.
+
 **v0.44 — 2026-12-26.** Builder: a touch layout for a phone and a tablet. Rulings by A. Vergo, 2026-12-26. No sentence, option or default changes, and the Mac layout does not change.
 - On a touch screen one tap on an answer charts it and goes to the next question. A pick-several row waits for Next. Back returns to the question just answered.
 - A bar at the foot has Back, Accept and Skip. Accept names the answer it takes and is light green, as the Return hint is on the Mac. With no suggestion it reads Next.
